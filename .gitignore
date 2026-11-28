@@ -9,3 +9,4 @@ __pycache__/
 *.synctex.gz
 *.drup
 *.drat
+!q8/tools/q6/checker_fixtures/test.drat
