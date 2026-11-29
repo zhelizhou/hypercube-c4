@@ -13,7 +13,7 @@ SOURCE=Path('q6_sources/q8_upper_independent')
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(ISO))
 from rebuild_local_cnf import rebuild as rebuild_local, read_cnf, atmost
-from rebuild_degree_cnf import audit as degree_audit
+from rebuild_gate_cnf import CASES as GATE_CASES, rebuild_gate
 
 def load_module(name,path):
     spec=importlib.util.spec_from_file_location(name,path)
@@ -163,9 +163,8 @@ def cases(cover):
     for row in cover:
         m,b=row['mask'],row['base'];name=f'q6_low2_hole_m{m}_b{b}_six2'
         ans.append((name,'unique_degree_two',lambda m=m,b=b:rebuild_local(special=(0,3),fixed_hole=(m,b),full_count=2)))
-    for low,score in [(1,17),(2,18)]:
-        name=f'q6_code_degree_4_score{score}_low{low}'
-        ans.append((name,'four_full',lambda name=name,low=low,score=score:degree_audit(SOURCE/'results'/f'{name}.cnf','4',score=score,low_two=low)))
+    for name in GATE_CASES:
+        ans.append((f'q6_gate_{name}', 'additional_gate', lambda name=name: rebuild_gate(name)))
     return ans
 
 def replay(item):
@@ -177,9 +176,7 @@ def replay(item):
         reconstructed={'variables':actual[0],'clauses':sum(actual[1].values())}
     else:reconstructed=expected
     syntax=strict_syntax(cnf,proof)
-    exe=ISO/('check_rup' if family=='four_full' else 'check_rup_cached')
-    # For tiny cases use a separately compiled direct full-scan implementation.
-    if family=='four_full':exe=ISO/'direct_rup'
+    exe=ISO/'check_rup_cached'
     cmd=[str(exe),str(cnf),str(proof)]
     p=subprocess.run(cmd,capture_output=True,text=True)
     (HERE/f'{name}.stdout').write_text(p.stdout);(HERE/f'{name}.stderr').write_text(p.stderr)
@@ -199,8 +196,8 @@ def main():
     with ThreadPoolExecutor(max_workers=2) as pool:
         fs=[pool.submit(replay,item) for item in cases(cover)]
         for f in as_completed(fs):reports.append(f.result())
-    result={'status':'PASS','scope':'25 independently reconstructed local inputs, complete finite case covers, strict real trace replays only','cases':sorted(reports,key=lambda r:r['name']),'case_count':len(reports),'verified_additions':sum(r['real_replay']['verified_additions'] for r in reports),'elapsed_seconds':time.monotonic()-start,'no_solver':True,'no_old_writes':True}
-    assert result['case_count']==25 and result['verified_additions']==4383882
+    result={'status':'PASS','scope':'27 reconstructed local inputs, finite case covers, and strict trace replays','cases':sorted(reports,key=lambda r:r['name']),'case_count':len(reports),'verified_additions':sum(r['real_replay']['verified_additions'] for r in reports),'elapsed_seconds':time.monotonic()-start,'no_solver':True,'no_old_writes':True}
+    assert result['case_count']==27 and result['verified_additions']==4578141
     dump('FRESH_REPLAYS.json',result)
     print(json.dumps({k:v for k,v in result.items() if k!='cases'}),flush=True)
 

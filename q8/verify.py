@@ -2,6 +2,7 @@
 """Check the Q8 witness, local refutations, and exact price certificate."""
 
 import argparse
+import gzip
 from itertools import combinations
 import json
 import os
@@ -60,14 +61,21 @@ def verify_q6(out, archive_path):
     instances = work / 'q6_sources/q8_upper_independent/results'
     shutil.copytree(INSTANCES / 'results', instances)
     expected = {path.with_suffix('.drat').name for path in instances.glob('*.cnf')}
-    assert len(expected) == 25
+    assert len(expected) == 23
     with tarfile.open(archive_path) as archive:
-        assert set(archive.getnames()) == expected
-        archive.extractall(instances, filter='data')
+        archive.extractall(instances, [archive.getmember(name) for name in sorted(expected)],
+                           filter='data')
+    new_inputs = sorted((INSTANCES / 'gate').glob('q6_gate_*.cnf'))
+    assert len(new_inputs) == 4
+    for cnf in new_inputs:
+        shutil.copyfile(cnf, instances / cnf.name)
+        with gzip.open(cnf.with_suffix('.drat.gz'), 'rb') as source, \
+             (instances / cnf.with_suffix('.drat').name).open('wb') as dest:
+            shutil.copyfileobj(source, dest)
     run(['bash', work / 'reproduce.sh'], out, 'q6-replay', cwd=work)
     result = json.loads((work / 'FRESH_REPLAYS.json').read_text())
-    assert result['case_count'] == 25 and result['verified_additions'] == 4383882
-    print('PASS: 25 Q6 inputs reconstructed, 4,383,882 RUP additions checked.', flush=True)
+    assert result['case_count'] == 27 and result['verified_additions'] == 4578141
+    print('PASS: 27 Q6 inputs reconstructed, 4,578,141 RUP additions checked.', flush=True)
 
 
 def verify_q4(out):

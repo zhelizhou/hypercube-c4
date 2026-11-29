@@ -32,7 +32,7 @@ def exactly(inputs,k,top):
     return lower+upper,top
 
 
-def rebuild(*,special=None,specials=(),full_roots=(),fixed_hole=None,hole_count=None,hole_max=None,full_count=None):
+def rebuild(*,special=None,specials=(),full_roots=(),fixed_hole=None,hole_count=None,hole_max=None,full_count=None,min_degree_three=True):
     edges=[(u,v) for u in range(64) for v in range(u+1,64) if (u^v).bit_count()==1]
     ids={e:k+1 for k,e in enumerate(edges)}
     inc={v:[i+1 for i,e in enumerate(edges) if v in e] for v in range(64)}
@@ -55,7 +55,8 @@ def rebuild(*,special=None,specials=(),full_roots=(),fixed_hole=None,hole_count=
                 clauses.append([e if mask>>i&1 else -e])
         elif v in full_roots:clauses += [[e] for e in inc[v]]
         else:
-            clauses += [list(group) for group in combinations(inc[v],4)]
+            if min_degree_three:
+                clauses += [list(group) for group in combinations(inc[v],4)]
             if full_roots:clauses.append([-e for e in inc[v]])
     top=192;groups=[]
     for axes in combinations(range(6),3):
