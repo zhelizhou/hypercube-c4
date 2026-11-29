@@ -1,4 +1,4 @@
-# DRAT-trim cross-check
+# DRAT-trim replay
 
 The replay used [DRAT-trim at `2e3b2dc0ecf9`](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985) on the archived CNFs and traces. It returned `s VERIFIED` and reported zero RAT lemmas in its backward-checking core for 21 of the 21 inputs.
 
@@ -8,7 +8,7 @@ For each row, set `stem` to the listed file stem and append its options to this 
 drat-trim "q7/instances/$stem.cnf" "q7/instances/$stem.drup" OPTIONS
 ~~~
 
-The `-U` switch enables RUP-only checking. With `-p`, the checker keeps deleted clauses. The backward check verifies a refutation using the clauses it needs. The [forward replay](README.md) checks all recorded additions.
+The `-U` switch enables RUP-only checking. With `-p`, the checker keeps deleted clauses. The backward check verifies a refutation using the clauses it needs. The [supplemental forward replay](README.md) checks all recorded additions.
 
 | Case | File stem | Options | Result |
 | --- | --- | --- | --- |

@@ -77,7 +77,7 @@ def main():
     save(O/'STARTED.json', {'scope': str(R), 'source_result_sha256': sha(R/'RESULT.json'),
          'metadata_sha256': sha(R/'CUT_ROW_METADATA.json'), 'valid_multiplier_signs': True,
          'multiplier_denominator': Dy, 'working_common_denominator': str(D),
-         'main682': 'OPEN', 'fullQ4_max_obligation': 'PENDING'})
+         'check': 'reconstruction of the exact row combination and rounded query'})
     # a = y E + z A = y E + (-z) g, since A=-g and z<=0.
     for index, row, v in active:
         kind = row['kind']; b = row.get('block'); s = int(row.get('positive_power2_normalization', 1))
@@ -201,8 +201,8 @@ def main():
         'library_size': len(scores), 'library_integer_score_minmax': [int(min(scores)), int(max(scores))],
         'native_rest_map_comparison_max': rest_error, 'native_lambda_map_comparison_max': lam_error,
         'parameter_source_hashes': source_hashes, 'solver_status_is_not_premise': True,
-        'full_Q4_maximum': 'PENDING', 'semantic_whole_certificate_review': 'PENDING',
-        'main682': 'OPEN', 'seconds': time.monotonic()-start}
+        'check': 'exact row reconstruction and uniform rounding error',
+        'seconds': time.monotonic()-start}
     # Scientific inputs and comparison-only exports are both bound explicitly.
     # A fresh whole-certificate review must distinguish these roles.
     for name in ['RESULT.json', 'CUT_ROW_METADATA.json', 'PROFILE_SNAPSHOT.json',

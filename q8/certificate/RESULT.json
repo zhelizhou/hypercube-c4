@@ -31,8 +31,6 @@
   "native_rest_map_comparison_max": 1.7763568394002505e-15,
   "native_lambda_map_comparison_max": 2.220446049250313e-15,
   "solver_status_is_not_premise": true,
-  "full_Q4_maximum": "PENDING",
-  "semantic_whole_certificate_review": "PENDING",
-  "main682": "OPEN",
+  "check": "exact row reconstruction and uniform rounding error",
   "seconds": 2.1408588369959034
 }

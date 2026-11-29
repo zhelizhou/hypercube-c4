@@ -22,35 +22,32 @@ def verify(root):
         outer=tmp/'outer';sys.path.insert(0,str(outer))
         from verify_deeper_transfer import unpack_parent
         parent=unpack_parent()
-        for name in ('verify_face_palette.py','verify_five_layers.cpp','verify_full_four.py'):
+        for name in ('verify_face_palette.py','verify_five_layers.cpp'):
             shutil.copyfile(outer/'fast-local'/name,parent/name)
         local=json.loads((outer/'local.json').read_text());basis=json.loads((outer/'basis.json').read_text())
         transfer=json.loads((outer/'transfer.json').read_text());graphs={int(g,16):v for g,v in basis['profiles'].items()}
         assert not any(local.get(k) for k in ('inherited_four','exterior_matching_anchors','lifted_four_threshold','seven_palette'))
-        script=parent/'verify_full_four.py';code=script.read_text()
-        for old,new in [
-            ('    for idx,(g, score, other)',"    output=Path('exact-four.i128').open('wb')\n    for idx,(g, score, other)"),
-            ('        if four_prices is not None:',"        output.write(value.to_bytes(16,'little',signed=True))\n        if four_prices is not None:"),
-            ('    if only_local_prices:', '    output.close()\n    if only_local_prices:'),
-            ('        if matching_budget:\n            import subprocess',"        exterior=check_exterior(peak,outside,chosen)\n        if matching_budget:\n            import subprocess")]:
-            assert code.count(old)==1
-            code=code.replace(old,new)
-        script.write_text(code)
-        import verify_full_four as verifier
-        def check_exterior(peak,outside,choices):
-            table=parent/'exact-four.i128'
-            assert sha256(table.read_bytes()).hexdigest()==delta['fee_sha256']
-            result=exterior(root,parent/'full_masks.bin',table,sorted(choices),delta['budget'])
-            assert result==delta['incidence'] and result['original_sum']==9*peak+outside
-            print('PASS exact Q5 exterior incidence bound',result,flush=True)
-            return -(-result['exterior_sum']//10)
-        verifier.check_exterior=check_exterior
+        from verify_full_four_exact import verify_full_four
+        table=parent/'exact-four.i128'
         initial=F(transfer['bound']);t=F(transfer['scale']);B=F(transfer['floor_used']);s=local['slope']
         assert initial==(B+t*F(local['inter'],32*S))/(D-t*s)
         local['inter']=delta['inter'];local['bound']=str((local['T']+F(local['inter'],32*S))/(D-s))
         old_cwd=Path.cwd();os.chdir(parent)
-        try:assert verifier.verify_full_four(graphs,local['T'],certificate=local)==F(local['bound'])
-        finally:os.chdir(old_cwd)
+        try:
+            with table.open('wb') as prices:
+                def check_exterior(peak,outside,choices):
+                    prices.flush()
+                    assert sha256(table.read_bytes()).hexdigest()==delta['fee_sha256']
+                    result=exterior(root,parent/'full_masks.bin',table,sorted(choices),delta['budget'])
+                    assert result==delta['incidence'] and result['original_sum']==9*peak+outside
+                    print('PASS exact Q5 exterior incidence bound',result,flush=True)
+                    return -(-result['exterior_sum']//10)
+
+                verified = verify_full_four(graphs, local['T'], certificate=local,
+                                            exact_price_sink=prices, bound_exterior=check_exterior)
+                assert verified==F(local['bound'])
+        finally:
+            os.chdir(old_cwd)
         final=(B+t*F(local['inter'],32*S))/(D-t*s)
         assert final==F(delta['bound'])<initial
         print('PASS exact new general upper bound',final,flush=True)

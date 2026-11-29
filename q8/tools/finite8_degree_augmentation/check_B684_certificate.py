@@ -1,19 +1,52 @@
-"""Check the final rational criterion against an actual full-oracle transcript.
+"""Check the exact Q8 separation arithmetic against a Q4 transcript."""
 
-The row-validity, reconstruction and full-domain coverage proofs remain
-separate inputs; no LP status or numerical feasibility is used here.
-"""
+import argparse
+from fractions import Fraction
+from hashlib import sha256
+import json
 from pathlib import Path
-from fractions import Fraction as F
-import argparse,json,re,hashlib
-ap=argparse.ArgumentParser();ap.add_argument('OUT',type=Path);ap.add_argument('ORACLE_STDOUT',type=Path);a=ap.parse_args();O=a.OUT.resolve();log=a.ORACLE_STDOUT.resolve();d=json.loads((O/'RESULT.json').read_text());q=json.loads((O/'LOCAL_PRICE_SCORE.json').read_text());text=log.read_text()
-m=re.search(r'EXACT_RAW_MAX\s+(-?\d+)',text)
-if m:
- assert 'LEGAL_MARKED_COMPLETIONS 13150453' in text and 'STATUS COMPLETE_LEGAL_Q4_MAXIMUM' in text
-else:
- m=re.search(r'EXACT_MAX\s+(-?\d+)\s*/\s*64512',text);assert m and 'all 13150453 legal marked completions enumerated' in text
-raw=int(m.group(1));M=F(raw,int(q['integer_score_positive_denominator']));delta=F(d['delta_exact']);am=F(d['alpha_max_exact']);bm=F(d['beta_max_exact']);eps=F(d['uniform_error_exact']);margin=delta-M-eps-am-bm
-assert d['valid_inequality_weight_signs'] is True
-assert margin>0,(delta,M,eps,am,bm,margin)
-out={'status':'STRICT_EXACT_CRITERION_PASS_PENDING_WHOLE_PROOF_ACCEPTANCE','scope':'B684..688 only, hence candidate global upper683; upper682 OPEN','delta':str(delta),'query_max':str(M),'uniform_error':str(eps),'alpha_max':str(am),'beta_max':str(bm),'exact_safe_margin':str(margin),'oracle_raw_maximum':raw,'oracle_stdout_sha256':hashlib.sha256(log.read_bytes()).hexdigest(),'matrix_sha256':hashlib.sha256((O/'oracle_matrices.txt').read_bytes()).hexdigest(),'linear_sha256':hashlib.sha256((O/'oracle_linear.txt').read_bytes()).hexdigest(),'solver_status_is_not_premise':True,'whole_B_proof_acceptance':'PENDING'}
-(O/'FINAL_CRITERION_CHECK.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))
+import re
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('certificate', type=Path)
+    parser.add_argument('transcript', type=Path)
+    args = parser.parse_args()
+    folder = args.certificate
+    data = json.loads((folder / 'RESULT.json').read_text())
+    score = json.loads((folder / 'LOCAL_PRICE_SCORE.json').read_text())
+    text = args.transcript.read_text()
+    match = re.search(r'EXACT_RAW_MAX\s+(-?\d+)', text)
+    if match:
+        assert 'LEGAL_MARKED_COMPLETIONS 13150453' in text
+        assert 'STATUS COMPLETE_LEGAL_Q4_MAXIMUM' in text
+    else:
+        match = re.search(r'EXACT_MAX\s+(-?\d+)\s*/\s*64512', text)
+        assert match and 'all 13150453 legal marked completions enumerated' in text
+
+    raw_max = int(match.group(1))
+    maximum = Fraction(raw_max, int(score['integer_score_positive_denominator']))
+    lower, alpha, beta, error = (Fraction(data[key]) for key in (
+        'delta_exact', 'alpha_max_exact', 'beta_max_exact', 'uniform_error_exact'))
+    upper = maximum + error + alpha + beta
+    assert data['valid_inequality_weight_signs'] is True
+    assert lower > Fraction(1, 10**4) and upper < Fraction(1, 10**8)
+    assert lower > upper
+
+    result = {
+        'status': 'PASS',
+        'check': 'exact separation arithmetic against the supplied Q4 transcript',
+        'delta': str(lower), 'query_max': str(maximum), 'uniform_error': str(error),
+        'alpha_max': str(alpha), 'beta_max': str(beta), 'exact_safe_margin': str(lower - upper),
+        'oracle_raw_maximum': raw_max,
+        'oracle_stdout_sha256': sha256(args.transcript.read_bytes()).hexdigest(),
+        'matrix_sha256': sha256((folder / 'oracle_matrices.txt').read_bytes()).hexdigest(),
+        'linear_sha256': sha256((folder / 'oracle_linear.txt').read_bytes()).hexdigest(),
+    }
+    (folder / 'FINAL_CRITERION_CHECK.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    main()

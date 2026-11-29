@@ -5,8 +5,9 @@ The [paper](../paper/hypercube-c4.pdf) proves π□(C₄) < 0.59088405 in Sectio
 `1343679757496581533352481684378126094658341227 / 2274015964536436467441097889738480438361456640`.
 
 - [delta.json](delta.json) records the refined intercept, the incidence computation, and the final rational bound.
+- [proof.md](proof.md) specifies the score, charge, and price lookups and the correspondence between the paper and verifier.
 - [tools/](tools/) contains the catalogue replay entry point and the exact five-face compatibility checker.
-- The [certificate archive](https://github.com/zhelizhou/hypercube-c4/releases/download/q8-asymptotic-artifacts-v0.1/asymptotic-certificate.zip) contains the integer scoring inputs, high-score catalogues, rooted charge coefficients, and the supporting enumeration source.
+- The [certificate archive](https://github.com/zhelizhou/hypercube-c4/releases/download/q8-asymptotic-artifacts-v0.1/asymptotic-certificate.zip) contains the high-score catalogue and charge data at its root. The nested `parent.zip` contains `q128.bin`, `gamma-factors.txt`, the other integer scoring inputs, and the supporting enumeration source.
 
 Save the certificate archive as `.artifacts/asymptotic-certificate.zip`. From the repository root, run the following on Linux or WSL with Python 3.12 or later and `g++` with C++20 and OpenMP support:
 
