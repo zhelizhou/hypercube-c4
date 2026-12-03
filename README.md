@@ -4,7 +4,7 @@
 
 Here ex(Qₙ, C₄) is the maximum edge count of a four-cycle-free subgraph of the n-dimensional hypercube.
 
-The [paper (PDF)](paper/hypercube-c4.pdf) contains the three proofs and a diagram of their dependencies in Figure 1.
+The [paper (PDF)](paper/hypercube-c4.pdf) ([arXiv:2611.27284](https://arxiv.org/abs/2611.27284)) contains the three proofs and a diagram of their dependencies in Figure 1.
 
 | Case | Result | Verification materials |
 | --- | --- | --- |
