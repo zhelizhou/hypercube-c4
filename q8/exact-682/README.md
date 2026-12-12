@@ -58,7 +58,7 @@ Verified all 185 DRAT refutations (144 initial and 41 final).
 
 For individual checks in the Chinese appendices, work in `global683/`. Replace `/tmp/rsi-drat` in the examples with the path to your own build of `drat-trim.c`, as in [foundation.sh](global683/foundation.sh).
 
-The archive replay resumed at E144eu after an interruption. All 185 certificates passed. Compare the [recorded run](global683/verified/replay.txt) with the [certificate index](global683/verified/certificates.txt). Worker order and timings may vary. To compare the generated DIMACS bytes for the last 41 cases, run the optional diagnostic below. A match produces no diff.
+Compare the [uninterrupted run of `python3 -BS verify.py all`](global683/verified/replay.txt) with the [certificate index](global683/verified/certificates.txt). Each certificate passed once in this run. Worker order and timings may vary. To compare the generated DIMACS bytes for the last 41 cases, run the optional diagnostic below. A match produces no diff.
 
 ```sh
 python3 -BS global683/formula_hashes.py | diff - global683/verified/dimacs.txt
