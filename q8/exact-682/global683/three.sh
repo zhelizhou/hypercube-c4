@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -BS share_check.py "$1" 0 B1000 B1111 B1121 B1122 B1131 B1132 B1133 B1301 B1311 B1321 B2111 B2121 B2122 B2131 B2132 B2133 B2301 B2311 B2321 Vh3 Vh0 V1-2 V1-3 V1-6 V3-5 V3-12

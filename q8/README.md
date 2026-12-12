@@ -1,5 +1,11 @@
 # Eight-dimensional proof
 
+**New proof for review** · [Exact value 682, proof and certificates](exact-682/) · [中文证明](exact-682/global683/SYNTHESIS.md)
+
+The new proof has a self-contained replay in [exact-682/](exact-682/). The commands and release archives below refer to the earlier interval proof.
+
+## Interval proof in the paper
+
 The [paper](../paper/hypercube-c4.pdf) proves 682 ≤ ex(Q₈, C₄) ≤ 683 in Section 5 and Appendix B. The upper bound combines local six-face exclusions, a rational separation certificate, and a complete four-face maximization.
 
 - [instances/results/](instances/results/) contains the 23 original DIMACS inputs used in the shorter proof and the hole-orbit cover.

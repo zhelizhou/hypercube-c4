@@ -5,3 +5,7 @@ q8/certificate/** -text
 asymptotic/tools/verify_deeper_transfer.py text eol=lf
 *.sh text eol=lf
 *.pdf binary
+
+# Keep replay inputs, certificates and checksums byte-exact on all platforms.
+q8/exact-682/** -text
+q8/exact-682/**/*.gz binary

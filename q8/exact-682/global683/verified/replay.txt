@@ -1,0 +1,312 @@
+# Original archive replay, 2026-12-12 (Linux, CPython 3.14.4, GCC and G++ 15.2).
+# The first 181 certificates and the remaining four are separated by a comment.
+potential matches edge list [82, 86, 82, 86, 88, 84, 86, 88] total 682
+normalized replay cases 41 direct marked choices 648 T167a split Counter({'previous': 246, 'Z34': 3, 'U35': 1})
+far C70 choices 2976 Counter({'E72eu': 1872, 'E144eu': 480, 'E73eu': 384, 'E145eu': 168, 'E160eu': 48, 'E161eu': 24})
+Q8 lower 682 squares 1792 {3: 1491, 1: 301}
+r=4 graphs=32 high=24/24
+r=5 graphs=256 high=72/24
+r=6 graphs=2688 high=108/24
+r=7 graphs=59904 high=168/24
+r=8 graphs=2145024 high=192/24
+mixed faces 274085 checks 4385360
+folded maxima 379 135 172 argmask 4278190080 counts 90179 13150453 upper 779605539/100000000 floor 7
+684 edges: M >= 8 and 10^9 M <= 1857917688
+Verified bounds: 682 <= ex(Q8,C4) <= 683. The 683 case remains open.
+idleBound maxima 366 144 62 argmask 1927708797 counts 90179 13150453 upper 6907910037/1000000000 floor 6
+waveN maxima 186 81 100 argmask 1761607680 counts 90179 13150453 upper 1457801741/100000000 floor 14
+mixed assignments 9620 sum b>f 9576 minimum d in 1/210 420
+mixed d<2 (3, 3, 3, 4) (2, 2, 2, 2) (3, 1, 0, 0) 4 210
+mixed d<2 (3, 3, 4, 4) (2, 2, 2, 2) (3, 0, 0, 0) 3 210
+bad face tight (3, 3, 3, 3) (2, 1, 1, 1) (3, 0, 0, 1) 3 420
+bad face tight (3, 3, 3, 3) (2, 1, 1, 1) (3, 0, 1, 0) 3 420
+bad face tight (3, 3, 3, 3) (2, 1, 1, 1) (3, 1, 0, 0) 3 420
+bad face tight (3, 3, 3, 3) (2, 1, 2, 1) (3, 0, 2, 0) 4 420
+bad face tight (3, 3, 3, 3) (2, 1, 2, 1) (3, 0, 3, 0) 4 840
+bad face tight (3, 3, 3, 4) (2, 1, 1, 1) (3, 0, 0, 0) 2 420
+bad face tight (3, 3, 3, 4) (2, 1, 2, 1) (3, 0, 1, 0) 3 420
+before 616 Counter({4: 482, 3: 70, 5: 64})
+left 244 Counter({4: 174, 3: 70})
+left 240 Counter({4: 170, 3: 70})
+final 240
+table including deficits 244 rows with M 38
+vars 21190 clauses 111524
+DRAT verified 2936937
+single side 217
+paired 40342 Counter({'R2': 37862, 'R7': 1230, 'R6': 1218, 'C71': 12, 'C70': 12, 'C61': 4, 'C60': 4}) singled marks 136278 Counter({3: 64944, 2: 51192, 4: 12102, 1: 7416, 5: 522, 0: 96, 6: 6})
+415 DRAT verified 136939 453161 663135
+413 DRAT verified 134545 443963 1839506
+421 DRAT verified 141466 469953 527250
+one DRAT verified 38214 131535 3151195
+423 DRAT verified 138437 457943 1276340
+425 DRAT verified 130576 433792 5618283
+426 DRAT verified 135931 451626 5796005
+411 DRAT verified 142458 472458 7079864
+613 DRAT verified 133011 439470 1820871
+614 DRAT verified 137932 456742 4778112
+416 DRAT verified 141370 468370 9095390
+623 DRAT verified 137037 454184 1883301
+624 DRAT verified 135931 451626 9367378
+617 DRAT verified 142777 473396 16209337
+611 DRAT verified 143088 474863 16238901
+627 DRAT verified 141717 471018 20036813
+621 DRAT verified 144602 480700 23992822
+rooted assignments with nonzero charge 892845
+degree-three links 1024 tight [((1, 1, 1, 1, 2), 30), ((1, 1, 2, 2, 2), 70), ((2, 2, 2, 2, 2), 12)]
+rows before adding deficits [616, 268, 256] final 260
+variables 31740 clauses 144903
+DRAT verified 3630163
+zero rows 191
+variables 23150 clauses 96353
+DRAT verified 2242600
+zero rows 191
+variables 4614 clauses 24353
+DRAT verified 701433
+root unused in 1/6 shares [0, 3, 6, 9, 12, 18, 24]
+rows 798 strict cutoff in 1/72 shares 36 waste 0 mode positive
+variables 20814 clauses 115884
+DRAT verified 3546953
+421 DRAT verified 141354 460977 518102
+415 DRAT verified 136843 445217 766745
+413 DRAT verified 134461 436707 1815691
+423 DRAT verified 138341 450039 1257251
+613 DRAT verified 132926 432018 1797106
+614 DRAT verified 137836 448624 812420
+425 DRAT verified 130470 425398 3381374
+623 DRAT verified 136939 445908 1856891
+426 DRAT verified 135825 442868 6462672
+one DRAT verified 43256 141881 3412793
+411 DRAT verified 153590 501060 7444419
+416 DRAT verified 152252 496387 9378643
+624 DRAT verified 146918 479511 9606506
+617 DRAT verified 153896 501996 16268512
+611 DRAT verified 154367 503753 16800129
+627 DRAT verified 153218 500225 20823403
+621 DRAT verified 156353 510543 23792687
+415 DRAT verified 150454 485175 830189
+413 DRAT verified 147320 474605 1989022
+411 DRAT verified 156938 506479 729154
+one DRAT verified 44579 144210 2351461
+421 DRAT verified 156316 504612 556811
+425 DRAT verified 144421 466148 388544
+423 DRAT verified 152232 490797 2037531
+426 DRAT verified 150231 484975 502206
+613 DRAT verified 145836 470038 1970777
+416 DRAT verified 155480 501653 6149508
+614 DRAT verified 151657 489186 4637621
+623 DRAT verified 150952 486994 2044183
+611 DRAT verified 157753 509219 8570009
+617 DRAT verified 157202 507360 8955054
+624 DRAT verified 150231 484975 7547425
+621 DRAT verified 159857 516158 10859432
+627 DRAT verified 156657 505787 10359065
+413 DRAT verified 224151 707679 2925370
+415 DRAT verified 227712 719525 1118852
+421 DRAT verified 234332 741362 812498
+423 DRAT verified 229074 723869 2157998
+411 DRAT verified 235788 745714 11028442
+425 DRAT verified 217801 688848 8042827
+416 DRAT verified 233901 739541 10659231
+613 DRAT verified 221801 700525 2895651
+426 DRAT verified 225677 713903 8447505
+one DRAT verified 79766 251924 10449970
+614 DRAT verified 228925 723575 9809424
+623 DRAT verified 227108 718037 2970057
+624 DRAT verified 225677 713903 12056869
+617 DRAT verified 235775 745738 22918014
+611 DRAT verified 236657 748625 23611143
+627 DRAT verified 234497 741977 25245572
+621 DRAT verified 238982 756259 27145959
+before 692 Counter({4: 510, 3: 118, 5: 64})
+left 572 Counter({4: 454, 3: 118})
+final 572
+values multiplied by 210 Counter({(0, 0): 462, (1, 420): 80, (1, 210): 24, (1, 0): 4, (2, 840): 2})
+shared variables 13782 clauses 80423
+shared DRAT verified 1451556
+mutual variables 13989 clauses 66959
+mutual DRAT verified 175985
+low variables 30691 clauses 146402
+low DRAT verified 3127524
+available mixed rows 759
+s-shared variables 11254 clauses 51671
+s-yshared variables 21207 clauses 88287
+s-zero variables 28776 clauses 119489
+s-half variables 34455 clauses 145660
+s-shared DRAT verified 1068091
+s-xsolo variables 38385 clauses 151023
+s-yshared DRAT verified 1429826
+s-idle variables 37342 clauses 141671
+s-idle DRAT verified 114923
+s-ysolo variables 38043 clauses 146475
+s-zero DRAT verified 3065350
+s-duo variables 40395 clauses 173012
+s-half DRAT verified 4080143
+s-ysolo DRAT verified 2749188
+s-mut11 variables 14003 clauses 67008
+s-duov variables 38514 clauses 154591
+s-xsolo DRAT verified 3427108
+s-mut21 variables 14862 clauses 81088
+s-mut11 DRAT verified 196438
+s-duov DRAT verified 173032
+s-pure3 variables 14011 clauses 67696
+s-mut21 DRAT verified 214319
+s-pure3 DRAT verified 183597
+s-duo DRAT verified 3751843
+40 DRAT verified 58477 210264 382471 0.4
+71 DRAT verified 84081 288817 421410 0.44
+73 DRAT verified 79948 275726 956855 0.52
+10 DRAT verified 58477 210264 2645036 1.49
+74 DRAT verified 84081 288817 428672 0.45
+77 DRAT verified 79948 275726 390603 0.42
+root DRAT verified 173245 605643 14550182 10.55
+1 DRAT verified 174900 624334 12528343 9.0
+0 DRAT verified 180213 640434 16780370 12.98
+S14 DRAT verified 258221 872124 226058 2.38
+C16 DRAT verified 269552 907630 548400 4.81
+C06 DRAT verified 269552 907630 944390 7.95
+C17 DRAT verified 269552 907630 764186 6.86
+S16 DRAT verified 258221 872124 2681785 22.16
+A2R2 DRAT verified 269566 907660 1000583 8.31
+A2R6 DRAT verified 269566 907662 374317 3.65
+IC07 DRAT verified 329980 1103621 1731200 20.51
+A0R6 DRAT verified 270634 911562 511146 5.27
+A0R2 DRAT verified 270634 911560 1337773 10.77
+A0C60 DRAT verified 270620 911531 672298 5.98
+A0C61 DRAT verified 270620 911531 471281 5.02
+A0C71 DRAT verified 270620 911531 518064 5.36
+A0R7u DRAT verified 331062 1107553 1200668 20.01
+A0C70u DRAT verified 331048 1107522 1850088 24.31
+A2R7u DRAT verified 329994 1103653 2969129 58.95
+d2 minimum by t [630500919, 1576925063, 3365237799, 2618472223, 952894727, 451470822]
+M-U 3 available 31263280296 lower None
+M-U 4 available 23263280296 lower None
+M-U 5 available 15263280296 lower (20191426794, [2, 2, 2, 2, 2, 2])
+M-U 6 available 7263280296 lower (13038175850, [1, 1, 1, 1, 2, 2])
+nine vertex codes [0, 1, 3, 4, 5, 6, 7, 12, 13]
+budget ((5, 0, 0), (5, 1, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 3 charge x3 36
+budget ((5, 1, 0), (6, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((6, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 1, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2), (5, 0, 0)) left 2 charge x3 30
+budget ((5, 1, 0), (5, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 1, 0), (5, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((6, 0, 0), (4, 3, 1), (4, 1, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 35
+budget ((5, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (5, 1, 2)) left 2 charge x3 30
+budget ((5, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 1, 0), (5, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 1, 0), (5, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((5, 0, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 2 charge x3 30
+budget ((6, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2), (5, 0, 0)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 1), (4, 3, 2)) left 1 charge x3 26
+budget ((4, 3, 0), (5, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((4, 2, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 26
+budget ((4, 2, 0), (4, 3, 1), (5, 1, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 26
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((4, 3, 0), (5, 0, 0), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 1 charge x3 32
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 1 charge x3 38
+budget ((5, 0, 0), (4, 3, 1), (4, 3, 2), (4, 3, 2), (4, 3, 2)) left 1 charge x3 38
+budget ((4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2), (4, 2, 0)) left 0 charge x3 27
+budget ((4, 2, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 0 charge x3 27
+budget ((4, 2, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 0 charge x3 27
+budget ((4, 2, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 0 charge x3 27
+budget ((4, 2, 0), (4, 3, 1), (4, 3, 1), (4, 3, 2), (4, 3, 2)) left 0 charge x3 27
+histograms, missing ray tuples, within N, minimum 16 37 37 26
+vmax 144
+65 70
+idleBound [(13832545214, (0, 0, 0, 0, 2, 0, 21, 0, 5), 201142077, 13631402481, 82), (22121549797, (0, 0, 0, 0, 0, 0, 21, 0, 7), 10326040826, 11795508235, 92)]
+Verified local costs at M-U=6
+degree 4 outside empty squares 7801523038 7263280296
+W9 DRAT verified 76020 286860 684712 1.67
+W12 DRAT verified 68818 259631 744416 1.72
+L3 DRAT verified 158310 606089 1721430 11.38
+W6 DRAT verified 129789 480937 3224336 14.1
+L0 DRAT verified 319557 1258104 5279319 59.32
+idleD24 degree 3 price 2400000000 fee 0 excluded degree pairs 0 maxima 222 144 552 argmask 0 counts 90179 13150453 upper 7248453302
+idleThree degree 3 price 3500000000 fee 250000000 excluded degree pairs 49 maxima 208 99 172 argmask 4278190080 counts 90179 13150453 upper 7464221794
+B1121 DRAT verified 75330 298891 13232 0.86
+B1111 DRAT verified 84173 332622 20318 0.9
+B1131 DRAT verified 65699 262196 6605 0.85
+B1122 DRAT verified 75330 298891 51654 0.9
+B1000 DRAT verified 76000 283361 446717 1.78
+B1132 DRAT verified 65699 262196 59670 0.84
+B1133 DRAT verified 65699 262196 39874 0.84
+B1301 DRAT verified 64172 270721 23064 0.84
+B1321 DRAT verified 57724 242009 23205 0.85
+B1311 DRAT verified 61213 257258 10325 0.89
+B2111 DRAT verified 158596 588755 392335 1.92
+B2121 DRAT verified 143958 532769 94103 1.39
+B2122 DRAT verified 143958 532769 304884 1.84
+B2131 DRAT verified 128532 473819 93031 1.14
+B2132 DRAT verified 128532 473819 175219 1.22
+B2133 DRAT verified 128532 473819 123752 1.44
+B2301 DRAT verified 136966 507723 213112 1.54
+B2311 DRAT verified 134003 494248 180012 1.42
+Vh3 DRAT verified 4374 26571 23836 0.57
+B2321 DRAT verified 130510 478987 116394 1.37
+Vh0 DRAT verified 25805 172770 2175117 7.87
+V1-3 DRAT verified 436737 1586754 2053739 16.6
+V1-2 DRAT verified 423741 1544498 5032232 17.89
+V1-6 DRAT verified 460639 1681698 3604434 10.72
+V3-5 DRAT verified 472788 1717415 1165339 3.53
+V3-12 DRAT verified 490353 1791243 3270124 7.53
+idleOne degree 4 price 270000000 fee 0 excluded degree pairs 55 maxima 326 26 103 argmask 4222759134 counts 90179 13150453 upper 6523516753
+idleTop degree 4 price 660000000 fee 0 excluded degree pairs 55 maxima 194 62 204 argmask 4278190080 counts 90179 13150453 upper 7631380864
+idleFinish degree 4 price 320000000 fee 0 excluded degree pairs 56 maxima 252 16 111 argmask 4238164021 counts 90179 13150453 upper 6305668488
+Verified reductions to M-U equal to four or five.
+marked corners 48 Counter({(4, 0): 12, (4, 3): 12, (6, 0): 6, (6, 1): 6, (6, 2): 6, (6, 3): 6})
+partner choices Counter({'some R': 2717, 'direct low, no R': 162})
+competitor counts 35 order checks 264624 face budgets 50660
+three direct translates 2 oriented triangles, fourth axis in every P
+D15C61 DRAT verified 243139 835298 82390 1.46
+D15C60 DRAT verified 243139 835298 108168 1.57
+D15R0 DRAT verified 243139 835284 136968 1.7
+D15C70 DRAT verified 243139 835298 163674 1.74
+D15C71 DRAT verified 243139 835298 175488 1.93
+D15M43 DRAT verified 248179 969031 411052 3.22
+D15M40 DRAT verified 248179 969031 743572 5.63
+N13M60 DRAT verified 241965 966271 1913863 15.87
+N13M61 DRAT verified 241965 966271 1916107 14.92
+N13M62 DRAT verified 241965 966271 2062249 15.08
+N13M63 DRAT verified 241965 966271 2435976 17.22
+D05R2 DRAT verified 244051 858573 657362 4.66
+D05R6 DRAT verified 244051 858575 695039 7.27
+D05C60 DRAT verified 244037 858544 490433 3.52
+D05C61 DRAT verified 244037 858544 135027 1.67
+D05C71 DRAT verified 244037 858544 138137 1.75
+D05R7 DRAT verified 244051 858575 2123192 37.38
+D05M40 DRAT verified 249077 995067 3711645 38.66
+YR2 DRAT verified 259947 996832 1379916 10.67
+D05M43 DRAT verified 249077 995067 4611944 40.25
+YR6 DRAT verified 259947 996834 774656 6.31
+YC60 DRAT verified 259933 996809 1225335 8.24
+YC61 DRAT verified 259933 996809 655048 4.86
+YC71 DRAT verified 259933 996809 383859 3.2
+YR7 DRAT verified 259947 996834 4038712 52.76
+X09C70bg DRAT verified 257673 915236 3276603 77.93
+YT066 DRAT verified 259933 996798 3255088 33.3
+YT077 DRAT verified 259933 996798 8329269 125.3
+X09C70ag DRAT verified 257673 915236 5293291 138.91
+YT166 DRAT verified 259933 996798 3256388 29.16
+YT177 DRAT verified 259933 996798 7598974 109.22
+X19T067ag DRAT verified 264390 1012423 11335370 187.56
+X19T067bg DRAT verified 264390 1012423 10133900 220.54
+Z34 DRAT verified 264390 1012433 3980565 88.02
+U35 DRAT verified 304115 1356710 1424152 23.5
+E72eu DRAT verified 220742 1088097 7025869 140.71
+E73eu DRAT verified 220742 1088098 4105288 76.18
+
+# The first process ended with SIGTERM after E73eu. The four remaining cases below were replayed separately using the commands in far_final.sh and a fresh build of drat-trim.c.
+E144eu DRAT verified 220546 1087464 1874658 30.91
+E145eu DRAT verified 220546 1087465 1050018 21.41
+E160eu DRAT verified 220546 1087466 1297108 24.77
+E161eu DRAT verified 220546 1087467 2701880 66.6

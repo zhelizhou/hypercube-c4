@@ -1,6 +1,10 @@
 # C4-free subgraphs of hypercubes
 
-## Current results
+## Q₈ proof for review
+
+This branch contains a [computer-assisted proof of ex(Q₈, C₄) = 682](q8/exact-682/). The new argument rules out 683 edges. The [proof text in Chinese](q8/exact-682/global683/SYNTHESIS.md), [last case split](q8/exact-682/global683/FIFTH.md) and [replay instructions](q8/exact-682/#verification) are available for independent review.
+
+## Results in the existing paper
 
 Here ex(Qₙ, C₄) is the maximum edge count of a four-cycle-free subgraph of the n-dimensional hypercube.
 
