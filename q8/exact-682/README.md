@@ -2,11 +2,13 @@
 
 **Working proof for independent review.** The [earlier paper](https://arxiv.org/abs/2611.27284v2) gives the interval 682–683. The new step rules out a 683-edge graph. This directory contains the complete argument and the files for replaying its finite checks. The claim awaits independent review and has no proof-assistant formalization.
 
+**[中文合订本 PDF · 64 页](proof-zh.pdf)**　可直接批注。第 3 页起为总证明，第 8 页起为末步分配。
+
 **中文审阅入口**　请先读[证明正文](global683/SYNTHESIS.md)和[最后两档的分配及覆盖](global683/FIFTH.md)。正文第六节列出各引理的核验入口。建议重点检查各分支的前提、同一面是否可能重复分配，以及每个假想反例能否落入相应公式。下方[复算命令](#verification)中，第一条 Python 命令只做快速检查，带 `all` 的命令重放全部有限证明。
 
 ## Reading the argument
 
-The detailed proofs are in Chinese. The links below point to the relevant lemmas and generators.
+The [printable PDF](proof-zh.pdf) collects all 26 Chinese notes with a linked table of contents. Its code links point to the underlying source commit. The links below open the Markdown proofs and generators.
 
 1. **Construction.** The [682-edge witness](v2_diagnosis/control682.edges) is identical to the [original edge list](https://github.com/zhelizhou/hypercube-c4/blob/da9b980eab4ab417d31534ca9fc524025435a31a/q8/witness-682.edges). Of the 1,792 coordinate squares, 301 have one retained edge and 1,491 have three. [A 256-bit potential](global683/lower.py) reproduces every edge. Every 4-cycle in the cube is a coordinate square.
 2. **Counting empty squares.** Write $m$ for the number of retained edges. For each missing edge $e$, let $t_e$ count incident empty squares and $b_e$ count incident squares retaining just two opposite edges. A *centre* is a missing edge with both endpoints of degree five and $(t_e,b_e)=(2,3)$. Let $M$ count centres and put $U=\sum_{e:\,t_e=0} b_e$, $m'=M-U$. Sections I–II of the [main proof](global683/SYNTHESIS.md) give nonnegative square and vertex terms satisfying
@@ -62,6 +64,13 @@ Compare the [uninterrupted run of `python3 -BS verify.py all`](global683/verifie
 
 ```sh
 python3 -BS global683/formula_hashes.py | diff - global683/verified/dimacs.txt
+```
+
+To check the two hashes on the PDF cover, run these commands in order from this directory. The first hashes the 26 Markdown entries in the manifest. The second hashes the list of computational inputs.
+
+```sh
+grep '  global683/.*[.]md$' SHA256SUMS | sha256sum
+sha256sum global683/verified/inputs.txt
 ```
 
 <details>

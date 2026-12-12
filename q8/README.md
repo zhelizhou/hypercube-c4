@@ -1,6 +1,6 @@
 # Eight-dimensional proof
 
-**New proof for review** · [Exact value 682, proof and certificates](exact-682/) · [中文证明](exact-682/global683/SYNTHESIS.md)
+**New proof for review** · [Exact value 682, proof and certificates](exact-682/) · [中文合订本 PDF](exact-682/proof-zh.pdf) · [正文](exact-682/global683/SYNTHESIS.md)
 
 The new proof has a self-contained replay in [exact-682/](exact-682/). The commands and release archives below refer to the earlier interval proof.
 
