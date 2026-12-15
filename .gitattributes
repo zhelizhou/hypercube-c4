@@ -5,3 +5,5 @@ q8/certificate/** -text
 asymptotic/tools/verify_deeper_transfer.py text eol=lf
 *.sh text eol=lf
 *.pdf binary
+*.zip binary
+bounds/witnesses/* -text
