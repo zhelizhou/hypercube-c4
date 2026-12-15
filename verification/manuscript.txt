@@ -1,0 +1,35 @@
+Base source ea90860168c8f66ba625c8431885a2b2619beb1b6a8fdff6d31d56d5643a4088
+Revised source f3b0fcdbeca2118b3b000742787f176c3fcf13e07be37db1a2052f018d7f5951
+Density in abstract unchanged 691444b67ce13c92f9492edd5ea1e611c2c166e0486ef62aef4330088df6796f
+Density method unchanged 2d4835cc74604aeb4cd5c3a88219e1ad276c981f1dc8ac2c2d5454e9e87fea5b
+Density in introduction unchanged eeb55dfa880eb3f69dec7566ccd188b53bf5ec04b6889e19f30c1803748713a8
+Theorem 1.3 unchanged 25c038ad76037457a7751bce4df9dc9135c288b10579c2d276fd409462a47250
+Figure 1(c) and caption unchanged d0aa04eea4058e723508b2846bfcb51378e1bb9e6978e51bbe9f73013d053346
+Density overview and preliminaries unchanged 6bca8659704c01026bdd40cc2be9e1ff8e48f9e3c600f3d08f0a3a1f4ad55c62
+Section 6 unchanged 6009ac467d1c654c2a5c7c2f890b7d3dca37cd5cbdcb5fcb18374f59319bcb51
+Appendix C unchanged 36a2b567c55f95111a143bb456caef051553396f5223d81b2364b93b633e35ae
+Label unchanged thm:q7 1.1
+Label unchanged thm:q8 1.2
+Label unchanged thm:asymptotic 1.3
+Label unchanged fig:proof-routes 1
+Label unchanged sec:asymptotic 6
+Label unchanged eq:asymp-score 6.1
+Label unchanged eq:asymp-point 6.2
+Label unchanged eq:asymp-charge 6.3
+Label unchanged eq:asymp-result 6.4
+Label unchanged lem:high-score-catalogue 6.1
+Label unchanged lem:pointwise-charge 6.2
+Label unchanged eq:asymp-root 6.5
+Label unchanged eq:asymp-price 6.6
+Label unchanged lem:six-face-price 6.3
+Label unchanged app:asymptotic C
+Label unchanged tab:asymp-parameters 8
+Label unchanged app:five-score C.1
+Label unchanged app:high-types C.2
+Label unchanged app:charge C.3
+PDF pages 29 No unresolved references, LaTeX warnings or overfull/underfull boxes.
+Figure 1(c) and caption, original and revised raster at 216 dpi identical 3fb639ad919cd451897a60f5e0aedd58d42d4d9b3ab7ca65da342cc53eea9419
+PDF link checked q7-304-review.zip
+PDF link checked q8-analytic-v4.zip
+PDF link checked asymptotic-certificate.zip
+Clean build verified. All 29 rebuilt pages match the text and pixels of the distributed PDF.

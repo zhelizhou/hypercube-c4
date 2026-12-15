@@ -1,0 +1,17 @@
+PASS full root labellings for 192 seven-cube types
+PASS all five-dimensional root labellings on 192 graphs
+PASS independent primary root-form and cubic decomposition
+graphs 3212821 triple types 124
+Q4 masks 3212821 rooted Q3 labels 522 integer squares 77
+Q4 masks 3212821 simultaneous rooted flag pairs 36579
+rooted-vertex complementary square pairs 3212821 graphs
+Q4 masks 3212821 rooted tree moments 7
+edge-link four-cube masks 3212821 triple label profiles 2139099
+edge-link integer costs over 3212821 four-cubes
+PASS exact Q5 exterior incidence bound {'exterior_sum': 862913939532814643862037770816, 'original_sum': 862913939532851042357549893120, 'cutoff': 85343735954860478630553552896, 'peak': 86382658321129812377939743552, 'tested': 62, 'budget': 128}
+PASS independent Q5 facet histograms 72135 from 2662 four-cube types
+independent Q6 layer decomposition: orbits 6425 labellings 18947216 completions 7997 distinct twelve-face histograms 2965
+PASS independent Q6 facet histograms 2965 from 6323 five-face profiles
+PASS joint four-cube envelope over 3212821 graphs 157382462593153078625046630503643/266350840278844597851134300782592 0.5908840476282645
+PASS exact new general upper bound 1343679757496581533352481684378126094658341227/2274015964536436467441097889738480438361456640
+PASS: asymptotic upper bound 1343679757496581533352481684378126094658341227/2274015964536436467441097889738480438361456640.

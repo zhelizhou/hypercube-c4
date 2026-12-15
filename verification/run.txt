@@ -1,0 +1,39 @@
+Q5 patterns 116272 47408
+type 0 0 0 10160
+type 0 0 1 32512
+type 0 0 2 6080
+type 0 3 0 24960
+type 0 3 1 40320
+type 0 3 2 1920
+type 0 6 0 320
+type 1 1 0 4112
+type 1 1 1 28336
+type 1 1 2 4704
+type 1 4 0 1792
+type 1 4 1 6720
+type 1 4 2 1728
+type 1 7 2 16
+Q5 lower representatives 82 2477
+mode 1 pairs 9534304 pass 5336917 leaves 1824
+spectrum 1 129 146 46080
+spectrum 1 130 152 138240
+spectrum 1 130 155 92160
+spectrum 1 131 152 46080
+spectrum 1 131 155 276480
+spectrum 1 132 155 46080
+spectrum 1 132 158 1290240
+spectrum 2 129 149 46080
+spectrum 2 130 152 92160
+spectrum 2 130 155 184320
+spectrum 2 131 155 460800
+spectrum 2 132 158 1290240
+spectrum 3 130 152 311040
+spectrum 3 131 155 414720
+spectrum 3 132 158 276480
+mode 2 pairs 117429616 pass 13076634 leaves 332
+spectrum 0 130 152 23040
+spectrum 0 130 155 46080
+spectrum 0 131 152 46080
+spectrum 0 131 155 322560
+spectrum 0 132 155 46080
+spectrum 0 132 158 322560

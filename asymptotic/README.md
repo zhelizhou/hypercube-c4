@@ -16,3 +16,11 @@ OMP_NUM_THREADS=3 python3 asymptotic/verify.py all --out .replay/asymptotic
 ~~~
 
 The full replay rebuilds the small-face catalogues, regenerates and exhausts the seven-face search frontier, checks the charges, and applies the exact five-face refinement. It can take several hours and needs several gigabytes of free disk space, including temporary space in `/var/tmp`. The `flags` mode checks the rooted charges and the intercept before refinement. The `tail` mode replays completion from the archived seven-face starting assignments, and `seven` regenerates those assignments from the archived six-face catalogue. The `delta` mode independently reruns the final refinement against the saved earlier data. Use a new `--out` directory for each run.
+
+For a shorter check using the archived catalogues, run the following from the repository root after downloading the same asset.
+
+~~~bash
+OMP_NUM_THREADS=3 python3 -B asymptotic/check_scores.py .artifacts/asymptotic-certificate.zip
+~~~
+
+This [supplementary check](check_scores.py) verifies the archive SHA-256 digest, recomputes the archived five-, six- and seven-face scores, checks the hashes of the initial search segments and compares the Table 8 arithmetic with the source. It assumes catalogue coverage. The full replay above establishes coverage by enumeration. GCC may warn about the renamed, unused entry point in the archived file `high5.cpp` when it is included by the scoring programs.

@@ -1,0 +1,15 @@
+Q7: 304 edges, 672 squares, by size {1: 36, 2: 120, 3: 516}
+Q8: 682 edges, 1792 squares, by size {1: 301, 3: 1491}
+Q9: 1532 edges, 4608 squares, by size {1: 784, 3: 3824}
+Q10: 3328 edges, 11520 squares, by size {1: 2304, 3: 9216}
+n=7, Chung (integer degrees) 306, direct Q8 -
+n=8, Chung (integer degrees) 691, direct Q8 682
+n=9, Chung (integer degrees) 1553, direct Q8 1534
+n=10, Chung (integer degrees) 3413, direct Q8 3410
+n=11, Chung (integer degrees) 7472, direct Q8 7502
+n=12, Chung (integer degrees) 16286, direct Q8 16368
+n=13, Chung (integer degrees) 35035, direct Q8 35464
+n=14, Chung (integer degrees) 75320, direct Q8 76384
+n=15, Chung (integer degrees) 160995, direct Q8 163680
+n=16, Chung (integer degrees) 342243, direct Q8 349184
+PASS Table 1 and the comparison for dimensions 9 through 16

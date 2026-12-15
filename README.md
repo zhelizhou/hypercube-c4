@@ -1,15 +1,30 @@
-# C4-free subgraphs of hypercubes
+# C₄-free subgraphs of hypercubes
 
-## Current results
+[Revised paper (PDF)](paper/hypercube-c4.pdf) · [LaTeX source](paper/hypercube-c4-expanded.tex) · [Proofs and verification by lemma](verification/README.md) · [Earlier preprint](https://arxiv.org/abs/2611.27284v2)
 
-Here ex(Qₙ, C₄) is the maximum edge count of a four-cycle-free subgraph of the n-dimensional hypercube.
+Write `f(n)` for the maximum number of edges in a subgraph of the n-dimensional cube containing no four-cycle. The revised manuscript gives the following results.
 
-The [paper (PDF)](paper/hypercube-c4.pdf) ([arXiv:2611.27284](https://arxiv.org/abs/2611.27284)) contains the three proofs and a diagram of their dependencies in Figure 1.
-
-| Case | Result | Verification materials |
+| Dimension | Result | Where to check it |
 | --- | --- | --- |
-| Q₇ | ex(Q₇, C₄) = 304 | [Q₇ certificate and replay](q7/) |
-| Q₈ | 682 ≤ ex(Q₈, C₄) ≤ 683 | [Q₈ certificate and replay](q8/) |
-| Asymptotic | Limiting edge density < 0.59088405 | [Asymptotic certificate and replay](asymptotic/) |
+| 7 | f(7) = 304 | [Sections 3–4 and Appendix A](q7/) |
+| 8 | f(8) = 682 | [Section 5 and Appendix B](q8/) |
+| 9 | 1532 ≤ f(9) ≤ 1534 | [Table 1 and the nine-cube graph](bounds/) |
+| 10 | 3328 ≤ f(10) ≤ 3410 | [Table 1 and the ten-cube graph](bounds/) |
+| Limit | Limiting edge density < 0.59088405 | [Section 6 and Appendix C](asymptotic/) |
 
-Each result directory identifies the relevant part of the paper and gives replay instructions. Large inputs and proof traces are available in the [Q₇ release](https://github.com/zhelizhou/hypercube-c4/releases/tag/q7-artifacts-v0.1) and the [Q₈ and asymptotic release](https://github.com/zhelizhou/hypercube-c4/releases/tag/q8-asymptotic-artifacts-v0.1).
+Table 1 compares the finite results with bounds derived from other authors' work. Its upper bounds for dimensions 9 and 10 count eight-dimensional faces directly. The [comparison notes](bounds/) give the source and integer evaluation for dimensions 7 through 16.
+
+## Reproduce the finite checks
+
+The [Q₇ archive](q7/q7-304-review.zip) and [Q₈ archive](q8/q8-analytic-v4.zip) are included in this repository. From the repository root on Linux or WSL, use Python 3.11 or later, Bash, GNU tools, GCC and G++ with C++20 support. Keep assertions enabled.
+
+~~~sh
+python3 -BS verify.py check
+JOBS=2 python3 -BS verify.py finite
+~~~
+
+The first command checks the graphs, Table 1, archive hashes and correspondence between the paper and saved finite outputs. The second reruns the six-cube enumeration, all six local price calculations and the eight DRAT checks in a temporary directory. Set `JOBS=1` to check one refutation at a time. Both commands work offline. The [density proof](asymptotic/) uses a separate release asset.
+
+To build the manuscript, run `latexmk -pdf -interaction=nonstopmode -halt-on-error hypercube-c4-expanded.tex` in [paper/](paper/). Figure 1, the tables and the bibliography are in the TeX file.
+
+The earlier finite verification instructions remain available for [Q₇](q7/README-v2.md) and [Q₈](q8/README-v2.md). The revised finite proofs use only the two archives linked above. Independent review of the mathematical reductions is welcome.

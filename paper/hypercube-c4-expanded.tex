@@ -1,0 +1,2774 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\captionsetup[table]{position=above,skip=8pt,font=small,labelfont=sc,labelsep=period}
+\captionsetup[figure]{skip=8pt,font=small,labelfont=sc,labelsep=period}
+\hypersetup{
+  pdftitle={The Extremal Numbers ex(Q7,C4) and ex(Q8,C4) with a Density Bound for C4-Free Hypercube Subgraphs},
+  pdfauthor={Zheli Zhou, Haitong Ma, Ruofeng Yang, Tianzhi Ren, Kuan Yang, Shuai Li},
+  pdfsubject={Extremal graph theory on hypercubes},
+  pdfkeywords={C4-free subgraphs, 4-cycle-free, hypercube, extremal number,
+    edge Turan density, Erdos hypercube problem, flag algebras, SAT}
+}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\replayrevision}{c455c7788f3150160f33774d242f18cb91d93e7d}
+
+\title[The extremal numbers \(\ex(Q_7,C_4)\) and \(\ex(Q_8,C_4)\)]
+{The Extremal Numbers \(\ex(Q_7,C_4)\) and \(\ex(Q_8,C_4)\)\\
+with a Density Bound for \(C_4\)-Free Hypercube Subgraphs}
+\author[Z. Zhou]{Zheli Zhou}
+\author[H. Ma]{Haitong Ma}
+\author[R. Yang]{Ruofeng Yang}
+\author[T. Ren]{Tianzhi Ren}
+\author[K. Yang]{Kuan Yang}
+\author[S. Li]{Shuai Li}
+\address[Zheli Zhou, Haitong Ma, and Shuai Li]{Shanghai Innovation Institute, Shanghai, China}
+\address[All authors]{Shanghai Jiao Tong University, Shanghai, China}
+\email[Zheli Zhou]{zlz114514@sjtu.edu.cn}
+\thanks{Shuai Li is the corresponding author.}
+\subjclass[2020]{05C35, 05C38, 68V05}
+\keywords{Hypercube graph, four-cycle-free subgraph, extremal number,
+edge Tur\'an density, Erd\H{o}s's hypercube problem, flag algebras,
+computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Let \(\ex(Q_n,C_4)\) be the maximum number of edges in a four-cycle-free
+subgraph of the \(n\)-dimensional hypercube. We give computer-assisted
+proofs that \(\ex(Q_7,C_4)=304\), that \(\ex(Q_8,C_4)=682\),
+and that the edge Tur\'an density
+\(\lim_{n\to\infty}\ex(Q_n,C_4)/(n2^{n-1})\) is less than
+\(0.59088405\), improving Baber's \(0.60318\). In dimension seven, counting
+three-stars on intersecting faces reduces the upper bound to a
+single inequality on the six-cube. In dimension eight, we distribute
+the contributions of missing edges among empty squares. Exact
+bounds on local counts and propositional refutations of the remaining
+local configurations exclude a graph with \(683\) edges.
+For the asymptotic bound in Erd\H{o}s's hypercube problem, we use
+flag algebra inequalities on coordinate faces and bound the
+contribution of high-scoring seven-dimensional faces through their
+rooted extension frequencies.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The hypercube \(Q_n\) has vertex set \(\{0,1\}^n\), with two vertices
+adjacent when they differ in exactly one coordinate. Every four-cycle
+alternates between two coordinate directions and hence is a coordinate
+square. Following Erd\H{o}s~\cite[Problem 10]{erdos}, we consider the
+extremal function
+\[
+  f(n)=\ex(Q_n,C_4)
+       =\max\{e(G):G\subseteq Q_n,\ G\text{ is }C_4\text{-free}\}.
+\]
+Brass, Harborth, and Nienborg~\cite{bhn} gave bounds and constructions
+for \(f(n)\). For \(2\le n\le4\), the exact values follow
+from counting square--edge incidences and the constructions of
+Derrida, Pomeau, Toulouse, and Vannimenus~\cite{dptv}.
+The five- and six-dimensional values are given by Emamy-K., Guan, and
+Rivera-Vega~\cite{egr} and Harborth and Nienborg~\cite{hn}, respectively.
+Erd\H{o}s also asked whether density \(1/2+\varepsilon\) forces a
+square for sufficiently large \(n\). Write
+\[
+  \rho(G)=\frac{e(G)}{n2^{n-1}}\quad(G\subseteq Q_n),
+  \qquad
+  \pi_\square(C_4)=\lim_{n\to\infty}\frac{f(n)}{n2^{n-1}}.
+\]
+The limit exists by face averaging (Lemma~\ref{lem:uniform-faces}).
+Keeping the edges joining levels \(2j\) and \(2j+1\), where the level is
+Hamming weight, gives a square-free graph with half the edges. Erd\H{o}s
+conjectured that \(\pi_\square(C_4)=1/2\)~\cite{erdos}.
+Thomason and Wagner~\cite{tw} obtained an upper bound of
+approximately \(0.62256\). Balogh, Hu, Lidick\'y, and Liu~\cite{bhll}
+obtained \(0.6068\), and Baber~\cite[Theorem 4.1]{baber} reached
+\(0.60318\) using flag algebras on partially defined hypercubes.
+Theorem~\ref{thm:asymptotic} improves this to \(0.59088405\).
+
+An odd-square edge set meets every coordinate square in one or three
+edges and is therefore \(C_4\)-free. In a fully frustrated signing,
+every square has an odd number of negative edges, so the positive
+edges form an odd-square set. The seven-dimensional construction of
+Derrida et al.~\cite{dptv} gives \(304\) edges this way. For dimension
+eight, Marinari, Parisi, and Ritort~\cite{mpr} reported a fully
+frustrated ground state that corresponds to an odd-square set of
+\(682\) edges~\cite[Section 6.3]{minamoto}. Minamoto~\cite[Theorem 1]{minamoto}
+gives edge-list certificates and proves the odd-square optima in
+dimensions six through eight. Minamoto also reports two SAT attempts and one
+integer-programming attempt at the unrestricted seven-dimensional
+problem, all inconclusive~\cite[Appendix A]{minamoto}. We resolve
+Open Problem~1 in~\cite{minamoto}.
+
+\begin{theorem}\label{thm:q7}
+The maximum number of edges in a \(C_4\)-free subgraph of \(Q_7\) is
+\(304\).
+\end{theorem}
+
+\begin{theorem}\label{thm:q8}
+The maximum number of edges in a \(C_4\)-free subgraph of \(Q_8\) is
+\(682\).
+\end{theorem}
+
+\begin{theorem}\label{thm:asymptotic}
+\(\pi_\square(C_4)<0.59088405\).
+\end{theorem}
+
+\begingroup
+\setlength{\intextsep}{7pt}
+\begin{table}[H]
+\caption{Bounds for \(f(n)\). The first row for \(7\le n\le10\) uses Chung's star bound~\cite{chung}.}
+\label{tab:extremal-values}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Dimension \(n\) & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+Previous upper bound & 1 & 3 & 9 & 24 & 56 & 132 & 306 & 691 & 1553 & 3413\\
+Known lower bound & 1 & 3 & 9 & 24 & 56 & 132 & 304 & 682 & 1532 & 3328\\
+Upper bound here & & & & & & & \(304\) & \(682\) & \(1534\) & \(3410\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+
+\subsection{Proof overview}
+
+Figure~\ref{fig:proof-routes} gives the dependencies of the three proofs.
+
+\begin{figure}[H]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\setlength{\fboxsep}{3pt}
+\setlength{\fboxrule}{0.45pt}
+\newcommand{\proofnode}[6][white]{%
+  \put(#2,#3){\makebox(0,0){\fcolorbox{black!65}{#1}{%
+    \parbox[c][\dimexpr#5pt-2\fboxsep-2\fboxrule\relax][c]
+      {\dimexpr#4pt-2\fboxsep-2\fboxrule\relax}
+      {\centering\footnotesize #6}}}}}
+
+% (a) The same six-cube inequality is used twice.
+\begin{picture}(446,179)
+\put(0,171){\makebox(0,0)[l]{\small\bfseries
+  (a) Seven-cube upper bound (Theorem~\ref{thm:q7})}}
+\proofnode{106}{144}{212}{30}{%
+  \textbf{Lemma~\ref{lem:initial} via Lemma~\ref{lem:star}}\\
+  Degrees \(3,4,5\), at most two threes per side}
+\proofnode[black!8]{340}{144}{212}{30}{%
+  \textbf{Lemma~\ref{lem:twoholes} and Appendix~\ref{app:certificates}}\\
+  A tight side implies \(3e(H)-2S'\ge80\)}
+\put(106,129){\line(0,-1){6}}
+\put(340,129){\line(0,-1){6}}
+\put(106,123){\line(1,0){234}}
+\put(223,123){\vector(0,-1){6}}
+\proofnode{223}{102}{326}{30}{%
+  \textbf{Lemmas~\ref{lem:intersections} and~\ref{lem:degrees}}\quad Count missing stars on five-faces\\
+  Each side has \(15\) degree-four and \(49\) degree-five vertices}
+\put(223,87){\line(0,-1){7}}
+\put(106,80){\line(1,0){234}}
+\put(106,80){\vector(0,-1){6}}
+\put(340,80){\vector(0,-1){6}}
+\proofnode{106}{57}{212}{34}{%
+  \textbf{Eq.~\eqref{eq:twoholes} for \(p_H\le1\)}\\
+  The two star sums give \(\delta_H\le2p_H\)}
+\proofnode{340}{57}{212}{34}{%
+  \textbf{Proposition~\ref{prop:facet} for \(p_H\ge2\)}\\
+  Opposite facets give \(3\delta_H\le11+p_H\)}
+\put(106,40){\line(0,-1){7}}
+\put(340,40){\line(0,-1){7}}
+\put(106,33){\line(1,0){234}}
+\put(223,33){\vector(0,-1){7}}
+\proofnode{223}{13}{368}{26}{%
+  \textbf{Eq.~\eqref{eq:q7-contradiction}}\quad Summing over all facets gives \(18\le16\), hence \(f(7)\le304\)}
+\end{picture}\par\smallskip
+
+% (b) The local distribution and its three applications.
+\begin{picture}(446,186)
+\put(0,178){\makebox(0,0)[l]{\small\bfseries
+  (b) Eight-cube upper bound (Theorem~\ref{thm:q8})}}
+\proofnode{106}{150}{212}{32}{%
+  \textbf{Lemma~\ref{lem:discharge} and Appendices~\ref{app:discharge}--\ref{app:small}}\\
+  Empty squares give \(c\ge2(3m-2048)\)}
+\proofnode[black!8]{340}{150}{212}{32}{%
+  \textbf{Lemma~\ref{lem:price} and Appendix~\ref{app:price}}\\
+  Six bounds on centers and degrees}
+\put(106,134){\line(0,-1){6}}
+\put(340,134){\line(0,-1){6}}
+\put(106,128){\line(1,0){234}}
+\put(223,128){\vector(0,-1){6}}
+\proofnode{223}{108}{400}{28}{%
+  \textbf{Lemma~\ref{lem:ranges} and \S\ref{sec:sharing}}\quad \(m=683,\ 2\le c\le m'\le6\)\\
+  Distribute the residual weights among active centers (tests in Appendix~\ref{app:encoding})}
+\put(223,94){\line(0,-1){6}}
+\put(73,88){\line(1,0){300}}
+\put(73,88){\vector(0,-1){6}}
+\put(223,88){\vector(0,-1){6}}
+\put(373,88){\vector(0,-1){6}}
+\proofnode[black!8]{73}{63}{146}{38}{%
+  \textbf{Lemma~\ref{lem:low} (B)}\\
+  \(j\le3\), \((m'\le4\text{ or }n_7>0)\)\\
+  Minimum share \(9\)}
+\proofnode[black!8]{223}{63}{146}{38}{%
+  \textbf{Lemma~\ref{lem:middle} (C)}\\
+  Remaining \(m'=4,5\)\\
+  Shares \(31,37,6\) and equality}
+\proofnode[black!8]{373}{63}{146}{38}{%
+  \textbf{Lemma~\ref{lem:high} (D)}\\
+  \(m'=6\)\\
+  Shares \(16,5\) and equality}
+\put(73,44){\line(0,-1){7}}
+\put(373,44){\line(0,-1){7}}
+\put(73,37){\line(1,0){300}}
+\put(223,44){\vector(0,-1){14}}
+\proofnode{223}{15}{401}{30}{%
+  \textbf{\S\S\ref{sec:low}--\ref{sec:high} and Lemma~\ref{lem:triple}}\quad The required shares exceed the available weight\\
+  or force incompatible incidences on a square. Thus \(f(8)\le682\).}
+\end{picture}\par\smallskip
+
+% (c) Three inequalities with different scopes combine in the limit.
+\begin{picture}(446,137)
+\put(0,130){\makebox(0,0)[l]{\small\bfseries
+  (c) Asymptotic density bound (Theorem~\ref{thm:asymptotic})}}
+\proofnode{73}{100}{146}{36}{%
+  \textbf{Lemma~\ref{lem:uniform-faces}; App.~\ref{app:five-score}}\\
+  Build \(\gamma_5\) by flag inequalities\\
+  and sum to obtain \(\Gamma\)}
+\proofnode[black!8]{223}{100}{146}{36}{%
+  \textbf{Lemma~\ref{lem:high-score-catalogue}}\\
+  Enumerate \(192\) types\\
+  with score \(\Gamma\ge B+1\)}
+\proofnode[black!8]{373}{100}{146}{36}{%
+  \textbf{Eqs.~\eqref{eq:asymp-root}, \eqref{eq:asymp-price}; App.~\ref{app:charge}}\\
+  Root charges give price \(h\)\\
+  with \(\E h\le I\) by compatibility}
+\put(73,82){\vector(0,-1){7}}
+\put(223,82){\vector(0,-1){7}}
+\put(373,82){\vector(0,-1){7}}
+\proofnode{73}{57}{146}{36}{%
+  \textbf{Eq.~\eqref{eq:asymp-score}}\\
+  \(\E\Gamma\ge D_0\rho-O(n^{-1})\)}
+\proofnode[black!8]{223}{57}{146}{36}{%
+  \textbf{Eq.~\eqref{eq:asymp-point}}\\
+  Check the charges to get\\
+  \(\Gamma(J)\le B+t\mathcal A(J)\)}
+\proofnode{373}{57}{146}{36}{%
+  \textbf{Eq.~\eqref{eq:asymp-charge}}\\
+  \(\E\mathcal A\le I/(32S_0)+s\rho\)\\
+  \({}+O(n^{-1})\)}
+\put(73,39){\line(0,-1){8}}
+\put(373,39){\line(0,-1){8}}
+\put(73,31){\line(1,0){300}}
+\put(223,39){\vector(0,-1){13}}
+\proofnode{223}{13}{390}{26}{%
+  \textbf{Eq.~\eqref{eq:asymp-result}}\quad
+  Combine the three inequalities and let \(n\to\infty\).\\
+  \(\pi_\square(C_4)<0.59088405\)}
+\end{picture}
+\endgroup
+\caption{Proof dependencies. Gray boxes use finite computation. The finite
+lower bounds follow from the constructions discussed in Section~\ref{sec:intro}.}
+\label{fig:proof-routes}
+\end{figure}
+
+\emph{The seven-cube.}
+A \(305\)-edge graph has at least \(550\) three-stars rooted on
+each parity side, at most ten short of the number of three-faces.
+In a six-facet with local degrees \(3,4,5\) on one side, at least
+two three-faces miss a star on that side. When exactly two do,
+we bound the star count on the other side by enumerating pairs of
+five-dimensional layers. On a facet attaining \(158\) stars on both
+sides with these degree restrictions, the number of degree-two
+vertices on either side of each five-face equals the number of
+missing stars on that side. Applying this to intersections of
+facets excludes vertices of degree three in the seven-cube.
+The remaining star counts give an upper bound of \(16\) on
+\(\sum_H(132-e(H))\), whereas edge counting gives \(18\).
+
+\emph{The eight-cube.}
+At \(683\) edges there are more empty squares than squares
+with just two opposite edges. Distributing the contribution of
+the latter among the former singles out a class of missing edges
+which we call centers. A lower bound on their number, together
+with upper bounds obtained by counting configurations on four-faces,
+leaves three cases. In each case we bound the weight received by
+one center from squares incident with its translates. Equality in
+the last case would force three centers to use the same square
+in a way forbidden by the positions of the missing edges.
+
+\emph{Bounds in Table~\ref{tab:extremal-values}.}
+For \(n\ge8\), count incidences of retained edges with eight-faces.
+By Lemma~\ref{lem:multiplicities} and Theorem~\ref{thm:q8},
+\[
+ \binom{n-1}{7} f(n)\le 682\binom n8 2^{n-8},
+ \qquad
+ f(n)\le\left\lfloor\frac{682\,n2^{n-1}}{1024}\right\rfloor .
+\]
+In particular \(8f(9)\le18\cdot682\) and \(f(10)\le5\cdot682\).
+The construction of Bil812~\cite{bil} and Wang's
+Corollary~1.3~\cite{wang} with \(r=3\) give the respective lower
+bounds \(1532\) and \(3328\).
+
+For the comparison in the first row we use Chung's count of
+three-stars~\cite[Lemmas~4 and~5]{chung}, recalled in
+Lemma~\ref{lem:star}. If \(G\subseteq Q_n\) is square-free and
+\(d_v=d_G(v)\), then
+\[
+ \sum_v\binom{d_v}{3}\le 2^{n-2}\binom n3 .
+\]
+Choose \(k\) such that \(4\binom k3\le\binom n3<4\binom{k+1}3\).
+Since the successive differences of \(\binom d3\) are nondecreasing,
+\(\binom d3\ge\binom k3+(d-k)\binom k2\) for every integer \(d\ge0\).
+Summing and using \(\sum_v d_v=2e(G)\) gives
+\[
+ f(n)\le\left\lfloor 2^{n-1}
+ \left(k+\frac{\binom n3-4\binom k3}{4\binom k2}\right)\right\rfloor .
+\]
+For \(n=7,8,9,10\) take \(k=4,5,6,6\), respectively.
+For \(11\le n\le16\) the star bound is already smaller than the
+bound obtained by direct counting of eight-faces.
+
+\emph{The density bound.}
+The first step is to add corrections whose expectations are
+asymptotically nonnegative to the edge density of a random face.
+The resulting seven-face score can be large on a finite list of
+types. We bound their effect by a nonnegative charge on rooted
+extensions and control its expectation using smaller faces that
+share the same edges.
+
+Section~\ref{sec:prelims} gives the face-counting identities.
+Sections~\ref{sec:q7} and~\ref{sec:computation} prove the
+result for \(Q_7\). Sections~\ref{sec:q8} and~\ref{sec:asymptotic}
+give the eight-dimensional and asymptotic bounds. The appendices
+describe the finite domains and the verification of the certificates.
+
+\section{Coordinate faces and counting identities}\label{sec:prelims}
+
+We treat subgraphs as spanning by allowing isolated vertices. Let
+\(P_0\) and \(P_1\) be the even and odd parity sides, determined by the
+parity of the Hamming weight. Coordinate indices run from \(0\) to
+\(n-1\). A \(k\)-dimensional coordinate face is obtained
+by choosing \(k\) free coordinates and fixing the remaining coordinates.
+We use \(G[F]\) for the restriction of a graph \(G\) to a face \(F\).
+An \((n-1)\)-dimensional coordinate face of \(Q_n\) is a \emph{facet}.
+In the reduction, \(F\) denotes an ambient facet and \(H=G[F]\) its
+restriction. The notation \(\sum_H\) ranges over all facet restrictions,
+indexed by their ambient facets. Write \(d_G(v)\) for degree and \(e(G)\)
+for edge count. For a statement \(E\), the Iverson bracket \([E]\) is
+\(1\) if \(E\) holds and \(0\) otherwise.
+
+\begin{lemma}[Face multiplicities]\label{lem:multiplicities}
+There are \(\binom nk 2^{n-k}\) coordinate \(k\)-faces of \(Q_n\), and
+each coordinate \(r\)-face lies in \(\binom{n-r}{k-r}\) of them for
+\(r\le k\le n\).
+\end{lemma}
+
+\begin{proof}
+Choose the \(k\) free coordinates and assign values to the remaining
+\(n-k\). To extend an \(r\)-face to a \(k\)-face, choose \(k-r\) of
+its fixed coordinates to be freed.
+\end{proof}
+
+\begin{lemma}[Uniform face sampling]\label{lem:uniform-faces}
+If \(F\) is a uniform \(k\)-face of \(Q_n\), with \(1\le k\le n\),
+then \(\E\rho(G[F])=\rho(G)\).
+If a uniform \(r\)-face is sampled inside a uniform \(k\)-face, the
+result is a uniform \(r\)-face of \(Q_n\).
+\end{lemma}
+
+\begin{proof}
+The number of \(k\)-faces containing each fixed edge is constant by
+Lemma~\ref{lem:multiplicities}, and all \(k\)-faces have the same
+number of ambient edges. This gives the density identity by
+double counting. The same constant-multiplicity argument applies
+to a fixed \(r\)-face. In particular, \(f(n)/(n2^{n-1})\) is
+nonincreasing, since every restriction of a \(C_4\)-free graph
+is \(C_4\)-free.
+\end{proof}
+
+A \emph{full three-star} consists of three retained edges incident
+with a common vertex, its root. The three directions determine a
+unique coordinate \(3\)-face containing the star. For a parity side
+\(P\), write
+\[
+  S_P(G)=\sum_{v\in P}\binom{d_G(v)}{3}.
+\]
+
+\begin{lemma}[Star capacity]\label{lem:star}
+For a \(C_4\)-free graph \(G\subseteq Q_n\), each coordinate \(3\)-face contains at most
+one full three-star rooted on a specified parity side. Consequently
+\[
+  S_P(G)\le \binom{n}{3}2^{n-3}.
+\]
+The difference counts the \(3\)-faces \emph{missing a \(P\)-star}.
+\end{lemma}
+
+\begin{proof}
+Two distinct same-parity vertices of a \(3\)-face differ in exactly
+two coordinates. If both were roots of full stars in the face, the four
+edges in those two directions incident with the two roots would form a
+\(C_4\). Summing over the \(3\)-faces proves the bound and the counting
+interpretation.
+\end{proof}
+
+Write \(a_0(G)\) for the number of empty coordinate squares and
+\(a_{\mathrm{opp}}(G)\) for the number with exactly two retained edges
+that are opposite. Define \(D(G)=a_0(G)-a_{\mathrm{opp}}(G)\).
+
+\begin{lemma}[Square identity]\label{lem:square}
+If \(G\subseteq Q_n\) is \(C_4\)-free, then
+\begin{equation}\label{eq:square}
+  \sum_{v}d_G(v)^2
+    =2n\,e(G)-2\binom n2 2^{n-2}+2D(G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every adjacent pair of retained edges belongs to a unique square. In a
+square with \(k\) retained edges, the number of adjacent pairs is
+\(k-1+[k=0]-[\text{two opposite edges}]\),
+as is seen by considering \(k=0,1,2,3\). Each retained edge lies in
+\(n-1\) squares. Summing over squares gives
+\[
+  \sum_v\binom{d_G(v)}{2}=(n-1)e(G)-\binom{n}{2}2^{n-2}+D(G).
+\]
+Now use \(d^2=2\binom d2+d\) and \(\sum_v d_G(v)=2e(G)\).
+\end{proof}
+
+\section{The seven-cube: reduction to a six-face inequality}\label{sec:q7}
+
+We may delete edges, so it suffices to rule out
+\begin{equation*}
+ G\subseteq Q_7\text{ is \(C_4\)-free and }e(G)=305.
+ \tag{\(\star\)}\label{hyp:counterexample}
+\end{equation*}
+For a restriction \(X\) to a \(k\)-face and a parity side \(P\), put
+\(h_P(X)=\binom k3 2^{k-3}-S_P(X)\).
+By Lemma~\ref{lem:star} this counts the three-faces in \(X\)
+missing a \(P\)-star. We omit \(P\) when it is fixed. On a six-face
+call the side \(P\) \emph{tight} if its degrees belong to
+\(\{3,4,5\}\) and \(h_P=2\). We use the following implication,
+proved in Section~\ref{sec:computation}.
+\begin{equation}\label{eq:twoholes}
+ P\text{ tight in }H \quad\Longrightarrow\quad
+ 3e(H)-2S_{P'}(H)\ge80,
+\end{equation}
+where \(P'\) is the other side. In particular, there is no degree
+hypothesis on \(P'\).
+
+For \(d=3,4,5\) we have
+\begin{equation}\label{eq:starline}
+ \binom d3=6d-20+3[d=3].
+\end{equation}
+Thus a tight side has \(266-2e(H)\) vertices of degree three,
+so \(e(H)\le133\). If \(e(H)=133\), all degrees on this side
+are four or five. On each five-facet \(K\) of \(H\) they are
+then between three and five. Hence \(h_P(K)\equiv40-16\equiv0
+\pmod3\). But \(h_P(K)\le2\), so all these counts vanish, whereas
+each of the two missing three-faces lies in three five-facets.
+Consequently
+\begin{equation}\label{eq:other}
+ P\text{ tight in }H\quad\Longrightarrow\quad
+ e(H)\le132,\qquad S_{P'}(H)\le158,
+\end{equation}
+where the second assertion follows from~\eqref{eq:twoholes}.
+
+\subsection{Global degree restrictions}
+Assume \eqref{hyp:counterexample} and fix one side \(P\).
+
+\begin{lemma}[Initial degree restrictions]\label{lem:initial}
+On each parity side of \(G\), the degrees belong to \(\{3,4,5\}\)
+and at most two vertices have degree three.
+\end{lemma}
+
+\begin{proof}
+Let \(\omega(d)=\binom d3-6d+20\). For \(d=0,\ldots,7\) its values are
+\[
+  20,\quad14,\quad8,\quad3,\quad0,\quad0,\quad4,\quad13.
+\]
+Since the \(64\) vertices in \(P\) have degree sum \(305\),
+\(\sum_{v\in P}\omega(d_G(v))=S_P(G)-550\le10\).
+This excludes degrees \(0,1,7\). Writing \(a,b,c\) for the
+numbers of vertices of degrees \(2,3,6\), respectively, we get
+\(h(G)=10-8a-3b-4c\).
+
+On a facet restriction \(H\), let \(k_H\) count the vertices
+of \(P\) of local degree at most two and \(z_H\) those of degree six.
+The star counts of the vertices in these two sets are congruent
+to zero and two modulo three, respectively. All other vertices
+contribute one modulo three. Therefore
+\[
+ h(H)\equiv2+k_H-z_H\pmod3,\qquad h(H)\ge2-2k_H-z_H.
+\]
+Indeed the proposed lower bound has the same residue and is at
+most two. Each missing three-face belongs to four facets. A
+vertex of degree \(d\) loses one edge in exactly \(d\) of the seven
+facets through it. Summing gives
+\[
+ 4(10-8a-3b-4c)\ge28-2(7a+3b)-c,
+ \qquad 6a+2b+5c\le4.\qedhere
+\]
+\end{proof}
+
+Now \(k_H\) counts vertices of local degree two. On each side set
+\begin{equation}\label{eq:hbudget}
+ h(H)=2-2k_H+3p_{H,P},\qquad
+ \sum_H k_H=3b,\qquad \sum_H p_{H,P}=4-2b.
+\end{equation}
+The preceding proof gives \(p_{H,P}\in\mathbb Z_{\ge0}\) and the
+two sums. Tightness is equivalent to \(k_H=p_{H,P}=0\).
+
+\begin{lemma}[Intersections of facets]\label{lem:intersections}
+Let both sides of a six-facet \(F\) be tight. On either side
+of every five-face \(K\) of \(F\), the number of vertices of degree two
+in \(G[K]\) equals \(h_P(G[K])\).
+\end{lemma}
+
+\begin{proof}
+Equations~\eqref{eq:twoholes} and~\eqref{eq:other} give \(e(G[F])=132\),
+so each side has two vertices of degree three in \(G[F]\).
+Write \(\ell_K\) for the number in the assertion. Since the
+degrees in \(G[K]\) range from two to five,
+\(h_P(G[K])\equiv40-(16-\ell_K)\equiv\ell_K\pmod3\).
+The missing faces are among the two in \(F\), so
+\(\ell_K\ge h_P(G[K])\).
+Each degree-three vertex loses an edge in three five-faces, and
+each missing three-face lies in three five-faces. Thus
+\(\sum_K\ell_K=6=\sum_K h_P(G[K])\), proving equality term by term.
+\end{proof}
+
+\begin{lemma}[Degree sequence]\label{lem:degrees}
+Each side of \(G\) has \(15\) vertices of degree four and \(49\) of
+degree five.
+\end{lemma}
+
+\begin{proof}
+Suppose \(v\in P\) has degree three. Fixing any of its three
+retained directions gives a facet through \(v\) in which its
+degree is two. Since \(\sum_H p_{H,P}\le2\), one such facet \(J\)
+has \(p_{G[J],P}=0\), whence \(k_{G[J]}=1\) and \(h_P(G[J])=0\).
+If a facet \(F\) through \(v\) were tight on both sides it would
+fix a direction missing at \(v\). Thus \(F\cap J\) would be a
+five-face with a degree-two vertex on \(P\) and no missing
+\(P\)-star, contrary to Lemma~\ref{lem:intersections}.
+
+Let \(b\ge b'\) be the two global degree-three counts, taking \(P\)
+to be the first side. If \(t\) facets have \(h_P=0\), at most
+\(4-2b+t\) facets fail to be tight on \(P\), since all the other
+failures have \(p_{H,P}>0\). Also \(t\le3b\) by~\eqref{eq:hbudget}.
+Thus at most \(4+b'\) fail on the other side. The \(t\) facets
+are counted in both bounds by~\eqref{eq:other}. In all, at most
+\(8-2b+b'\) facets fail on at least one side.
+For \(b=2\) or \((b,b')=(1,0)\) this is at most six, whereas
+all seven facets through a degree-three vertex must fail.
+For \(b=b'=1\) it is seven, but the union of the sets of facets
+through the two vertices has size \(7+d\), where \(d>0\) is
+their Hamming distance.
+Hence \(b=b'=0\). The degree sum gives the asserted counts.
+\end{proof}
+
+\subsection{Opposite facets and the facet inequality}
+Put \(\delta_H=132-e(H)\), \(p_H=p_{H,P_0}+p_{H,P_1}\).
+All local degrees are now between three and five. By~\eqref{eq:starline}
+the number \(b_{H,i}\) of local degree-three vertices on \(P_i\)
+satisfies
+\begin{equation}\label{eq:local}
+ S_{P_i}(H)=158-3p_{H,P_i},\qquad
+ b_{H,i}=2+2\delta_H-p_{H,P_i}.
+\end{equation}
+In particular \(\delta_H\ge0\), since a negative value would have
+to be \(-1\) with both sides tight, contradicting~\eqref{eq:other}.
+
+\begin{proposition}[Facet inequality]\label{prop:facet}
+Every facet restriction satisfies \(\delta_H\le2p_H\).
+\end{proposition}
+\begin{proof}
+If \(p_H\le1\), one side is tight and the opposite star count
+is \(158-3p_H\). The assertion is exactly~\eqref{eq:twoholes}.
+Otherwise write \(H'\) for the opposite restriction and \(L_{H,i}\)
+for the number of globally degree-four vertices of \(P_i\) in \(H\).
+If \(t\) edges join \(P_0\) in \(H\) to \(P_1\) in \(H'\), then
+\[
+ e(H)+t=160-L_{H,0},\qquad e(H')+t=160-L_{H',1}.
+\]
+Since \(L_{H',1}=15-L_{H,1}\) and each local degree-three
+vertex has global degree four,
+\[
+ 15+\delta_H-\delta_{H'}=L_{H,0}+L_{H,1}
+   \ge b_{H,0}+b_{H,1}=4+4\delta_H-p_H .
+\]
+Thus \(3\delta_H\le11+p_H\). For \(p_H=2\) integrality gives
+\(\delta_H\le4\), and for \(p_H\ge3\) we have \(11+p_H\le6p_H\).
+\end{proof}
+
+\subsection{Completion of the proof}
+\begin{proof}[Proof of Theorem~\ref{thm:q7}]
+Each edge belongs to six facets. Proposition~\ref{prop:facet} and
+\eqref{eq:hbudget} give
+\begin{equation}\label{eq:q7-contradiction}
+ 18=14\cdot132-6\cdot305=\sum_H\delta_H
+    \le 2\sum_H p_H=2(4+4)=16,
+\end{equation}
+contradicting \eqref{hyp:counterexample}. Minamoto's
+\(304\)-edge witness~\cite[Proposition 4]{minamoto}\footnote{\raggedright Edge list at
+\url{https://github.com/minamominamoto/c4free-hypercube/blob/d55a01b9b7a64e3b81baca72c216590a9b1b1c41/selected_edges_best.json}.}
+gives the matching lower bound. It has squares with two retained edges.
+\end{proof}
+
+\section{The two missing three-faces}\label{sec:computation}
+
+\subsection{The local inequality}
+\begin{lemma}[Two missing stars]\label{lem:twoholes}
+Let \(H\subseteq Q_6\) be \(C_4\)-free. Suppose all degrees on \(P\)
+belong to \(\{3,4,5\}\) and \(S_P(H)=158\). If \(S'\) is the star
+count on the other side, then \(3e(H)-2S'\ge80\).
+\end{lemma}
+
+\begin{proof}
+Let \(I,J\) be the direction sets of the two three-faces missing
+a \(P\)-star. Split the cube into two five-cubes in direction \(i\).
+If \(I\cap J\ne\varnothing\), choose \(i\) in the intersection.
+Both missing faces meet both layers. If \(I\cap J=\varnothing\),
+the two triples partition the six directions. Whichever \(i\) we
+choose, one missing face lies within a layer and one meets both.
+In the second case put the horizontal missing face in the upper layer,
+with free coordinates \(0,1,2\) and the two remaining horizontal
+coordinates zero. The other missing face projects to a square
+in directions \(3,4\). In either case we may take \(P\) to be even,
+using a free coordinate to adjust the parity of the translation.
+
+In each layer first specify the horizontal neighborhoods of all
+vertices of \(P\) with horizontal degree at least three. A vertex
+\(v\) with horizontal direction set \(M\) supplies one star for
+each triple in \(M\). Choose an uncovered horizontal three-face
+which needs a star, choose its root \(v\) and the whole set \(M\),
+and remove all the faces it covers. Reject a repeated root, any
+coverage of a previously removed or missing face, and any horizontal
+square completed by the choice. On exhaustion of the faces, each
+unassigned vertex on \(P\) has horizontal degree two and must
+receive a joining edge.
+
+There are \(80\) remaining three-faces, one over each square of
+\(Q_5\). At any position \(x\) just one endpoint of the possible
+joining edge belongs to \(P\). If the edge is used, the stars supplied
+there project to precisely the squares through \(x\) whose direction
+pairs lie in its horizontal set. For a specified set of size three
+or four the joining edge is optional, and for size five it is forbidden.
+At an unassigned position the square supplied determines the two
+horizontal directions.
+
+Choose a remaining square. Either declare it missing, subject to
+the count and direction restrictions above, or choose one of its four
+corners to supply it. Remove all squares supplied by that choice,
+requiring all of them to be undecided. Check horizontal squares whenever
+a pair is assigned. Two selected positions differing in direction
+\(k\) form a vertical four-cycle precisely when both corresponding
+sets contain \(k\). Reject such pairs. At the end all mandatory
+positions must be selected and exactly the prescribed number of
+squares must be missing.
+
+At each step the given graph determines a choice, since a three-face
+has at most one \(P\)-star. Conversely the terminal data determine
+all edges, and the two square tests suffice. Table~\ref{tab:twoholes}
+gives the finite evaluation of this recursion. Appendix~\ref{app:certificates}
+details the symmetry reduction and the checks. The last column
+proves the inequality.
+\end{proof}
+
+\begin{table}[H]
+\caption{The six-cube with two missing stars on the specified side.}
+\label{tab:twoholes}
+\centering\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\(e(H)\)&Values of \(S'\)&Minimum of \(3e(H)-2S'\)\\
+\midrule
+129 & \(146,149\) & 89\\
+130 & \(152,155\) & 80\\
+131 & \(152,155\) & 83\\
+132 & \(155,158\) & 80\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verification}
+In the supplementary archive \href{https://github.com/zhelizhou/hypercube-c4/blob/fd026ea41dec35bbe1c370c269fed697a97a6aa7/q7/q7-304-review.zip}{\path{q7-304-review.zip}},
+\path{slice.cpp} carries out the two recursions with integer masks.
+It takes no input.\footnote{An earlier proof of Theorem~\ref{thm:q7}
+used \(21\) clausal refutations obtained with Glucose~\cite{glucose}
+through PySAT~\cite{pysat}. The recursion is independent of those traces.}
+It reconstructs the \(64\) vertex neighborhoods
+at every terminal choice and recomputes the star counts on both
+sides. The minimum \(80\) is attained both at \((e(H),S')=(130,155)\)
+and at \((132,158)\). The lower bound is checked separately by
+\path{lower.py}, which reads the directions at the \(64\) even
+vertices and tests all \(672\) squares.
+
+\section{The eight-cube}\label{sec:q8}
+
+\subsection{Empty squares and centers}
+Suppose that a \(C_4\)-free graph in \(Q_8\) has at least \(683\)
+edges. Extend it to an inclusion-maximal such graph \(X\), and
+write \(m=e(X)\). Let \(Z\) consist of the empty squares and \(O\)
+of the squares with just two opposite edges. Write \(r_x=8-d_X(x)\)
+and \(u_x=(r_x-2)(r_x-3)/2\).
+Lemma~\ref{lem:square}, or counting pairs of incident missing edges,
+gives
+\begin{equation}\label{eq:excess}
+ |Z|-|O|=1792-7(1024-m)+\sum_x\binom{r_x}2
+        =3m-2048+\sum_x u_x .
+\end{equation}
+In particular \(|Z|>|O|\). We compare the two counts locally.
+
+For each missing edge \(e\), let \(t_e,b_e\) count the members of
+\(Z,O\), respectively, containing \(e\). We call \(e\) a
+\emph{center} if its endpoints both have degree five and
+\((t_e,b_e)=(2,3)\). Its two empty squares will be called its own
+squares. For an edge or vertex \(A\), write \(A+h\) for its
+translate in direction \(h\). Use \(P_e,R_e,K_e\) for the sets
+of transverse directions giving an empty square, a member of \(O\),
+and a square with all three other edges present, respectively.
+For a center they have sizes \(2,3,2\). Indeed both endpoints
+already miss the direction of \(e\) and the two directions of \(P_e\).
+The three edges \(e+h\), \(h\in R_e\), are its \emph{partners}.
+
+Call a center \emph{strong} if, for each of its own squares \(q\)
+and each \(h\in R_e\), all four edges joining \(q\) to \(q+h\)
+are present and \(e+h\) is the only missing edge of \(q+h\).
+Let \(M,G\) count all centers and strong centers, respectively. Put
+\[
+ U=\sum_{e\ {\rm missing},\ t_e=0} b_e,\qquad m'=M-U,\qquad c=G-U.
+\]
+
+\begin{lemma}[Distribution on empty squares]\label{lem:discharge}
+There are nonnegative weights \(\sigma(q)\), \(q\in Z\), and
+\(V(x)\), \(x\in Q_8\), satisfying
+\begin{equation}\label{eq:account}
+ \sum_{q\in Z}\sigma(q)+4\sum_x V(x)=2m'-4(3m-2048).
+\end{equation}
+A square containing a center has weight zero, one or at least two.
+If it contains \(l\ge2\) centers its weight is at least \(4l-4\).
+Every center which is not strong has an own square of weight at least
+two. In particular
+\begin{equation}\label{eq:strong}
+ M\ge m'\ge c\ge2(3m-2048).
+\end{equation}
+When all degrees are at least three, the weights can be chosen so
+that \(4V(x)\ge2\) at degree three and \(4V(x)=4\) at degree seven.
+\end{lemma}
+
+\begin{proof}
+Give each missing edge of a square in \(O\) half a unit and
+divide its receipts equally among its \(t_e\) empty squares if
+\(t_e>0\). Also distribute part of \(u_x\) among the empty squares
+through \(x\), leaving \(V(x)\) at \(x\). Let \(p(q)\) denote the
+sum received by \(q\) and \(l(q)\) its number of centers. Set
+\[
+ \sigma(q)=4p(q)-4+l(q).
+\]
+Since \(\sum p(q)=|O|-U/2+\sum_x(u_x-V(x))\) and each center lies
+in two empty squares, \eqref{eq:excess} gives~\eqref{eq:account}.
+The corner contributions and the local assertions are proved in
+Appendices~\ref{app:discharge}--\ref{app:small}. Reserve two units for each center
+which is not strong on an own square of weight at least two.
+A square with \(l\ge2\) centers can meet all these reservations,
+since \(4l-4\ge2l\). Subtracting \(2(M-G)\) from the right of
+\eqref{eq:account} gives~\eqref{eq:strong}.
+\end{proof}
+
+\subsection{Restrictions on a counterexample}
+A center contributes one to \(M\) and is determined by the seven
+squares through a single edge. The same locality holds for the
+summands defining \(U\). We bound both \(M\) and \(m'\)
+by comparing the patterns at edges with their restrictions
+to four-faces.
+
+Let \(n_i\) be the number of vertices of degree \(i\). At an oriented
+ambient edge encode each transverse square by the sum of the
+indicators of its two transverse edges and its opposite edge,
+with weights \(1,2,4\), in that order from the initial endpoint.
+Call this number its flag. On a retained edge set \(a_e\) equal to
+the number of flags 3 minus the number of flags 5.
+
+\begin{lemma}[Local prices, A]\label{lem:price}
+The bounds in Table~\ref{tab:prices} hold for an inclusion-maximal
+\(C_4\)-free subgraph of \(Q_8\), under the indicated additional
+conditions. All decimals in the table are exact.
+For the second row there are nonnegative losses \(\lambda_e\) on
+the ambient edges with
+\[
+ \sum_e\lambda_e\le8(6.907910037-m').
+\]
+A missing edge at a vertex of degree two has loss at least \(0.45\),
+and at least \(3.36\) if \(t_e=2\). For a retained edge oriented
+from a vertex of degree seven, \(\lambda_e+a_e\ge1.6\).
+\end{lemma}
+
+\begin{table}[H]
+\caption{Upper bounds in Lemma~\ref{lem:price}. In rows \(2\)--\(6\),
+\(m=683\). In the last row adjacency is in \(Q_8\).}
+\label{tab:prices}
+\centering\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+&Additional degree restriction&Quantity&Upper bound\\
+\midrule
+1&None&\(M\)&\(7.796055390-5.938137702(m-683)\)\\
+2&None&\(m'\)&\(6.907910037\)\\
+3&None&\(m'+2.4n_3\)&\(7.248453302\)\\
+4&\(4\le d\le6\)&\(m'+0.27n_4\)&\(6.523516753\)\\
+5&\(4\le d\le6\)&\(m'+0.66n_4\)&\(7.631380864\)\\
+6&As in row 5, no adjacent fours&\(m'+0.32n_4\)&\(6.305668488\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We express an upper bound on the quantity in each row as a sum of
+functions of ambient edges with their seven flags, of vertices
+with their incident squares, and of four-faces. The terms introduced
+in passing between these three sums cancel or have nonnegative
+total. Appendix~\ref{app:price} gives the identities and the finite
+maximizations. The losses are the differences between the maximum
+edge price and the actual prices, in the normalization given there.
+\end{proof}
+
+For \(m\ge684\), \eqref{eq:strong} and row 1 would give
+\[
+ 8\le M\le7.796055390-5.938137702=1.857917688.
+\] Henceforth \(m=683\). The first two rows give
+\begin{equation}\label{eq:range}
+ M\le7,\qquad 2\le c\le m'\le6,\qquad U\le7-m',\qquad
+ \sum_q\sigma(q)+4\sum_x V(x)=2m'-4\le8.
+\end{equation}
+
+\begin{lemma}[Three ranges]\label{lem:ranges}
+The degrees are between three and seven, and \(j=c-n_3-2n_7\ge2\).
+The following cases, taken in order, exhaust the possibilities.
+\begin{enumerate}
+\item[\rm B.] \(j\le3\) and either \(m'\le4\) or \(n_7>0\).
+\item[\rm C.] The remaining cases with \(m'=4,5\). All degrees
+are between four and six, and \(n_4\le5,3\), respectively.
+For \(m'=4\) every center is strong.
+\item[\rm D.] \(m'=6\). All degrees are five or six.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The corner bounds in Appendix~\ref{app:corners} give \(4V(x)>8\)
+at degrees zero, one and eight. At degree two, in units of \(1/24\),
+the vertex has \(144\) and distributes at most \(90+3k\), where
+\(k\) of the six missing edges have \(t_e=2\).
+It must distribute at least \(144-6(2m'-4)\)
+by~\eqref{eq:range}. This excludes \(m'\le4\) and requires \(k=6\)
+for \(m'=5\) or \(k\ge2\) for \(m'=6\). The corresponding lower
+bounds on the total loss are
+\(6\cdot3.36>8(6.907910037-5)\) and
+\(2\cdot3.36+4\cdot0.45>8(6.907910037-6)\).
+
+At a vertex of degree seven the sum of \(a_e\) over its seven
+outgoing retained edges is zero. A square with both incident
+edges and exactly one far edge present gives a 3 and a 5 when
+read along the two edges. No other square contributes. Hence
+the total loss is at least \(7\cdot1.6\), impossible if \(m'=6\).
+
+Use the degree-three version of Lemma~\ref{lem:discharge} from now
+on. After reserving two units for each center which is not strong
+we have \(2n_3+4n_7\le2c-4\). This gives \(j\ge2\).
+Row 3 excludes two degree-three vertices, since they require
+\(m'\ge4\), and one such vertex requires \(m'\le4\). Two vertices
+of degree seven would require \(m'=6\). Degrees three and seven
+cannot both occur since that would require \(m'\ge5\).
+Thus either exceptional degree puts us in B. Outside B we have
+\(m'\ge4\), and \(m'=4\) gives \(c=4\), so \(G=M\).
+Row 5 gives the two bounds in C. At \(m'=6\) row 4 first gives
+\(n_4\le1\). Row 6 now applies and gives \(n_4=0\).
+\end{proof}
+
+\subsection{Sharing the weight of a square}\label{sec:sharing}
+By~\eqref{eq:range}, the total weight is \(2m'-4\).
+If \(m'\) centers each accounted for two units, with no weight
+counted twice, the total would be at least \(2m'\), a contradiction.
+For a center whose own squares contribute less than two we also
+use squares at its partners. We first bound the number of centers
+that can compete for the same contribution.
+
+A center is \emph{active} if each partner lies in an empty square.
+Each inactive center accounts for at least one incidence in \(U\).
+Two centers using the same edge for this purpose use different
+directions. Thus at least \(m'\) centers are active and at least
+\(c\) are both active and strong.
+
+Classify centers by the unordered pair of weights of their own
+squares. Call them of type \(00\) or \(01\) for the pairs \((0,0)\)
+and \((0,1)\), and of type \(*\) otherwise. The first two types
+are strong. We record a consequence of the small weights proved
+in Appendix~\ref{app:small}. On a zero-weight square containing a
+center, all four vertices have degree five. Outside its two square
+directions each vertex misses just one direction. The endpoints of
+the center miss the same direction and the other two vertices miss
+two distinct directions different from it. Consequently, on the
+other own square the two edges adjacent to the center have \(t=1\).
+Indeed the only possible second empty square on either edge would
+use the transverse direction of the zero-weight square, where the
+necessary parallel edge is present. In particular the weight-one
+square of a type \(01\) center has four degree-five vertices.
+Indeed the mixed cases in Appendix~\ref{app:small} require both adjacent
+edges to have \(t=2\). The extra incidence with \(O\) must be on
+the opposite edge with \(t=2\).
+
+We shall select some active strong centers as recipients. Each such
+center \(e\) makes a request on every empty square containing a
+partner \(e+h\), \(h\in R_e\). Call these its \emph{contact squares}.
+The direction of the square transverse to the partner lies in
+\(R_e\) or \(K_e\), since the strong center condition excludes \(P_e\). Call the
+request an \(R\)-request in the former case and ordinary in the
+latter. Distinct partners of the same center cannot lie on one
+square.
+
+\begin{lemma}\label{lem:sharing}
+A missing edge is a partner of at most one strong center.
+At most three recipients can have partners ending at the same
+vertex of degree four, and at most two if all degrees are at most six.
+\end{lemma}
+\begin{proof}
+Suppose \(T+h,T+k\) are strong centers with partner \(T\).
+If \(k\in P_{T+h}\), the strong center condition in direction \(h\)
+forces \(T+k\) present. Thus both transverse \(k\)-edges at
+\(T+h\) are present. Interchanging \(h,k\) gives the other two
+edges needed for a four-cycle with the \(h,k\)-edges at either
+endpoint of \(T\).
+
+Let \(S\) be the four retained directions at \(x\).
+Index the recipients by the directions \(i\) of their partners
+at \(x\). Write \(h_i\in S\) for the direction back to the center,
+and \(P_i\subset S\setminus\{h_i\}\) for its two empty-square
+directions. The \(h_i\) are distinct. Otherwise the common endpoint
+\(x+h_i\) would miss both partner directions and the two directions
+of \(P_i\), all distinct. For two recipients exactly one of
+\(h_i\in P_k,\ h_k\in P_i\) holds. If neither holds, the square
+through \(x\) on \(h_i,h_k\) is full. If both hold, for example
+the edge in direction \(h_i\) at \(x+h_k\) is missing for the
+second center but is a required joining edge for the first.
+There is just one direction in \(S\setminus(P_i\cup\{h_i\})\).
+Hence the number \(u\) of recipients satisfies \(\binom u2\le u\).
+For three, the three excluded directions form a directed triangle
+on the \(h_i\), leaving the fourth direction \(s\) in every \(P_i\).
+At \(x+s\) the edge in direction \(s\), the three joining edges
+in directions \(h_i\), and the three edges in directions \(i\)
+are present. This gives degree at least seven.
+\end{proof}
+
+After making the reservations specified below, let \(d\) be the
+remaining weight of a square in the chosen units. Write \(T\)
+for the sum of the weights of its requests, \(R\) for the sum
+over its \(R\)-requests, and \(\rho\) for a priority level.
+A request of weight \(w\) receives
+\begin{equation}\label{eq:share}
+ \begin{cases}
+ \lfloor w\max\{d/T,\min(\rho,d/R)\}\rfloor & (R\text{-request}),\\
+ \lfloor w\min\{d/T,\max(0,(d-\rho R)/(T-R))\}\rfloor
+       & (\text{ordinary}).
+ \end{cases}
+\end{equation}
+Only the line for a request actually present is evaluated.
+If \(d\ge\rho T\) this divides proportionally. Otherwise the
+\(R\)-requests share \(\min(d,\rho R)\) proportionally, and the
+ordinary requests share the remainder. Thus the total never
+exceeds \(d\). In B and C a recipient also receives a contribution
+from each degree-four endpoint of its partners.
+
+\begin{table}[H]
+\caption{Distribution in the three ranges. The last column gives
+the additional amount from each degree-four endpoint \(x\).}
+\label{tab:rules}
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Range&Units per weight one&Recipients and weights&\(\rho\)&Vertex contribution\\
+\midrule
+B&12&\(00:1\)&9&\(\lfloor16V(x)\rfloor\)\\
+C&30&\(00:6,\ 01:1\)&\(37/6\)&\(\lfloor60V(x)\rfloor\)\\
+D&12&\(H:16,\ L:5\)&\(17/16\)&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only active members of the indicated classes receive shares.
+The classes \(H,L\) are defined in Section~\ref{sec:high}.
+Lemma~\ref{lem:sharing} gives the vertex bounds
+\(3\cdot16V(x)\le12\cdot4V(x)\) and
+\(2\cdot60V(x)\le30\cdot4V(x)\), respectively.
+The three finite lemmas below concern the share of a single
+recipient or a necessary equality configuration. Their verification
+is given in Appendix~\ref{app:encoding}.
+
+\subsection{The first range}\label{sec:low}
+In B reserve two units of \(\sigma\) for every center which is
+not strong, and one for every strong center other than type \(00\),
+whether active or not. Divide each reservation equally between
+the positive own squares of the center. Lemma~\ref{lem:discharge}
+ensures that each square suffices, including when only one own
+square is positive. Let \(\sigma'\) be the remainder and \(b_0\)
+the number of strong centers other than type \(00\).
+By \eqref{eq:range}, on subtracting the reservations and the
+minimum contributions at degrees three and seven,
+\begin{equation}\label{eq:first}
+ \sum_q\sigma'(q)+4\sum_{d(x)=4}V(x)\le2j-4-b_0.
+\end{equation}
+There are at least \(c-b_0\) active centers of type \(00\).
+
+\begin{lemma}[Minimum share, B]\label{lem:low}
+In range B, using \(12\sigma'\) in~\eqref{eq:share} and the
+vertex contribution in Table~\ref{tab:rules}, every recipient
+receives at least \(9\).
+\end{lemma}
+
+Combining Lemma~\ref{lem:low} with~\eqref{eq:first} gives
+\[
+ 9(j-b_0)\le9(c-b_0)\le12(2j-4-b_0).
+\]
+This requires \(48+3b_0\le15j\), whereas \(j\le3\).
+
+\subsection{The two intermediate cases}\label{sec:middle}
+In C let \(a,b,z\) count the active centers of types \(00,01,*\),
+respectively, and put \(A=a+b+z\ge m'\).
+Each center counted by \(b\) can reserve one unit on its positive
+own square, and each counted by \(z\) can reserve two, divided
+equally among its positive own squares. Indeed a single positive
+square for type \(*\) has weight at least two, and a square with
+\(l\ge2\) centers has weight at least \(2l\). Thus
+\begin{equation}\label{eq:cost}
+ b+2z\le2m'-4 .
+\end{equation}
+Use this only as a count. For the actual distribution multiply
+\(\sigma\) by \(30\) and reserve \(30\) for each active center of
+type \(01\) and \(36\) for each active center of type \(*\), again
+dividing equally among positive own squares. There are no other
+reservations.
+
+\begin{lemma}[Minimum shares and equality, C]\label{lem:middle}
+In range C, each active type \(00\) center receives at least
+\(31\) for \(m'=4\) and at least \(37\) for \(m'=5\).
+For \(m'=5\), each active type \(01\) center receives at least
+\(6\) in addition to its reservation. For \(m'=4\), if there
+are exactly four active centers, all of type \(01\), the following
+two conditions cannot both hold.
+\begin{enumerate}
+\item every positive square has weight one and contains an active
+center of type \(01\),
+\item every vertex of degree four has \(V(x)=0\).
+\end{enumerate}
+\end{lemma}
+
+For \(m'=4\) the total \(120\) is at least \(30A+a+6z\).
+Thus \(A=b=4\). The four positive own squares exhaust the total,
+giving precisely the equality excluded by Lemma~\ref{lem:middle}.
+
+For \(m'=5\) we have
+\[
+ 180\ge37a+36b+36z=36A+a.
+\]
+Hence \(A=5,\ a=0\), each type \(01\) center receives exactly
+six beyond its reservation, and no weight is lost even in taking
+integer parts. Equation~\eqref{eq:cost} gives \(z\le1\).
+
+If \(z=0\), every square has residual weight divisible by five.
+Indeed \(t_e\le3\) since the minimum degree is four, so \(6\sigma(q)\)
+is integral by Appendix~\ref{app:corners}. All requests have weight
+one. A share of \(37/6\) before rounding is impossible. The
+other possibilities are equal division among all requests or
+among the \(R\)-requests alone. At most four requests share a
+square, so each integral share is a multiple of five. The same
+holds for the vertex term, since \(60V=(5/2)(24V)\) and \(24V\)
+is integral. This cannot give six.
+
+If \(z=1\), the four type \(01\) centers and the type \(*\)
+center exhaust the six units in~\eqref{eq:cost}. Each positive own
+square of a type \(01\) center therefore has weight one and is
+used by it alone. Indeed a square shared with another active center
+has weight at least four and their reservations there total at
+most three, with strict slack also for more centers. All vertex
+remainders vanish.
+If the type \(*\) center has one positive square it has weight
+two, leaving \(60-36=24\) to be divided among four recipients.
+All four edges must then be partners. Apart from the center,
+the two adjacent edges have \(t\le2\) and the opposite one has
+\(t\le3\). Each has \(b_e\ge1\), so their contributions to
+\(\sigma\) are at least \(1+1+2/3>2\), a contradiction.
+Otherwise its two squares each have weight one, leaving twelve
+on each. Each needs two recipients. By the weight-one
+classification in Appendix~\ref{app:small}, at most one edge
+other than the center has \(b_e>0\) on either square. Thus each square has exactly two requests, each receiving
+six, and both squares use the center as a partner.
+Lemma~\ref{lem:sharing} gives the same recipient twice,
+contradicting its total of six.
+
+\subsection{The last case}\label{sec:high}
+In D all degrees are five or six. Thus \(V=0\), \(U\le1\),
+\(\sum_q\sigma(q)=8\), and
+\begin{equation}\label{eq:pure}
+ \sigma(q)=\sum_{e\subset q}2b_e/t_e-4+l(q).
+\end{equation}
+Partition the active centers into three classes. Let \(L\)
+consist of type \(01\), \(H\) of the other strong centers having
+an own square of weight zero, and \(J\) of all remaining active
+centers. Use the same letters for their sizes and put \(A=H+L+J\).
+In units of \(1/12\) reserve twelve on the positive square for
+each member of \(L\). For each member of \(J\) make the following
+reservations on its two squares, in the indicated order.
+\[
+\begin{array}{c|cccc}
+ \text{weights}&(0,\ge2)&(1,1)&(1,\ge2)&(\ge2,\ge2)\\ \hline
+ \text{reservations}&(0,16)&(12,12)&(12,4)&(8,8).
+\end{array}
+\]
+Members of \(H\) and inactive centers reserve nothing.
+As above, no square is overdrawn. If \(b_1\) counts the \((1,1)\)
+members of \(J\) and \(P\) is the total remainder, then
+\begin{equation}\label{eq:last}
+ P=96-12L-16J-8b_1,\qquad
+ 16H+5L-P=16(A-6)+L+8b_1 .
+\end{equation}
+
+\begin{lemma}[Minimum shares and equality, D]\label{lem:high}
+In range D, every member of \(H\) receives at least \(16\)
+and every member of \(L\) at least \(5\) from~\eqref{eq:share}.
+If \(L=0\) and a member of \(H\) receives exactly \(16\), then
+each of its contact squares with positive remainder has remainder
+\(48\) and its request there is ordinary.
+\end{lemma}
+
+Since \(A\ge6\), Lemma~\ref{lem:high} and~\eqref{eq:last} force
+\(A=6,\ L=b_1=0\), with equality throughout. Every positive
+remainder is distributed. Equal division of \(48\) among one
+to four recipients gives \(48,24,16,12\), respectively.
+Each recipient receives exactly \(16\), so it uses just one
+square with positive remainder and each such square has three
+recipients.
+
+Each member of \(J\) is of type \(*\), so the argument
+of~\eqref{eq:cost} gives \(2J\le8\). Since \(3\mid H\), we have
+\(J=0\) or \(3\). If \(J=3\), there is only one square with a
+positive remainder. Each member of \(J\) has an own square of
+weight at least two, since \(b_1=0\). Such a square always has
+a positive remainder. With one center it reserves at most \(16\)
+of at least \(24\), and with several it has at least \(24\) per
+center. Thus the three centers lie on one square, of weight at
+least \(4\cdot3-4=8\). All other squares have weight zero.
+Two of the three centers are adjacent, contradicting the property
+of the other own square in Section~\ref{sec:sharing}.
+
+We have \(H=6,J=0\), with no reservations. Each positive square
+has weight four. We show that no such square \(q\) contains a
+center \(e\). Call a direction outside a square \emph{complete}
+if all four edges joining the square to its translate are present.
+In a square with degrees five or six, a vertex has at most one
+missing direction outside the square. Call this its extra missing
+direction. The endpoints of an edge with \(t=2\) have the same
+extra missing direction.
+
+\emph{First suppose \(e\) is not a requesting partner on \(q\).}
+The three other edges are partners and each has \(b\ge1\).
+Their total edge contribution in~\eqref{eq:pure} is at most four,
+so at least two have \(t=2\). Together with \(e\) they connect
+all four vertices. Thus all extra missing directions agree,
+leaving five complete directions. Each ordinary request gives a
+complete direction along which the translated square lacks just
+the translate of the requesting partner. Indeed the other two
+sides and the opposite edge are present by the ordinary flag at
+the requesting center. Here completeness follows because both
+endpoints of the partner retain the direction and all extra missing
+directions agree. The three directions are distinct and disjoint
+from \(R_e\), whose three directions are complete as well. This
+requires six of the five directions.
+
+\emph{Now suppose \(e=a+h\) is the partner of a recipient \(a\).}
+Its other own square \(w\) is also requested by \(a\), so
+\(\sigma(w)=0\). Both directions of \(P_e\) are in \(K_a\).
+For \(q\) this is the ordinary request condition. For the transverse
+direction \(l\) of \(w\), membership in \(R_a\) would make both
+\(a,a+l\) missing in \(w+h\), contrary to the zero-square property
+in Appendix~\ref{app:zero}. Conversely \(P_a\subset K_e\) by the
+definition of a strong center. Thus \(R_e=R_a\).
+
+Choose \(s\in R_a\setminus\{h\}\). Both \(a+s,e+s\) are missing.
+At either endpoint the retained edges in directions \(h,s\) at
+\(a\) and \(s\) at \(e\) force the edge in direction \(h\) at
+\(a+s\) to be missing. Hence \(a+s,e+s\) are opposite edges of
+an empty square. Its direction \(s\) is complete and contributes
+two incidences with \(O\). This square has positive weight.
+Indeed if zero, the property for a zero-weight contact square
+in Appendix~\ref{app:zero} would require just one incidence in
+direction \(s\). The proof of that property uses only the strong center
+condition on \(a\). But the request of \(a\) on this positive square is
+an \(R\)-request since \(h\in R_a\), a contradiction.
+
+All six recipients are therefore of type \(00\). We use the
+following geometric fact.
+\begin{lemma}[Three ordinary requests]\label{lem:triple}
+Suppose all degrees are five or six. Three active centers of type
+\(00\) cannot make ordinary requests through three different edges
+of one square if all their other contact squares have weight zero.
+\end{lemma}
+The proof is given in Appendix~\ref{app:triple}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:q8}]
+In D each of the two positive squares has three ordinary requests.
+Fix one of them. The other contact squares of each of its three
+recipients have weight zero. Lemma~\ref{lem:triple} excludes this last possibility.
+Sections~\ref{sec:low} and~\ref{sec:middle} exclude B and C, so
+Lemma~\ref{lem:ranges} gives \(f(8)\le682\). For the lower bound
+the edge list \path{control682.edges} in the supplementary material
+has \(682\) distinct cube edges. Of the \(1792\) squares, \(301\)
+have one retained edge and \(1491\) have three. Hence \(f(8)=682\).
+\end{proof}
+
+\section{The asymptotic density bound}\label{sec:asymptotic}
+
+\subsection{Two scores and the bound they imply}
+
+We use rooted coordinate faces in the sense of Baber~\cite{baber}.
+Identify a coordinate \(k\)-face \(R\) with \(\{0,1\}^k\). For a
+direction \(j\) outside \(R\), its extension letter is the pair
+\((m_j,o_j)\): the subset \(m_j\) of root vertices whose edges in
+direction \(j\) are retained, and the retained edge set \(o_j\) on
+the opposite face, transported back to \(R\) along \(j\). The root
+edge set and all letters use the same labelling. An isometry of
+\(R\) acts simultaneously on them. For a fixed labelled root,
+independent samples of directions have independent letters.
+Requiring the directions to be distinct changes
+the expectation of a fixed bounded function by \(O(n^{-1})\).
+The same estimate holds for any fixed number of sampled directions
+and is uniform over \(G\subseteq Q_n\). All following occurrences
+of the error term refer to this limit with fixed local dimensions
+and coefficients.
+
+For a \(C_4\)-free graph \(J\) on \(Q_7\), the certificate uses an
+integer score \(\Gamma(J)\) and a nonnegative charge \(\mathcal A(J)\)
+defined below from coordinate faces of \(J\).
+Write \(S_0=2^{46}\) and \(D_0=14\cdot12\cdot10S_0\). The following
+three bounds have different scopes. The first and third concern a
+uniform seven-face \(F\) in an arbitrary \(C_4\)-free graph
+\(G\subseteq Q_n\), while the second is pointwise on \(Q_7\).
+\begin{align}
+ \E\Gamma(G[F]) &\ge D_0\rho(G)-O(n^{-1}),\label{eq:asymp-score}\\
+ \Gamma(J)&\le B+t\mathcal A(J),\label{eq:asymp-point}\\
+ \E\mathcal A(G[F])&\le \frac{I}{32S_0}+s\rho(G)+O(n^{-1}).\label{eq:asymp-charge}
+\end{align}
+Here \(B\) is the score ceiling for ordinary seven-faces, \(t\ge0\)
+prices the contribution of exceptional types, and \(s\) and \(I\)
+control the mean charge. Table~\ref{tab:asymp-parameters} gives the
+exact parameters. Combining the three estimates and letting
+\(n\to\infty\) along extremal graphs gives
+\begin{equation}\label{eq:asymp-result}
+ \pi_\square(C_4)\le\frac{B+tI/(32S_0)}{D_0-ts}<0.59088405 .
+\end{equation}
+The denominator is positive since \(s<0\). The strict comparison
+uses exact arithmetic with the parameters in the table.
+
+\subsection{The seven-face score and its exceptional types}
+
+The basic four-face scores are the edge density with rooted flag
+corrections. In the limiting sampling rule, a Gram correction has
+expectation equal to an average squared norm of a linear form in
+the extension frequencies. The certificate also uses a quadratic
+form supported on a triangle-free compatibility graph and cubic
+forms given as sums of nonnegative terms. For the quadratic form,
+if \(p\) is the nonnegative vector after diagonal scaling and
+\(U\) is the adjacency matrix of the compatibility graph, the
+Motzkin--Straus inequality gives \(p^{\mathsf T}Up\le
+(\sum_i p_i)^2/2\)~\cite{ms}. Thus the quadratic form with matrix
+\(\boldsymbol{1}\boldsymbol{1}^{\mathsf T}-2U\) is nonnegative.
+These certificates verify the corrections as polynomials in the
+extension frequencies.
+
+To pass from four- to five-faces, the score uses paired extensions of
+each three-face root. The identity
+\(\|u\|^2+\|v\|^2-\|u-v\|^2=2\langle u,v\rangle\)
+makes the resulting expectation a sum of squared means in the
+independent sampling rule. Ceiling the unary terms and flooring the
+subtracted distances only increase the score. A second paired
+extension correction has the same nonnegativity property. The
+integer five-face score \(\gamma_5\) satisfies
+\(\E\gamma_5\ge10S_0\rho(G)-O(n^{-1})\); its formula is given in
+Appendix~\ref{app:five-score}. For \(\mathcal F_k(J)\) the set of
+coordinate \(k\)-faces of \(J\), define
+\[
+ \Gamma(J)=2\sum_{F_5\in\mathcal F_5(J)}\gamma_5(J[F_5]).
+\]
+The factor two counts the six-facets containing each five-face.
+Uniform nested face sampling proves~\eqref{eq:asymp-score}.
+
+\begin{lemma}[High-score catalogue]\label{lem:high-score-catalogue}
+Every \(C_4\)-free \(J\subseteq Q_7\) with \(\Gamma(J)\ge B+1\)
+is isometric to one of the \(192\) types in \path{frontier.json}.
+Each listed type has the score recorded there.
+\end{lemma}
+
+\begin{proof}
+Appendix~\ref{app:high-types} gives the anchor coverage and proves the
+pruning bounds. The \texttt{all} mode of \path{asymptotic/verify.py}
+starts at the four-face catalogue, regenerates the high-score five-
+and six-face lists and the seven-face starting assignments, and
+checks the resulting types and scores against \path{frontier.json}.
+\end{proof}
+
+\subsection{Controlling the mean charge}
+
+For a \(k\)-face \(R\) of \(J\), let \(E_R(J)\) be its multiset of
+\(q=7-k\) letters. The root term \(w_R(E_R(J))\) is zero on repeated
+letters. Otherwise transport the root to its least edge mask under
+cube isometries and take the lexicographically least sorted letter
+list among transports with that root mask. The weight of this key
+is the entry of \path{kernel.json}, with zero for absent keys.
+Let \(d_4(F_4)\) be the entry of \texttt{direct\_four} in
+\path{local.json} at the least edge mask of \(J[F_4]\), again with
+zero for absent keys. Define
+\[
+ \mathcal A(J)=\sum_{k=1}^5\frac{\sum_{R\in\mathcal F_k(J)}w_R(E_R(J))}
+                                  {2^{7-k}\binom7k}
+       +\frac{1}{280}\sum_{F_4\in\mathcal F_4(J)}d_4(F_4).
+\]
+
+\begin{lemma}[Pointwise charge check]\label{lem:pointwise-charge}
+The inequality \(\Gamma(J)\le B+t\mathcal A(J)\) holds for every
+\(C_4\)-free \(J\subseteq Q_7\).
+\end{lemma}
+
+\begin{proof}
+All weights are nonnegative. For \(\Gamma(J)\le B\) the inequality
+follows. For the other types, the \texttt{flags} mode of
+\path{asymptotic/verify.py} sums the weights over all marked roots of
+each type in Lemma~\ref{lem:high-score-catalogue} and checks the inequality
+in exact arithmetic.
+\end{proof}
+
+Conditional on a fixed labelled root, the expectation of its root term
+is, up to \(O(n^{-1})\),
+\begin{equation}\label{eq:asymp-root}
+ q!\sum_{|E|=q}w_R(E)\prod_{a\in E}p_a ,
+\end{equation}
+where \(p_a\) is the frequency of letter \(a\). This formula keeps
+all letters in the same root frame.
+
+The certificate bounds~\eqref{eq:asymp-root} on the probability
+simplex. One useful reduction is to move the combined mass of two
+letters that never occur together in a positive term onto one of
+them. With their sum fixed the polynomial is affine in the two
+masses, so one endpoint gives at least its current value. Iterating
+leaves a support in which every pair occurs together in a positive
+term. Product bounds on these supports and grouping of disjoint
+letter classes give the archived root inequalities. Face
+averaging, including a transfer from the five-roots to their
+four-facets, yields a linear combination of four-face statistics.
+After adding further rooted nonnegative corrections and clearing
+denominators, the certificate supplies a four-face integer price
+\(h\) such that
+\begin{equation}\label{eq:asymp-price}
+ \E\mathcal A(G[F])-s\rho(G)\le\frac{\E h(G[F_4])}{32S_0}+O(n^{-1}),
+\end{equation}
+where \(F_4\) is a uniform four-face.
+
+To bound the expectation on the right, maximize the mean of \(h\)
+on the four-faces of a single six-cube. The price on one four-face
+limits the prices on adjacent four-faces because their common
+edges must agree. In particular, when a four-face lies outside a
+distinguished list, use it as a base face of a five-cube. All eight
+adjacent four-faces share a single choice for the matching in the
+fifth direction. Maximizing their compatible prices with that
+matching fixed improves the bound over separate maximization.
+\begin{lemma}[Six-face price bound]\label{lem:six-face-price}
+For every \(C_4\)-free \(L\subseteq Q_6\), the mean of \(h\) on its
+coordinate four-faces is at most \(I\).
+\end{lemma}
+
+\begin{proof}
+Appendix~\ref{app:charge} defines \(h\) and splits all six-faces according
+to their five-facet types. The \texttt{delta} mode of
+\path{asymptotic/verify.py} evaluates the four-face prices, the exact
+matching bound for the five-facet cases, and the remaining six-face
+enumeration. Both cases give the bound \(I\).
+\end{proof}
+
+By nested face sampling Lemma~\ref{lem:six-face-price} gives
+\(\E h(G[F_4])\le I\). Substitution in~\eqref{eq:asymp-price} proves
+\eqref{eq:asymp-charge} and Theorem~\ref{thm:asymptotic}.
+
+\appendix
+\raggedbottom
+\section{Symmetry and enumeration for the seven-cube}\label{app:certificates}
+
+\subsection{Layer patterns}
+A pattern specifies the horizontal direction sets of size at least
+three in one layer in the proof of Lemma~\ref{lem:twoholes}.
+If \(h\in\{0,1\}\) horizontal three-faces are missing, let \(l\)
+denote the number of unspecified positions and \(a,b,c\) the
+numbers of sets of sizes three, four and five. Then
+\[
+ a+b+c=16-l,\qquad a+4b+10c=40-h,\qquad l\equiv h\pmod3.
+\]
+Two positions of size five have distance four. Translating one to
+zero shows there are at most two, since any two distinct four-subsets
+of five directions have symmetric difference of size two.
+
+Label positions by five-bit words. A horizontal face is specified by
+its free directions and the word obtained by clearing those directions.
+At the first recursion the candidates for a face are the four roots
+of the specified parity and all supersets of its free triple.
+For every pair \(i,j\) in the proposed set at \(v\), inspect the
+previously assigned set at \(v+i+j\), where addition denotes
+coordinate flips. That set must not contain both \(i,j\).
+The enumeration gives \(116{,}272\) patterns for \(h=0\)
+and \(47{,}408\) for one prescribed missing face.
+
+\subsection{Relative positions and completion}
+In the first case of Lemma~\ref{lem:twoholes} the group of horizontal
+even translations and coordinate permutations has order \(16\cdot5!=1920\).
+In the second case the stabilizer of the prescribed face has order
+\(4\cdot3!\cdot2!=48\). The translation must be even and supported on
+the free triple. The permutation preserves the triple setwise.
+These groups give \(82\) and \(2477\) orbits, respectively, on
+the lower patterns. The upper patterns are all retained with their
+labels. Indeed any transformation applied below must also be applied
+above. Flipping bit zero of the upper patterns exchanges the chosen
+parity and preserves the prescribed face when there is one.
+
+The two products of pattern counts are thus \(82\cdot116272\) and
+\(2477\cdot47408\). At each step of the second recursion, take the
+union of the squares which may still be supplied. A known set
+whose contribution overlaps a removed square cannot be selected.
+At an unspecified position include every direction pair which does
+not complete a horizontal square with an already specified set.
+Ignoring further conflicts only enlarges the union. Every uncovered
+square outside it must be missing. The two cases give \(1824\) and
+\(332\) terminal choices, respectively. These are counts for the
+chosen lower representatives.
+
+As a check, give each choice the size of its lower orbit. For
+\(r=|I\cap J|>0\) multiply the resulting count by \(6/r\), since
+exactly \(r\) axes serve as the common direction. For \(r=0\)
+multiply by \(80\), the number of possible horizontal missing faces
+for the fixed axis. Parity-preserving isometries are transitive on
+these faces. The result is \(5{,}817{,}600\) labelled graphs with
+the specified side even. The \(299\) classes under cube isometries,
+forgetting the specified side, give the same counts. Indeed a class
+with stabilizer of order \(s\) and \(w\) qualifying sides contributes
+\(2^6 6!\,w/(2s)\). The comparison in \path{compare.py} is
+independent of the recursion and is not needed for its coverage.
+
+\section{Distribution and finite verification for the eight-cube}\label{app:eight}
+
+\subsection{The corner contributions}\label{app:discharge}\label{app:corners}
+We prove the assertions of Lemma~\ref{lem:discharge} concerning
+the individual weights. Measure the contribution to \(p(q)\)
+in multiples of \(1/24\). An edge of \(q\) contributes \(12b_e/t_e\)
+in these units. At a corner \(x\) of \(q\) let \(r=r_x\), and let
+\(i\le j\) be the two incident \(t\)-values.
+The corner contributes \(P_r(i,j)\) as in Table~\ref{tab:angles},
+with the following adjustment for \(r=4\). Mark an incident
+edge with \(t=2\) if its other endpoint has degree five, and
+call its mark odd or even according to \(b_e\).
+At \((1,2)\) use \(6\) for an odd and \(12\) for an even mark.
+At \((2,2)\) use \(6\) if any mark is odd, and otherwise
+subtract \(3\) from \(6\) for each even mark.
+
+\begin{table}[H]
+\centering\small
+\caption{Corner contributions. Entry \(i\) lists \(P_r(i,j)\) in order
+of \(j=i,\ldots,r-1\). For \(r\le3\) the contribution is zero.}
+\label{tab:angles}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+\(r\)&\(i=1\)&\(i=2\)&\(i=3\)&\(i=4\)&\(i=5,6,7\)\\
+\midrule
+4&12,9,8&6,5&4&&\\
+5&24,18,12,12&12,11,11&7,7&6&\\
+6&24,24,16,12,12&18,12,12,12&8,7,7&6,6&6\\
+7&24,24,19,13,12,12&24,16,12,12,12&10,9,8,7&6,6,6&\(6,6\,/\,6\)\\
+8&24,24,19,13,12,12,12&24,19,13,12,12,12&14,9,9,9,8&6,6,6,6&\(6,6,6\,/\,6,6\,/\,6\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the \(r\) missing directions at \(x\) form the simple graph
+joining two directions when their square is empty. The degree
+of a direction is its \(t\)-value. Give a direction of degree \(i>0\)
+an allowance \(v_i\), divided equally among its \(i\) incidences.
+For \(r=4,5,6\) take the respective vectors
+\[
+ (6,6,6),\qquad (12,14,12,16),\qquad(15,18,12,12,15).
+\]
+For \(r=7,8\) take every \(v_i=24\).
+Before the adjustment the table gives
+\(P_r(i,j)\le v_i/i+v_j/j\).
+For \(r=5\), if at most one direction has degree four,
+the sum is at most \(16+4\cdot14=72\). Two such directions
+give at most \(74\), saving two on the edge between them.
+With \(h\ge3\) such directions all others have degree at least
+three, so the bound is \(60+4h-2\binom h2\le72\).
+
+At \(r=4\) only a leaf adjacent to an evenly marked degree-two
+direction can exceed the allowance, by three. Its component is
+a path on three or four vertices. On three vertices each edge
+costs at most twelve. On four, if both end edges cost twelve,
+the middle costs zero. If just one does, the other two cost at
+most \(6+6\) or \(9+3\), according as the other internal direction
+has an odd mark or no mark. Thus the bounds for \(4\le r\le8\)
+are respectively \(24,72,108,168,192\), all at most \(24u_x\).
+At \(r=6\) the bound is also at most \(90+3k\) if \(k\)
+directions have degree two.
+
+If the minimum degree is at least three we may replace the
+\(r=5\) row, in the same order, by
+\begin{equation}\label{eq:anglecut}
+ (24,18,12,12),\quad(12,19/2,17/2),\quad(7,13/2),\quad(11/2).
+\end{equation}
+Each entry is at most \(12/i+12/j\), so the total is at most
+\(60\), giving \(4V(x)\ge2\). At degree seven there is no
+empty square at the vertex, and \(4V(x)=4\).
+Below we check the square inequalities for both choices.
+In ranges C and D we have \(r\le4\), so \(24V\) is integral,
+\(t_e\le3\) and \(6\sigma\) is integral.
+
+\subsection{Complete directions}
+For an empty square \(q\), let \(r_1,\ldots,r_4\) be the numbers
+of missing directions at its successive corners, and put
+\(B=\sum_{e\subset q} b_e,\ T=\max_{e\subset q}t_e\).
+Each corner misses \(r_i-2\) outside directions. At the endpoints
+of an edge \(e\) these sets have at least \(t_e-1\) common elements.
+Omitting an edge of minimum \(t\) and bounding the union along the
+remaining path, we find at least
+\begin{equation}\label{eq:full}
+ f_q=\max\{0,11-\textstyle\sum_i r_i+
+                \sum_{e\subset q}t_e-\min_{e\subset q}t_e\}
+\end{equation}
+complete directions. In each, the translated square must have
+a missing edge, giving an incidence with \(O\) on the corresponding
+edge of \(q\). Thus \(B\ge f_q\).
+
+Call a square \emph{pure} if all four degrees are at least five.
+Then \(t_e\le2\). If \(T=1\), at least two complete directions
+give \(p(q)\ge1\). If \(T=2\), at least three give \(p(q)\ge3/4\).
+For \(p(q)<1\) there must be exactly three incidences, all on
+edges of \(t=2\). There are exactly three different extra missing
+directions at the corners, with one repeated on adjacent vertices.
+Thus all four degrees are five and just one edge has \(t=2\).
+That edge is a center, and \(\sigma(q)=0\).
+This proves nonnegativity on pure squares.
+
+Call other squares \emph{mixed} and their corners of degree at most
+four low. On a mixed square distinguish each edge having two
+degree-five endpoints, \(t=2\), odd \(b\), and both adjacent
+\(t\)-values one. If there are \(n\) such edges we show
+\begin{equation}\label{eq:mixed}
+                          4p(q)\ge4+n.
+\end{equation}
+For lower estimates in~\eqref{eq:full} we may replace \(r_i=2\)
+by three. Both incident edges then have \(t=1\), so this changes
+neither corner contributions nor marks.
+
+\subsection{Mixed squares of multiplicity at most two}
+For this paragraph count in units of \(1/4\), so a corner gives
+\(P_r(i,j)/6\). For \(T=1\) a corner with \(r\ge5\) or two
+degree-four corners suffice. With a single degree-four corner
+its two units and one incidence from~\eqref{eq:full} suffice.
+
+For \(T=2\) call an edge with \(t=2\) shared. Let \(e\) count
+the shared edges, \(h\) those with two low endpoints and \(g\)
+those with none. Let \(k\) count the low corners,
+\(a_x=r_x-3\) at each such corner, \(A=\sum a_x\), and
+\(\delta=[e=4]\). Then \(B\ge2-A+e-\delta\) and \(g\ge n\).
+At a low corner \(x\) let \(u\) count its incident shared edges,
+and \(w\) those leading to another low corner. If one corner already
+gives four units, the distinguished edges themselves give the
+additional \(n\). Otherwise
+\[
+ P_{r_x}(i,j)/6\ge a_x+1-u+w/2.
+\]
+For \(r_x=4\) this follows from the marking rule. For \(r_x=5\)
+the contribution is \(4-u\), for \(r_x=6\) only \(u=2\)
+can give less than four and gives three, and for larger \(r_x\)
+there is nothing to check. Summing uses
+\(\sum u=e+h-g,\ \sum w=2h\), so
+\begin{equation}\label{eq:short}
+ 4p(q)\ge A+k-e+g+B\ge2+k+g-\delta .
+\end{equation}
+
+For \(k\ge2\) this suffices except when \(k=2,e=4,g=0\).
+The low corners are opposite. If one has \(r\ge5\) the corner
+bound saves another unit. Otherwise \(B\ge3\), and if \(B=3\)
+some shared edge has odd \(b\), giving one unit at its low endpoint.
+
+For \(k=1\) we have \(w=0\). A corner with \(r\ge5\) saves at
+least one unit, and \(e=4\) gives \(g=2,n=0\). It remains to
+consider one degree-four corner with \(e<4\) and \(g=n\).
+For~\eqref{eq:mixed} to fail, integrality requires equality
+throughout~\eqref{eq:short}. Hence \(B=1+u+g\), all incidences
+are on shared edges and the corner gives \(2-u\). If \(u=1\)
+its shared edge has odd \(b\), and if \(u=2\) both are even.
+Together with the \(g\) distinguished edges this implies
+\(B\equiv u+g\pmod2\), a contradiction.
+
+\subsection{Pairing corners across a maximum edge}
+Suppose \(T\ge3\). Fix an edge with \(t=T\) and let its opposite
+edge have \(t=s\). The two remaining edges give two disjoint
+pairs of corners. For one pair write \(i,j\) for the missing
+degrees at the \(T,s\) ends, respectively, and \(l\) for the
+\(t\)-value of the edge joining them. Put
+\[
+ a=l-(i-3)-(j-3),\qquad v=P_i(T,l)+P_j(l,s),
+\]
+using the entries symmetrically. Omitting the opposite edge in
+the union bound gives
+\begin{equation}\label{eq:long}
+ B\ge T-1+a_1+a_2,\qquad 24p(q)\ge v_1+v_2+12B/T.
+\end{equation}
+
+\emph{The case \(T=3\).}
+Here \(i\ge4,\ j\ge\max(3,l+1)\), so \(a\le1\).
+Table~\ref{tab:pairs} allows the reduction \(P_5(2,3)=19/2\).
+For \(l=1,2,3\) the lower bounds for the first corner,
+in order of \(i=4,\ldots,8\), are
+\[
+ (8,12,16,19,19),\quad (5,19/2,12,16,19),\quad(4,7,8,10,14).
+\]
+For \(s=3\) use the same rows at the second corner.
+For \(s\le2\) use, starting with \(j=3\),
+\[
+ (0,6,18,24,24,24),\quad(0,3,12,18,24,24),\quad
+ (-,5,19/2,12,16,19).
+\]
+The dash is infeasible. In particular at \(j=4,l=2\)
+the edge towards \(i\) cannot be marked. Add two entries with
+\(i+j=6+l-a\) and take the minimum. For example at \(s\le2\),
+\(a=-2\) the three minima are \(16,15,15\).
+Monotonicity within each row suffices for \(a\le-3\).
+
+\begin{table}[H]
+\centering\small
+\caption{Lower bounds on \(v\) for a pair of corners at \(T=3\).}
+\label{tab:pairs}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+&\(a\le-3\)&\(a=-2\)&\(a=-1\)&\(a=0\)&\(a=1\)\\
+\midrule
+\(s\le2\)&19&15&12&8&5\\
+\(s=3\)&16&14&12&10&8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If some \(a\le-3\) the pair bounds sum to at least \(24\).
+If both are at least \(-1\), use \(v\ge8-4a\)
+in~\eqref{eq:long}. Otherwise take \(a_1=-2\). For \(a_2=1\)
+the edge term supplies at least four, and for \(a_2<0\) the
+corner terms suffice. Only \(s\le2,a_2=0\) with lower bounds
+\(15+8\) remains. To give less than \(16\) the first pair
+must have \(s=2,j=4\) and \((i,l)=(6,2)\) or \((7,3)\).
+For the second to give less than nine it must have
+\((i,l,j)=(4,1,3)\) or \((4,2,4)\). The latter needs a mark
+on the opposite edge, impossible since the first \(j\) is four.
+In the former, \eqref{eq:full} improves the bound on \(B\)
+by \(s-\min t_e=1\), which suffices.
+
+\emph{The case \(T\ge4\) with the original contributions.}
+For \(s\ge4\) each corner gives at least six. For \(s\le2\)
+each pair gives \(v\ge11\). Indeed for \(l\le2\) the first
+corner suffices, for \(l=3\) the sum is at least \(7+5\),
+and for \(l\ge4\) at least \(6+11\).
+A sum below \(24\) requires one pair giving eleven and the other
+at most twelve. Eleven requires \(T=4,i=5,l=2,j=3\), so \(a=0\).
+In the other pair, \(l\le2\) requires \(j=3\) and
+\(i\le6\) for \(l=1\), \(i\le7\) for \(l=2\).
+For \(l=3\) it requires \(j=4,i\le6\).
+In each case \(a\ge-2\), giving \(B\ge1\) and three more units.
+
+For \(s=3\) each pair again gives at least eleven, with at most
+twelve possible only for \(l=3,j=4\). In fact \(l\le2\) gives
+at least \(11+5\), \(l\ge4\) at least \(6+7\), and
+\(l=3,j\ge5\) at least \(7+7\). For a sum below \(24\)
+we thus have \(a=5-i\) on both sides and at least one eleven.
+Reading the entries at \((3,T)\), for \(T=4\) both \(i\)'s
+are at most six, for \(T=5\) both are at most seven and one at
+most six, and for \(T=6\) both are at most seven. For \(T=7\)
+eleven is impossible. In the first three cases~\eqref{eq:long}
+gives \(B\ge1\), contributing at least two.
+
+\emph{The reduced contributions.}
+For~\eqref{eq:anglecut} only \(T=4\) remains, with \(i=5\).
+We have
+\[
+ v+3a=P_5(4,l)+3l-6+P_j(l,s)-3(j-3)
+       \ge29/2-6-1/2=8 .
+\]
+Indeed the four values of \(P_5(4,l)+3l\) are
+\(15,29/2,31/2,35/2\). The last difference is zero at \(j=3\),
+nonnegative at \(j=4\) since at most one edge can be marked,
+and at least \(-1/2\) at \(j=5\).
+Now~\eqref{eq:long} gives \(24p(q)\ge25\).
+
+\emph{A distinguished opposite edge.}
+Only the edge opposite the maximum edge can be distinguished.
+If so \(s=2,l_1=l_2=1,j_1=j_2=3\), and it contributes at least
+six. For \(T\ge4\) both first corners give at least twelve.
+For \(T=3\) the only first-corner pairs summing to less than
+\(24\) are \((i_1,i_2)=(4,4),(4,5)\) up to order. They give
+\(16,20\) and~\eqref{eq:full} gives \(B\ge3,2\), respectively.
+Thus the totals are at least \(16+6+8\) and \(20+6+4\).
+This completes~\eqref{eq:mixed}.
+
+\subsection{Small weights at centers}\label{app:small}
+Each center contributes three in \(4p(q)\) and one in \(l(q)\).
+This gives \(\sigma(q)\ge4l(q)-4\).
+On a mixed square containing a center with \(\sigma(q)<2\)
+there is just one center, and all other contributions together
+are less than twelve in the units of Table~\ref{tab:angles}.
+Each of the two remaining corners has an incident edge with
+\(t\le2\).
+
+If the opposite edge has \(t\ge3\), both remaining corners are
+low. If either has \(r\ge5\) they give at least \(17/2+5>12\).
+Otherwise both have degree four and must both use \((2,3)\)
+to give less than twelve. They contribute ten, but
+\eqref{eq:full} gives \(B\ge4\), adding at least four.
+When all \(t\le2\), any corner with \(r\ge5\) gives twelve alone.
+
+With just one degree-four corner, the entry \((1,2)\) gives
+less than twelve only with an odd mark, which adds at least
+six through its edge. At \((2,2)\) a total below twelve requires
+two even marks and corner contribution zero. There are at least
+three shared edges, so \(B\ge4\). The extra incidence must be
+on the remaining edge between degree-five vertices and this
+edge must be shared. A corner of degree six would increase
+the bound on \(B\) by one. With two degree-four corners, each
+has at most one mark and gives at least three. Any extra
+incidence suffices, and each corner must give less than nine.
+Thus both must use \((2,2)\) with an even mark.
+In cyclic order, starting at the center and allowing reflection,
+the only possibilities are
+\[
+ (r_1,r_2,r_3,r_4\,;\,b_1,b_2,b_3,b_4)
+  =(3,3,3,4\,;\,3,1,0,0)
+  \quad\text{or}\quad(3,3,4,4\,;\,3,0,0,0).
+\]
+Both have every \(t=2\), \(\sigma=1\), and \(B=f_q\).
+
+On a pure square of weight below two, besides the center there
+can be at most one incidence with \(O\), necessarily on another
+shared edge. With none, there are at least three complete
+directions, and with one at least four, by~\eqref{eq:full}.
+Again \(B=f_q\), and the weights are zero and one respectively.
+If the strong center condition fails on this square for its center, an
+incidence comes from an incomplete direction or a complete
+direction contributes at least twice. Either gives \(B>f_q\).
+The same argument applies to the two mixed cases. This proves
+the remaining assertions of Lemma~\ref{lem:discharge}.
+
+\subsection{Zero-weight contact squares}\label{app:zero}
+In this and the next subsection all degrees are five or six. Write \(l\) for
+the number of shared edges of an empty square \(w\).
+A shared edge identifies the extra missing directions of its
+endpoints. Hence for \(l=0,1,2\) there are at least \(2,3,4\)
+complete directions, respectively, and for \(l\ge3\) at least five.
+Indeed, for \(l\le3\) the shared edges form a forest with
+\(4-l\) components, each accounting for at most one outside
+missing direction. When \(w\) has weight zero and contains a
+center, the pure-square argument above gives \(l=1\) and three
+complete directions, each contributing once on the center.
+This also proves the assertion about extra missing directions
+in Section~\ref{sec:sharing}.
+
+Let \(w\) have weight zero and be a contact square through the
+partner \(T_h=A+h\) of a strong center \(A\). We claim that
+\(h\) is complete and contributes just one incidence with \(O\),
+on \(T_h\). This holds if \(w\) contains a center.
+Otherwise~\eqref{eq:pure} gives
+\[
+ B+\sum_{e\subset w,\ t_e=1}b_e=4 .
+\]
+Thus \(l=0\) gives \(B=2\), \(l=2\) gives \(B=4\), and \(l\ge3\)
+is impossible. For \(l=1\) the only way to exceed the lower bound
+three is to have all four incidences on the unique shared edge,
+which must then be \(T_h\). This partner has two empty-square
+directions and also both directions in \(P_A\) with flag 7 by the
+definition of a strong center. Only three directions remain, a contradiction.
+Thus the lower bound is attained in every case, proving the claim.
+In particular the request is ordinary, since in \(w+h\) the edge
+opposite \(A\) is retained. If \(t_{T_h}=1\) then either \(l=0,B=2\)
+or \(l=1,B=3\). All four corners have an extra missing direction,
+and two such directions coincide exactly at the ends of a shared
+edge. This follows by equality in the component count.
+
+\subsection{Three ordinary requests}\label{app:triple}
+\begin{proof}[Proof of Lemma~\ref{lem:triple}]
+Suppose that three centers as in the lemma use the square \(q\).
+Fix one of them, \(A\), of direction \(i\), and write
+\(T_r=A+r\) for \(r\in R_A\). Every contact of \(A\) is ordinary,
+by hypothesis on \(q\) and Appendix~\ref{app:zero} elsewhere.
+At either endpoint \(a\) of \(A\), each \(a+r\) misses \(i\)
+and at least one direction of \(K_A\), leaving at most one more
+missing direction. For each pair \(r,s\in R_A\), either \(a+r\)
+misses \(s\) or \(a+s\) misses \(r\), by the square through \(a\).
+The three pairs use up the three available positions. Drawing
+\(r\to s\) when \(a+r\) misses \(s\) gives a directed triangle.
+In particular each partner has exactly one contact square.
+At a zero-weight contact the partner endpoints have different
+extra missing directions by Appendix~\ref{app:zero}. The triangles
+at the two ends of \(A\) are therefore oppositely oriented.
+At each partner the two extra missing directions are the other
+two members of \(R_A\).
+
+\emph{The two zero-weight contacts have distinct transverse directions.}
+Suppose \(T_s,T_t\) both use direction \(k\).
+Choose \(a\) with \(a+s\) missing \(t\), so \(a+t\) retains \(s\).
+At \(a+k\) the \(s,t\) edges are present by completeness on
+the two contacts. Also \(a+t+k\) retains \(s\), since otherwise
+it and the diagonally opposite \(a+i+t\) would have the same
+extra missing direction. The square in directions \(s,t\) at
+\(a+k\) now forces \(a+s+k\) to miss \(t\). Thus \(a+s\)
+and \(a+s+k\) have the same extra missing direction.
+Their joining \(k\)-edge is shared, so the \(k\)-edge at
+\(a+s+t\) is missing. Hence the \(k\)-edge at \(a+t\) has an
+incidence with \(O\) in direction \(s\). This direction is
+incomplete since \(a+i+t\) misses \(s\), contrary to
+Appendix~\ref{app:zero}.
+
+Let \(T_h=xy\) be the edge on \(q\), of transverse direction \(k\).
+Label the other directions \(s,t\) so \(T_s\) uses \(k\) and \(T_t\)
+the other member of \(K_A\). Let \(x\) miss \(s\) and put
+\(z=x+k,\ w=y+k\). Then
+\begin{equation}\label{eq:transfer}
+ \text{if \(z\) retains \(h\), then \(z\) misses \(s\).}
+\end{equation}
+Indeed put \(a=x+h\). The edge in direction \(s\) at \(a+k\)
+is present by completeness on the contact of \(T_s\).
+Also \(a+s+k\) retains \(h\), since its diagonal opposite
+\(a+i+s\) misses \(h\). Apply the square condition at \(a+k\)
+in directions \(s,h\).
+
+\emph{The parallel requests.}
+Choose the two parallel edges among the three requesting edges,
+using the notation above for the first. The center \(B\) using
+\(zw\) has the form \(B=A+h+k+u\). We have \(u\ne h\),
+since \(A+k\) is present. We show \(u\notin R_A\).
+If \(u\in R_A\), exactly one \(h\)-edge at \(T_u\) is present.
+Also \(T_u+h=B+k\) is present and both \(k\)-edges at \(B\)
+are present.
+
+If the zero-weight contact of \(T_u\) uses \(k\), both \(h\)-edges
+at \(T_u+k\) must be present. Otherwise the endpoint missing
+\(h\) and that of \(T_u\) missing \(h\) would have to be joined
+by a shared edge. Its \(h\)-translate would be a missing \(k\)-edge
+at \(B\). Thus \(T_u+k\) has an incidence with \(O\) in the
+incomplete direction \(h\), since \(T_u+k+h=B\) is missing.
+If the contact uses the other transverse direction, both
+\(k\)-edges at \(T_u\) are present. At the end retaining \(h\)
+the square in \(h,k\) forces the corresponding end of \(B\)
+to miss \(h\). Hence \(h\in P_B\). On this own square of \(B\)
+just one endpoint of \(B+h\) misses \(k\). Indeed \(k\in K_B\)
+and the two outside missing directions there are the distinct elements of \(K_B\),
+by the strong center condition and Appendix~\ref{app:zero}. Yet \(B+h=T_u+k\)
+has both \(k\)-edges present. This proves \(u\notin R_A\).
+
+Interchanging the centers gives \(h\notin R_B\), so \(z,w\)
+both retain \(h\). By~\eqref{eq:transfer}, \(x,z\) both miss \(s\).
+
+\emph{The third request.}
+The third partner has different extra missing directions at its
+endpoints, so it is \(yw\). Let its center be \(C\), of direction
+\(k\), with \(C+v=yw\). Its transverse direction on \(q\) is \(i\).
+Of the two zero-weight contacts of \(C\), let the one using \(i\)
+come from \(C+s_C\). Exactly one of \(y,w\) misses \(s_C\).
+If \(v\ne s\), both \(x,z\) retain \(v\). Apply~\eqref{eq:transfer}
+to \(C\) from the endpoint missing \(s_C\). The corresponding
+opposite endpoint would also miss \(s_C\), forcing \(s_C=s\).
+This is impossible since \(y\) misses \(t\) and \(w,z\)
+have different extra missing directions. Thus \(v=s\).
+
+Finally \(a+i+s\) misses \(h\), so its neighbor \(y+s\)
+also misses \(h\). This is an endpoint of \(C\), giving
+\(h\in P_C\). But the ends of \(C+h\), namely \(a+i+s\) and
+\(a+i+s+k\), both miss \(i\) on the contact square of \(T_s\).
+They therefore have the same extra missing direction on the
+zero-weight own square of \(C\) in direction \(h\).
+This contradicts Appendix~\ref{app:zero}.
+\end{proof}
+
+\subsection{Integer prices for Lemma~\ref{lem:price}}\label{app:price}
+The supplementary archive \href{https://github.com/zhelizhou/hypercube-c4/blob/fd026ea41dec35bbe1c370c269fed697a97a6aa7/q8/q8-analytic-v4.zip}{\path{q8-analytic-v4.zip}} contains the
+six coefficient files in the directory \path{global683/caps/}
+under \path{hypercube-c4-review/q8/exact-682/}. We give the
+summation identities used by the verifier. The scale is \(S=10^9\).
+Let \(Y\) denote the quantity in the third column of
+Table~\ref{tab:prices}, and let \(\alpha,\beta\) be the two
+integers in the field \texttt{base}.
+
+For an ambient edge write \(r\) for its retention indicator and
+\(h_i\) for the flag in transverse direction \(i\). Reversing
+the edge swaps the low two bits of each flag. Start its price at
+\(\alpha+\beta r\). Add \(S\) on a missing edge with sorted flags
+\((0,0,3,3,3,7,7)\), precisely a center. In rows 2--6
+subtract \(Sb_e\) on each missing edge with \(t_e=0\).
+For a term \(w n_i\) in \(Y\), add \(Sw/8\) at each degree-\(i\)
+endpoint of every ambient edge. The initial sum is
+\(1024\alpha+m\beta+SY\).
+
+\emph{Identities.}
+The following changes to the edge, vertex and four-face prices
+sum to zero.
+\begin{enumerate}
+\item For each edge subtract a function of \(r\) and each of its
+\(35\) triples of flags. Add the same value at the edge of the
+corresponding four-face. The function \texttt{triples} uses the
+smaller of the sorted triples in the two orientations.
+\item At each endpoint of degree \(d\) add
+\((8r-d)\lambda_d^*+a_d/8\), subtracting \(a_d\) at the
+vertex. The sum of \(8r-d\) over its eight incident edges is zero.
+\item At a vertex encode a square by the bits of the two incident
+edges and the two far edges, in order of their incident neighbors.
+Take the smaller code under interchange of the axes. There are nine
+codes. Write \(n_i\) locally for their multiplicities and \(g(i)\)
+for the number of incident edges in code \(i\). Their group sums are
+\[
+ (s_0,s_1,s_2)=\left(\binom{8-d}{2},d(8-d),\binom d2\right).
+\]
+Reading a square along either incident ambient edge gives the code
+of \(r+2h\) up to interchange. For \(g(i)=1\), add
+\((2r-1)c_{d,i}\) at each reading. The two signs cancel.
+\item At each reading of code \(j\) subtract \(\sum_g s_g l_{gj}\).
+At the vertex subtract \(\sum_{i\le j}m_{ij}n_i n_j\).
+Return these sums to the corners of four-faces. For every ordered
+pair of their incident squares of codes \(i,j\), including equal
+squares, add
+\[
+ \frac{2l_{g(i)j}+[i\le j]m_{ij}}{\binom{8-k}{4-k}},
+\]
+where \(k\) is the number of directions in their union. The
+denominator counts their common four-faces. The factor two counts
+the two readings of each square.
+\end{enumerate}
+The coefficient arrays in the last three steps are
+\texttt{degree}, \texttt{node}, \texttt{cross}, \texttt{group}
+and \texttt{moment}, respectively.
+
+\emph{Square terms.}
+Order square edges as \(01,02,13,23\), with vertices numbered by
+their two-bit labels. In each of the six outside directions use
+an eight-bit letter \(x\), with the four joining edges as low bits
+and the translated square as high bits. Use a square symmetry
+minimizing the root mask, which becomes \(0,1,3,6\) or \(7\),
+and transport all letters by this same symmetry. For each
+symmetric matrix \(W\) of the corresponding \texttt{flag} block
+add, on the four-face given by two directions, the term
+\[
+ 280W(x_i,x_j)+28(W(x_i,x_i)+W(x_j,x_j)).
+\]
+Summing over the fifteen pairs gives \(140\sum_{i,j}W(x_i,x_j)\).
+Sum over all minimizing transports with equal multiplicities
+making eight in total, and multiply by the stored nonnegative
+weight divided by \(10^{20}\).
+
+For the first kind of matrix \(W(x,y)=a(x)a(y)\) the double sum
+is a square. For the second kind it is
+\(36(b-t)(b-t-1)\), where \(b=\sum_i a(x_i)\), since
+\[
+ W(x,y)=36a(x)a(y)-3(2t+1)(a(x)+a(y))+t(t+1).
+\]
+This is nonnegative for integral \(b,t\). The third kind depends
+only on the four joining bits. The verifier tests the double sum
+on all \(\binom{21}{6}=54264\) multisets of six such words.
+The letter order is numerical, omitting a full translated square
+and letters forming a four-cycle with the root.
+
+\emph{Common extensions.}
+Two further nonnegative sums use that all four-faces through
+a given three-face agree on it. For an oriented edge and distinct
+transverse directions \(a,b\) put \(u=r+2h_a+16h_b\).
+The remaining five bits \(w\) of this three-face record the two
+edges in direction \(b\) after translation by \(a\), the two in
+direction \(a\) after translation by \(b\), and the translate
+of the original edge by both directions. For the integer table
+\(P_u\) in \texttt{lift} add to the edge
+\[
+ \max_{0\le w<32}\ \sum_{c\notin\{a,b\}}P_u(w,h_c),
+\]
+summing over the five other transverse axes. Subtract the actual
+summand on each corresponding four-face. The same \(w\) serves
+all five faces, so the net contribution is nonnegative.
+
+For \texttt{marked}, fix the edge and \(a\), and write \(l=r+2h_a\).
+In the six remaining directions form \(j_b=h_b+8z_b\), where
+\(z_b\) is a bit determined by \(h_b,w\). Mark numbers 0 through
+4 select a bit of \(w\), 5 tests \(w=15\), and 6 takes the parity
+of the eight bits. For a number \(k\ge7\), \(k-7\) is the mask of
+an allowed set of flags at the opposite edge, given by bits
+\(0,1,4\) of \(w\). With the stored symmetric matrix \(P\)
+and vector \(T\) at \(l\) and the mark, add to the edge
+\[
+ \max_{z\in\{0,1\}^6}
+ \left(\sum_{b\ne c}P_{j_bj_c}+T_{\sum_bz_b}\right).
+\]
+Subtract the actual pair terms on the four-faces. A nonzero \(T\)
+is used only for a mark determined by the opposite flags. Subtract
+the corresponding actual \(T\)-term at the opposite edge. This
+translation is a bijection and swaps bits zero and three of \(l\).
+Again the sum is nonnegative. Both constructions sum over both
+edge orientations and ordered transverse directions. Within
+a four-face, specifying the directed edge and the order \(a,b,c\)
+is equivalent to specifying its square on the first two axes, a
+directed edge of that square and the order of the two outside axes.
+Both counts are \(384\).
+
+\emph{Maximization.}
+Round the corner and square contributions upwards after summing
+at each corner and square. Compute edge prices in eighths, rounding
+their maximum upwards to \(E\). Let \(V_*,F_*\) denote the maximum
+vertex and four-face prices. We have proved
+\begin{equation}\label{eq:price}
+ SY\le1024E+256V_*+1120F_*-1024\alpha-m\beta.
+\end{equation}
+In an inclusion-maximal graph each missing edge has a flag 7,
+there is no isolated vertex and a retained edge oriented from
+a degree-one vertex has seven flags 6. Thus it suffices to try
+the \(1751\) edge histograms up to reversal with these conditions,
+restricting degrees further only as in Table~\ref{tab:prices}.
+The vertex enumeration tries the \(253440\) nonnegative
+decompositions of the three group sums with at least \(8-d\)
+occurrences of code 13. Each missing incident edge needs a
+blocking square giving such a code.
+
+For a four-face, fix a direction and enumerate pairs of
+\(C_4\)-free three-cubes up to simultaneous coordinate permutations,
+translations and exchange of the two layers. For each of the
+\(90179\) representatives try every subset of the eight joining
+edges. A common horizontal edge cannot have both its endpoints
+selected. This gives \(13150453\) masks covering every four-face
+up to isometry. The prices are invariant under these isometries.
+The program \path{caps/scan.cpp} sums the \(24\) square, \(32\)
+edge and \(16\) corner terms. Each has absolute value at most
+\(10^{17}\), so the sum fits in a signed \(64\)-bit integer.
+
+For \texttt{folded}, \texttt{idleBound}, \texttt{idleD24},
+\texttt{idleOne}, \texttt{idleTop}, \texttt{idleFinish}, respectively,
+the triples \((E,V_*,F_*)\) are
+\[
+ (379,135,172),\ (366,144,62),\ (222,144,552),\
+ (326,26,103),\ (194,62,204),\ (252,16,111).
+\]
+Substitution in~\eqref{eq:price} gives Table~\ref{tab:prices}.
+For row 2, if the edge price in eighths is \(z_e\), put
+\(\lambda_e=(8E-z_e)/S\). The sum bound follows by retaining
+the edge slack in~\eqref{eq:price}. Among \(3202\) oriented
+histograms, the \(224\) cases of a missing edge from degree two
+give minimum \(S\lambda_e=451470822\), or \(3365237799\)
+when \(t_e=2\). At the \(98\) retained-edge cases from degree
+seven the minimum of \(S(\lambda_e+a_e)\) is \(1685063915\).
+This proves Lemma~\ref{lem:price}.
+
+\subsection{Local counterexamples}\label{app:encoding}
+We give the finite verification of Lemmas~\ref{lem:low},
+\ref{lem:middle} and~\ref{lem:high}. For each assertion, a
+counterexample, with one center distinguished, would give a
+satisfying assignment of one of the formulas in
+Table~\ref{tab:inputs}. Only necessary conditions are imposed.
+In particular the formulas need not count the edges of \(X\).
+
+\begin{table}[H]
+\caption{Refutations for the three ranges. The names in the
+second column are the keys in \texttt{analytic/compact/manifest.tsv}.}
+\label{tab:inputs}
+\centering\small
+\begin{tabular}{@{}clrrl@{}}
+\toprule
+Range&Key&Variables&Clauses&Condition tested\\
+\midrule
+B&\texttt{EXa}&310729&1571979&Type \(00\) below \(9\)\\
+C&\texttt{L50R}&256434&1032996&Type \(00\) with an \(R\)-request\\
+ &\texttt{M}&428499&2835934&Ordinary only, endpoint degrees at least five\\
+ &\texttt{UT}&276031&1509736&Ordinary only, a degree-four endpoint\\
+ &\texttt{H}&234937&940073&Type \(01\) below \(6\) for \(m'=5\)\\
+ &\texttt{Zbs}&207466&1010742&Equality for \(m'=4\)\\
+D&\texttt{J1}&316484&1061597&Member of \(L\) below \(5\)\\
+ &\texttt{J2u}&327837&1097191&Member of \(H\) below \(16\) or equality failure\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The root.}
+Number coordinates from zero and identify a word with the integer
+having those bits. The distinguished center has endpoints \(0,1\).
+Its own squares use directions \(1,2\), the first of weight zero,
+and its partners use \(3,4,5\). By Appendix~\ref{app:small}, the component count in Appendix~\ref{app:zero} and
+the defining property of a strong center the extra missing directions
+at \(2,3\) are distinct and belong to \(\{6,7\}\). Take them
+to be \(6,7\) in order. We may still interchange the two ends
+and simultaneously interchange \(6,7\). Write \((h,k)\) for
+the square on the partner in direction \(h\) with transverse
+direction \(k\). The twelve candidates have \(h\in\{3,4,5\}\)
+and \(k\in\{3,\ldots,7\}\setminus\{h\}\).
+The six endpoints of the partners are \(8,9,16,17,32,33\).
+
+If there is an \(R\)-request, take one at \((3,4)\). Either
+there is a second, or partner 4 has an ordinary contact, which
+may be taken to be \((4,6)\). In the absence of \(R\)-requests
+choose one ordinary contact per partner. Two use the same direction. Take them
+to be \((3,6),(4,6)\). At one end of the root, the square
+in directions \(3,4\) forces a missing edge after the first
+step. Interchanging \(3,4\) if necessary, we can take the
+edge in direction 4 at vertex 8 to be missing. Alternatively,
+when one ordinary contact is prescribed, put it at \((3,6)\)
+and use the same argument with \(4,5\), without prescribing a
+second contact.
+
+If all six endpoints have degree at least five and all requests
+are ordinary, each endpoint already misses direction 0 and
+one of \(6,7\). The three pairs from \(3,4,5\) at either end
+of the root force three more missing edges, as in the proof
+of Lemma~\ref{lem:triple}. Thus there is one contact per partner
+and a directed triangle at each end. We may order the first
+triangle cyclically, allowing both orientations of the second.
+
+\emph{Boolean variables.}
+There is a variable for each ambient edge and one negative
+clause of length four per square. The seven flags determine
+maximality at a missing edge and its contribution to \(U\).
+At two degree-five endpoints, \(t\ge2,b=3\) suffices to test
+for a center. The strong center test inspects the edges of
+the two translated squares and all joining edges. Activity
+requires an empty square at each partner. At each other edge
+of a contact square, test all outside directions for a requesting
+center. By Lemma~\ref{lem:sharing} at most one succeeds. Its
+request is an \(R\)-request precisely when the translate of this
+center in the transverse direction of the contact is missing.
+
+Use unary thresholds, the \(i\)-th bit meaning that the quantity
+is at least \(i\). For a sum of bits the update on adjoining \(x\)
+is \(b'_i=b_i\vee(x\wedge b_{i-1})\), where \(b_0=1\)
+(cf.~\cite{sinz}). In the assignment from a graph, all gates
+may take the corresponding truth values, truncated at the last
+threshold required. Quantities used in subtraction are defined
+in both directions. For the lower bounds on shares one can try
+upper bounds on the numbers of other requests, of those with
+higher weight, and of both kinds among the \(R\)-requests.
+Indeed~\eqref{eq:share} is nondecreasing in \(d\) and nonincreasing
+in \(T,R\) separately. For an ordinary request in the range
+\(d<\rho T\), the derivative of \((d-\rho R)/(T-R)\) in \(R\)
+has the sign of \(d-\rho T\). Thus every such lower bound holds
+simultaneously for a graph.
+
+The square and vertex terms in the upper bounds below are
+\(6\sigma\) and \(24V\), unless stated otherwise. At a partner
+endpoint directions \(1,2,h\) are present, so only the other five
+directions are needed in computing \(V\). At additional vertices
+all eight directions are used. Extra squares and vertices occur
+only in upper bounds. Each bound is obtained separately by dropping
+nonnegative terms from a global sum.
+
+\emph{Range B.}
+We have \(U\le5\), and at most one vertex has degree three or
+seven. Thus \(t_e\le3\) since an edge with \(t_e\ge4\) has
+both endpoint degrees at most three. Use the reservations
+of Section~\ref{sec:low}. At a degree-three corner we may
+round \(19/2\) in~\eqref{eq:anglecut} down to nine. This gives
+\(\lfloor6\sigma'\rfloor\), since there is at most one such
+corner and \(t_e\le3\). The lower bound for the smaller amount
+\(2\lfloor6\sigma'\rfloor\) suffices.
+
+If there is no \(R\)-request but a contact contains a center
+which is not strong, prescribe that contact at \(q_0=(3,6)\).
+In the other cases use the first two choices of coordinates
+above. On the boundaries of the twelve candidate squares count
+distinct centers which are not strong and distinct strong centers
+other than type \(00\), obtaining \(W,W'\), respectively.
+Here \(W\le m'-c\le2\). If \(W\ge2\), or \(W\ge1\) and a
+degree three or seven occurs, then \(j=2\), by
+Lemma~\ref{lem:ranges} and its proof. By~\eqref{eq:first},
+the sum of the rounded square terms on the actual contacts,
+the vertex terms at degree four among the six endpoints and
+the eighteen possible opposite vertices, and \(6W'\), is at most
+\(12\), and zero if \(j=2\). The bound \(12\) still holds on
+including the empty squares among the eighteen further squares
+through the three edges of \(q_0\) other than the partner,
+omitting squares already counted. These are the restrictions
+in \texttt{EXa}.
+
+\emph{Range C.}
+The three tests for type \(00\) use \(n_4\le5,\ U\le3\).
+The sum of the square terms on the contacts and the vertex terms
+at the six endpoints is at most \(36\) by~\eqref{eq:range}.
+If \(n_4\ge4\) then \(m'=4\), all centers are strong, and the
+sum is at most \(24\). The reservations of Section~\ref{sec:middle}
+can be made by subtracting \(18\) per active center and a further
+\(18\) if its other own square has weight zero, taking the
+positive part at the end. This gives zero on a zero square,
+and removes exactly \(30\) on the positive square of type \(01\).
+On all other positive squares the full deductions fit.
+The zero and unit weights needed for the two recipient classes
+are recognized by Appendix~\ref{app:small} and the observation
+in Section~\ref{sec:sharing}.
+
+With an \(R\)-request, \texttt{L50R} excludes a share below
+\(37\) in both cases. Without one, and with all six endpoints
+of degree at least five, order the partners cyclically at the
+first end, putting the exceptional transverse direction first
+if there is one. The three transverse directions can thus be
+taken to be \((6,6,6)\) or \((6,7,7)\). In \texttt{M} the same
+bound \(37\) is tested. The six vertices
+\(72,73,144,145,160,161\) and the empty squares among the
+\(145\) distinct squares through them give a separate sum
+bounded by \(36\) or \(24\) as above.
+
+In the remaining case prescribe an ordinary contact on a partner
+having a degree-four endpoint, allowing either end. For \(m'=4,5\)
+respectively, \texttt{UT} uses \(n_4\le5,3\) and \(U\le3,2\).
+On the \(21\) edges of the six candidate ordinary contacts
+count active centers of types \(01,*\) with weights one and
+two. By~\eqref{eq:cost} the sum is at most \(4,6\), respectively.
+The six endpoints give \(48\) distinct candidate empty squares
+on their possible missing directions. The terms on the empty
+ones and at the six endpoints and twelve possible opposite
+vertices sum to at most \(24,36\), respectively. Both cases
+test a total below \(37\), the first also requiring the share
+from squares alone to be below \(31\). A counterexample to
+the bound \(31\) satisfies both requirements.
+
+For type \(01\) with \(m'=5\), \texttt{H} uses \(n_4\le3\)
+and \(U\le2\). The root's own squares are distinct from its
+contacts and use up one unit. Thus the bound on the sum over
+contacts and endpoints is \(30\). Finally, for the equality
+assertion at \(m'=4\), choose any active center of type \(01\).
+Every positive contact must have weight one and contain an active
+center of this type, and every degree-four vertex among the
+endpoints and possible opposite vertices must have zero remainder.
+These necessary conditions, with all centers strong, are tested
+in \texttt{Zbs}. No lower bound on shares is used in this test.
+
+\emph{Range D.}
+Here \(U\le1\). In the absence of \(R\)-requests choose the two
+partners using the same transverse direction in cyclic order at
+the first end. The sum of \(\sigma\) on the second own square
+and all contacts is at most eight. After the reservations of
+Section~\ref{sec:high} every remainder \(d\) in the units of
+Table~\ref{tab:rules} is divisible by four. Thresholds \(1,12,13\)
+of \(d/4\) distinguish a positive amount, at least \(48\) and
+more than \(48\). Truncation at \(18\) suffices for the tests.
+The root in \texttt{J1} belongs to \(L\) and receives less than
+five. In \texttt{J2u} it belongs to \(H\) and either receives
+less than \(16\), or receives exactly \(16\) with some positive
+contact remainder different from \(48\) or with an \(R\)-request
+on a contact of positive remainder. Only in the equality test
+do we exclude members of \(L\) among centers and competing
+recipients on the contacts. This follows from the global
+condition \(L=0\).
+
+\emph{Verification.}
+The program \path{analytic/compact/income.py} constructs the
+formulas using the local definitions in \path{global683/}.
+Each has a DRAT refutation~\cite{drup,drattrim}. The script
+\path{analytic/compact/replay.sh} checks the lower-bound graph,
+the integer maxima and the coordinate choices, regenerates all
+eight formulas and checks the refutations with \path{drat-trim}.
+This proves the three lemmas.
+
+\section{Exact scores and enumeration for the density bound}
+\label{app:asymptotic}
+
+The inputs are in the release asset
+\href{https://github.com/zhelizhou/hypercube-c4/releases/download/q8-asymptotic-artifacts-v0.1/asymptotic-certificate.zip}{\path{asymptotic-certificate.zip}}.
+Paths below start at the root of this asset. The prefix
+\path{parent.zip:} identifies a file in its nested archive. The
+\href{https://github.com/zhelizhou/hypercube-c4/blob/\replayrevision/asymptotic/proof.md}{\path{asymptotic/proof.md}}
+note gives the mask orders, table keys, and exact price evaluators.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact parameters for the density bound and its finite checks.}
+\label{tab:asymp-parameters}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Symbol & Role & Exact value \\
+\midrule
+\(B\) & Seven-face score cutoff & \(69853532380292814\) \\
+\(t\) & Multiplier of the charge & \(819616459129440/819616459129441\) \\
+\(s\) & Slope in the mean charge bound & \(-64043983856809\) \\
+\(I\) & Upper bound on the mean four-face price & \(86291393953281818071958295771\) \\
+\addlinespace
+\(C_5\) & Five-face score cutoff & \(415421881252830\) \\
+\(M_5\) & Upper bound on the five-face score & \(416476266812383\) \\
+\(K_6\) & Six-face score cutoff & \(4989369142177746\) \\
+\(M_6\) & Upper bound on the six-face score & \(4991631643675183\) \\
+\addlinespace
+\(U_5\) & Upper bound on the five-face mean price & \(86291393953281850225208706560\) \\
+\(V_5\) & Corresponding bound outside the selected list & \(86291393953281464386203777082\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the final comparison in~\eqref{eq:asymp-result}, the parameters
+give \(10^8(B+tI/(32S_0))<59088405(D_0-ts)\) by cross-multiplication.
+
+\subsection{Five-face score}\label{app:five-score}
+
+Let \(f_0,f_1,f_2\) denote the three four-face scores of
+Section~\ref{sec:asymptotic}. Their integer matrices are in
+\path{parent.zip:q128.bin}, \path{parent.zip:q128-first.bin}, and
+\path{parent.zip:q128-second.bin},
+respectively, each with scale \(2^{62}\). To evaluate a score,
+add \(e(F)/32\) to two mean kernel values. The first chooses a
+square and a uniform labelling that sends its edge pattern to
+the canonical pattern, then reads both one-direction extensions
+under this labelling. The second chooses a vertex and one of the three
+partitions of the four directions into pairs, then reads the two
+rooted squares. The kernel entries already include the lifts
+of the cubic terms. With independent direction sampling
+these contributions give the Gram, copositive and cubic
+polynomials described in Section~\ref{sec:asymptotic}.
+In each case
+\(\E f_i\ge \rho(G)-O(n^{-1})\). For a four-face \(F\), write
+\(u(F)=\lceil S_0 f_0(F)\rceil+
+\sum_{R\subset F,\ \dim R=3}\|b_{R,F}\|^2\). Here \(b_{R,F}\)
+is the vector in \path{parent.zip:arm_factors.txt} indexed by the
+isometry type of \(R\) and the least matching mask under transports
+to its canonical root. This lookup uses the matching bits only.
+For a five-face \(J\), set \(\theta=9604666/1073741824\).
+The intermediate integer score is
+\[
+\begin{split}
+ N(J)={}&\sum_{\substack{F\subset J\\\dim F=4}}
+    \left\lceil(1-\theta)u(F)+\theta\lceil S_0 f_1(F)\rceil\right\rceil\\
+ &-\sum_{\substack{R\subset J\\\dim R=3}}
+    \left\lfloor(1-\theta)\|b_{R,F_i}-b_{R,F_j}\|^2\right\rfloor ,
+\end{split}
+\]
+where \(F_i,F_j\) are the two four-faces between \(R\) and \(J\).
+Each \(\|b_{R,F}\|^2\) occurs in the comparison for exactly that
+three-face. On dropping the upward rounding errors, the pairwise
+identity from Section~\ref{sec:asymptotic} applies. Set
+\(W(J)=\sum_{\dim F=4}\lceil S_0 f_2(F)\rceil\), summing within \(J\).
+For \((d,a,b)=(1048576,68033,444)\), the final score is
+\[
+\gamma_5(J)=
+\left\lceil\frac{(d-a-b)N(J)+aW(J)+bS_0 e(J)/8}{d}\right\rceil
+ +2\sum_{\substack{R\subset J\\\dim R=3}}
+       \langle v_{R,F_i},v_{R,F_j}\rangle_w .
+\]
+The vector \(v_{R,F}\) is a second lookup, now indexed by the root
+and the full extension letter, including the translated three-face.
+Transport the marked extension to one of the rows of
+\path{parent.zip:gamma-factors.txt} and take its \(18\)-entry vector,
+with zero for an unlisted class. The inner product uses the
+\(18\) nonnegative diagonal weights in that file's header.
+The factors \(S_0 e(J)/8\)
+and \(10S_0\rho(J)\) agree, since \(Q_5\) has \(80\) edges.
+Taking expectations gives the five-face estimate used in
+\eqref{eq:asymp-score}.
+
+\subsection{Coverage above the seven-face threshold}\label{app:high-types}
+
+Use the five-face and six-face cutoffs and upper bounds from
+Table~\ref{tab:asymp-parameters}. Writing \(T=B+1\), the comparisons
+that ensure the search covers every high-scoring seven-face are
+\[
+ 2M_5+10C_5<K_6,\qquad 14K_6<T,\qquad M_6+13K_6<T .
+\]
+The five-face search uses the squared-norm identity to put
+unary terms on the four-facets and subtract nonnegative gaps
+on their intersections. Write \(u_1(F)\) for the rounded unary
+summand of \(N\). The search's unary term is
+\[
+ \left\lceil\frac{(d-a-b)u_1(F)+a\lceil S_0 f_2(F)\rceil
+                      +b S_0 e(F)/32}{d}\right\rceil
+       +\sum_{R\subset F,\ \dim R=3}\|v_{R,F}\|_w^2 .
+\]
+At a shared three-face it subtracts the gap in \(N\) times
+\((d-a-b)/d\), rounded down, and the weighted squared distance
+between the two \(v\) vectors. The identity for the inner product,
+\(\sum_{\dim F=4} e(F)=4e(J)\), and the rounding directions show
+that this gives an upper bound on \(\gamma_5(J)\).
+Let \(U_{\max}\) be the maximum unary term
+over the complete four-face catalogue. Every four-facet
+of a graph with \(\gamma_5>C_5\) must have unary term at least
+\(C_5-9U_{\max}\), and at least one must have term at least
+\(C_5/10\). Place a facet of greatest unary score as the base
+and split it into two three-cubes along another direction.
+The two adjacent facets sharing these layers determine
+the two opposite three-cube layers and their edges to the base.
+The eight remaining matching edges can be tried in every
+allowed combination, checking the other four-facets and
+all squares. Each true completion has one of these placements,
+with any chosen isometric copy of the base. Any projected facet
+bound used in pruning takes the largest unary score of all
+types agreeing with the fixed bits. On a completed candidate
+the score is evaluated directly.
+
+A six-face with score at least \(K_6\) has at least three
+five-facets with score above \(C_5\). At least one pair consists
+of a highest facet and a nonopposite facet. A seven-face with
+score at least \(T\) has at least two six-facets with scores
+strictly above \(K_6\). The six-face catalogue includes equality
+at \(K_6\), while the seven-face anchor condition is strict.
+The two anchors can be placed either as intersecting facets,
+choosing a highest facet, or as an opposite pair if the highest
+facet has no other high neighbor.
+
+At each step, mark the facets used to place an anchor in common
+coordinates. For intersecting anchors the common face must have
+identical edge sets under the marking. For opposite anchors
+the joining edges remain to be assigned. When two side
+six-facets are placed against a common bottom six-facet,
+their five-dimensional intersection already has its
+bottom four-face fixed. The compatibility index checks the
+remaining \(80-32=48\) edge bits in that intersection.
+Searching edge assignments enforces
+each square by forcing its last edge absent whenever the other
+three are retained. With a fixed four-facet, the program
+bounds the five-face score by the maximum of \(C_5\) and the
+scores of compatible catalogue entries. It compares the
+joining edges and opposite four-facet in one common labelling.
+When there is no fixed four-facet, the global bound \(M_5\)
+is a valid cap. With at most four free edge bits the program
+can instead evaluate every completion directly.
+
+In the seven-face completion, write \(U_P\) for the cap of a
+five-face \(P\) and \(c_F\) for the cap from the chosen six-facet
+branch. A completion with five-face scores \(s_P\) has losses
+\(\ell_P=U_P-s_P\ge0\), with \(\ell_P=0\) on completed faces,
+and satisfies
+\[
+ \sum_{P\subset F}\ell_P\ge
+ d_F=\max\left(0,\sum_{P\subset F}U_P-c_F\right).
+\]
+The total score is \(2\sum_P U_P-2\sum_P\ell_P\) since each
+five-face lies in two six-facets. To bound the subtracted
+quantity, one may sum these inequalities with nonnegative
+multipliers whose sum at the two facets of each unfinished
+five-face is at most two. The program uses unit multipliers
+on all facets, and also uses weights two on opposite facets.
+Its additional bounds put weight two on one or two facets
+with no common unfinished five-face, zero on their neighbors
+through unfinished faces, and one on the other facets with
+positive deficit. Each of these weighted sums is valid.
+Pruning occurs only when the resulting upper bound is below
+the threshold. Branches that exhaust the current search budget
+are carried forward with their edge assignments and bounds.
+
+The five-face list has \(218{,}307\) marked records with score
+strictly above \(C_5\). The indexed seven-face run records
+\(11{,}667\) possible bottom anchors and \(2{,}592{,}200\) initial
+partial assignments across the intersecting and opposite branches.
+It emits \(438\) labelled outputs and closes all branches.
+The replay rebuilds the start assignments by direct matching of
+edges, then checks equality of the final catalogue, including
+the integer score of each of the \(192\) isometry types with
+score at least \(T\). The charge also uses two below-threshold
+types to define the allowed patterns. Since \(\mathcal A\ge0\) and
+\(T=B+1\), the \(192\) types suffice for the pointwise check
+in~\eqref{eq:asymp-point}.
+
+\subsection{Exact charge and compatibility checks}\label{app:charge}
+
+The charge coefficients, the rooted simplex inequalities, and
+the four-face price are specified by \path{transfer.json},
+\path{basis.json}, \path{kernel.json}, and \path{local.json}
+at the root of the certificate archive. The tables verify the root bounds for
+\(390\) rooted types, \(81\) with positive terms, and transport
+the five-root bounds to weighted averages over four-facets.
+For example, if a group of \(q\)-element sets shares
+\(q-1\) letters \(a_1,\ldots,a_{q-1}\), the sum of the
+probabilities of those unordered draws is
+\[
+ q!\,p_{a_1}\cdots p_{a_{q-1}}\sum_{b\in B'}p_b
+ \le q!/q^q ,
+\]
+where \(B'\) is the set of possible last letters. The inequality
+is arithmetic--geometric mean on \(q\) disjoint masses of
+total at most one. Paying for such a group together can give
+a smaller bound than paying \(q!/q^q\) for each set.
+
+The certificate also bounds the weights on a support of size
+\(r\) by a common level plus positive remainders. The sum
+of all the \(q\)-fold distinct products is at most
+\(\binom rq/r^q\), by the elementary symmetric mean inequality.
+For two distinct terms, put each common letter in its own
+class and pair the remaining letters one from each term.
+Both terms occur in the product of the \(q\) class masses, so
+their combined probability is at most \(q!/q^q\).
+If \(y_i\) are the individual probabilities divided by this
+bound, then \(0\le y_i\le1\) and \(y_i+y_j\le1\) for distinct
+terms. For nonnegative remainders \(a_i\), this implies
+\(\sum_i a_i y_i\le\max(\max_i a_i,\tfrac12\sum_i a_i)\).
+Indeed, if one \(y_i>1/2\), the other terms are bounded by
+\(1-y_i\), and the resulting affine function is bounded by
+its endpoint values on \([1/2,1]\). The groups are terms sharing
+\(q-1\) letters and sets of terms that draw one letter from
+each class of a partition into \(q\) disjoint classes. In the
+latter case the sum of the grouped probabilities is bounded
+by \(q!\) times the product of the class masses, hence again by
+\(q!/q^q\). For each grouped bound the common level and group
+charges are given by \texttt{group\_charges} in \path{local.json}.
+The verifier applies the remainder bound after subtracting those
+levels and group charges from the weights. It takes the largest
+resulting conditional bound over the support cliques.
+
+Let \(p_k(R)\) be the upper bound just computed on the
+conditional root polynomial for a \(k\)-face \(R\).
+The \texttt{cover} field of \path{local.json} assigns a nonnegative
+value \(c_5(F)\) to each canonical four-face mask, with zero for
+absent entries. On each five-root \(R\), the verifier checks that
+the mean of \(c_5\) over its ten four-facets is at least \(p_5(R)\).
+For a four-face \(F\), put
+\[
+\begin{aligned}
+ U(F)={}&\frac1{32}\sum_{e\in\mathcal F_1(F)}\lceil p_1(e)\rceil
+       +\frac18\sum_{K\in\mathcal F_3(F)}
+          \left\lceil p_3(K)+\frac16\sum_{R\in\mathcal F_2(K)}p_2(R)\right\rceil\\
+       &+\lceil p_4(F)\rceil+d_4(F)+c_5(F).
+\end{aligned}
+\]
+Here all functions of coordinate faces are evaluated at their
+induced restrictions. Uniform nested face sampling gives
+\(\E\mathcal A\le\E U+O(n^{-1})\).
+
+Let \(\lambda_0=5822002986886\).
+The verifier computes \(h\) by clearing denominators in
+\[
+ \frac{h(F)}{32S_0}
+  = U(F)+\lambda_0\frac{\lceil S_0 f_2(F)\rceil}{S_0}
+    -(s+\lambda_0)\frac{e(F)}{32}+\sum_j c_j(F).
+\]
+Here the \(c_j\) are the further corrections in \path{local.json},
+including the upward rounding used in their evaluation.
+Each has nonnegative expected value up to \(O(n^{-1})\).
+For example, the vertex degree moments use the nonnegative
+polynomials \((8p-a)^2(8p-b)^2\) and \(p(1-p)(8p-a)^2\)
+in the retained-direction probability \(p\). Their local
+estimates use falling-factorial moments of the four available
+directions. An edge triplet rule is checked on every histogram
+of eight directions, by requiring a nonnegative mean over its
+three-direction subsets. The remaining active families are
+Gram and copositive root corrections and quadratic forms from
+the retained and missing adjacency operators. For either edge
+set, its normalized adjacency \(A_0\) and diagonal row-sum
+matrix \(D_1\) give nonnegative forms \(D_1\pm A_0\), by writing
+the form as a sum of squares of the values at edge endpoints
+with either sign. Expanding the specified combinations gives
+the corrections on small faces. The coefficients
+are specified in \path{local.json}. The companion
+\path{asymptotic/proof.md} lists the active correction terms and
+their evaluators. The \texttt{delta} replay uses
+\path{verify_full_four_exact.py} to evaluate this formula on each
+four-face type. Taking expectations
+gives~\eqref{eq:asymp-price}.
+
+The complete four-face catalogue contains \(3{,}212{,}821\)
+types. To certify completeness, check that every listed mask
+is square-free and is the least mask in its orbit under all
+\(384\) isometries. Check that these masks are strictly
+increasing, and sum \(384/|\operatorname{Stab}(F)|\) over them.
+The sum equals the number \(1{,}226{,}436{,}381\) of labelled
+square-free four-cubes obtained by counting all compatible
+joining matchings over every ordered pair of square-free
+three-cube layers. Thus the price is evaluated on every
+four-face type.
+
+The \(2{,}662\) distinguished types are the zero-based indices
+in \texttt{palette} in \path{local.json}, in \path{parent.zip:full_masks.bin}
+order. To bound the sum of the ten prices on a five-face with a
+nondistinguished facet \(F\), take
+\(F\) as the base, and write \(V\subseteq\{0,1\}^4\) for the
+joining matching. Each adjacent four-face has a prescribed
+three-face \(R\) in \(F\) and a marked subset \(V\cap R\).
+For each of the eight adjacent faces, bound the maximum
+compatible price by a table indexed by \(R\) and \(V\cap R\).
+Order the nondistinguished types by decreasing price, with ties
+broken by increasing catalogue index. The table uses the price
+at rank \(129\) in this order as a floor, so types
+with lower price can be omitted when forming its entries.
+Use one \(V\) for all eight, add the price of \(F\) and the
+global four-face maximum for its opposite, and maximize over \(V\).
+The search considers the \(128\) highest-priced nondistinguished
+base types. It explicitly scans matching choices for \(62\) of them.
+The rest of the \(128\) already have a base price plus nine
+global maxima within the established bound. For all types
+below rank \(128\), the price at rank \(129\) plus nine global
+maxima suffices. This gives
+a ten-face sum of at most \(10V_5\), where \(V_5\) is given in
+Table~\ref{tab:asymp-parameters}.
+
+If all the four-facets are distinguished, take a base with
+maximum type index and split it into two three-cubes along
+another direction.
+Two neighboring four-facets determine the two opposite
+three-cube layers in a consistent labelling. Enumerate the
+remaining joining edges and check all squares and the other
+facet types. An isometry places a maximal-index facet in any
+fixed labelling of its type. The same construction one dimension
+higher, using the five-face row index, covers six-faces entirely
+in the selected five-face list. There are \(72{,}135\)
+five-face rows. Dividing the sums by ten and rounding up gives
+the bound \(U_5\). The \texttt{six\_palette} field stores the
+one-based indices of the selected \(6{,}323\) five-face rows in
+lexicographic order of their four-facet histograms.
+The tighter bound \(V_5\) applies outside that list and includes the case of a
+nondistinguished facet. A six-face with one
+five-facet outside the list has mean price at most
+\(\lceil(11U_5+V_5)/12\rceil\). For six-faces entirely in the
+list, the \(2{,}965\) compatible rows are scanned, each summing
+the twelve ten-face sums and dividing by \(120\) with upward
+rounding. The exterior bound gives \(I\) in~\eqref{eq:asymp-charge},
+and all enumerated rows are bounded by \(I\).
+Each four-face of a six-face occurs
+twice in these nested sums, so the same bound holds for the
+uniform four-face mean.
+
+The repository's
+\href{https://github.com/zhelizhou/hypercube-c4/tree/\replayrevision/asymptotic}{\path{asymptotic/}}
+directory describes the coefficient archive and its indexing.
+The \texttt{delta} mode of \path{asymptotic/verify.py} recomputes
+the refined price bound. The other modes check the rooted inequalities,
+high-face enumeration, and seven-face charges.
+
+\begin{thebibliography}{19}
+
+\bibitem{glucose}
+G.~Audemard and L.~Simon,
+\emph{Predicting learnt clauses quality in modern SAT solvers},
+in \emph{Proceedings of the Twenty-First International Joint Conference
+on Artificial Intelligence}, 2009, pp.~399--403.
+\url{https://ijcai.org/proceedings/2009/74}.
+
+\bibitem{baber}
+R.~Baber,
+\emph{Tur\'an densities of hypercubes},
+\href{https://arxiv.org/abs/1201.3587v2}{arXiv:1201.3587v2}, 2012.
+
+\bibitem{bhll}
+J.~Balogh, P.~Hu, B.~Lidick\'y, and H.~Liu,
+\emph{Upper bounds on the size of 4- and 6-cycle-free subgraphs of the
+hypercube}, European J. Combin. \textbf{35} (2014), 75--85.
+\href{https://arxiv.org/abs/1201.0209}{arXiv:1201.0209}.
+
+\bibitem{bhn}
+P.~Brass, H.~Harborth, and H.~Nienborg,
+\emph{On the maximum number of edges in a \(C_4\)-free subgraph of \(Q_n\)},
+J. Graph Theory \textbf{19} (1995), 17--23.
+\href{https://doi.org/10.1002/jgt.3190190104}{doi:10.1002/jgt.3190190104}.
+
+\bibitem{dptv}
+B.~Derrida, Y.~Pomeau, G.~Toulouse, and J.~Vannimenus,
+\emph{Fully frustrated simple cubic lattices and the overblocking effect},
+J. Physique \textbf{40} (1979), 617--626.
+\href{https://doi.org/10.1051/jphys:01979004006061700}
+{doi:10.1051/jphys:01979004006061700}.
+
+\bibitem{egr}
+M.~R. Emamy-K., P.~Guan, and P.~I. Rivera-Vega,
+\emph{On the characterization of the maximum squareless subgraphs of
+the 5-cube}, Congr. Numer. \textbf{88} (1992), 97--109.
+
+\bibitem{erdos}
+P.~Erd\H{o}s,
+\emph{On some problems in graph theory, combinatorial analysis and combinatorial number theory},
+in \emph{Graph Theory and Combinatorics}, B.~Bollob\'as (ed.),
+Academic Press, London, 1984, pp.~1--17.
+\newline
+\url{https://users.renyi.hu/~p_erdos/1984-11.pdf#page=8}.
+
+\bibitem{hn}
+H.~Harborth and H.~Nienborg,
+\emph{Maximum number of edges in a six-cube without four-cycles},
+Bull. Inst. Combin. Appl. \textbf{12} (1994), 55--60.
+
+\bibitem{drup}
+M.~J.~H. Heule, W.~A. Hunt, Jr., and N.~Wetzler,
+\emph{Trimming while checking clausal proofs},
+in \emph{Formal Methods in Computer-Aided Design}, IEEE, 2013, pp.~181--188.
+\href{https://doi.org/10.1109/FMCAD.2013.6679408}{doi:10.1109/FMCAD.2013.6679408}.
+
+\bibitem{pysat}
+A.~Ignatiev, A.~Morgado, and J.~Marques-Silva,
+\emph{PySAT: A Python toolkit for prototyping with SAT oracles},
+in \emph{Theory and Applications of Satisfiability Testing}, LNCS
+\textbf{10929}, Springer, 2018, pp.~428--437.
+\href{https://doi.org/10.1007/978-3-319-94144-8_26}{doi:10.1007/978-3-319-94144-8\_26}.
+
+\bibitem{mpr}
+E.~Marinari, G.~Parisi, and F.~Ritort,
+\emph{The fully frustrated hypercubic model is glassy and aging at large \(D\)},
+J. Phys. A: Math. Gen. \textbf{28} (1995), 327--334.
+\href{https://doi.org/10.1088/0305-4470/28/2/010}
+{doi:10.1088/0305-4470/28/2/010}.
+
+\bibitem{minamoto}
+M.~Minamoto,
+\emph{\(C_4\)-free subgraphs of the hypercubes \(Q_6\), \(Q_7\), and \(Q_8\):
+odd squares, fully frustrated models, and computational structure},
+\href{https://arxiv.org/abs/2603.29127v5}{arXiv:2603.29127v5}, 2026.
+
+\bibitem{ms}
+T.~S. Motzkin and E.~G. Straus,
+\emph{Maxima for graphs and a new proof of a theorem of Tur\'an},
+Canad. J. Math. \textbf{17} (1965), 533--540.
+\href{https://doi.org/10.4153/CJM-1965-053-6}{doi:10.4153/CJM-1965-053-6}.
+
+\bibitem{sinz}
+C.~Sinz,
+\emph{Towards an optimal CNF encoding of Boolean cardinality constraints},
+in \emph{Principles and Practice of Constraint Programming}, LNCS
+\textbf{3709}, Springer, 2005, pp.~827--831.
+\href{https://doi.org/10.1007/11564751_73}{doi:10.1007/11564751\_73}.
+
+\bibitem{tw}
+A.~Thomason and P.~Wagner,
+\emph{Bounding the size of square-free subgraphs of the hypercube},
+Discrete Math. \textbf{309} (2009), 1730--1735.
+\href{https://doi.org/10.1016/j.disc.2008.02.015}{doi:10.1016/j.disc.2008.02.015}.
+
+\bibitem{drattrim}
+N.~Wetzler, M.~J.~H. Heule, and W.~A. Hunt, Jr.,
+\emph{DRAT-trim: Efficient checking and trimming using expressive clausal proofs},
+in \emph{Theory and Applications of Satisfiability Testing}, LNCS
+\textbf{8561}, Springer, 2014, pp.~422--429.
+\href{https://doi.org/10.1007/978-3-319-09284-3_31}
+{doi:10.1007/978-3-319-09284-3\_31}.
+
+
+\bibitem{chung}
+F.~R.~K. Chung,
+\emph{Subgraphs of a hypercube containing no small even cycles},
+J. Graph Theory \textbf{16} (1992), 273--286.
+\href{https://doi.org/10.1002/jgt.3190160311}{doi:10.1002/jgt.3190160311}.
+
+\bibitem{bil}
+Bil812 and DeepSeek Harness AI agents,
+\emph{An explicit 1532-edge \(C_4\)-free subgraph of the
+9-dimensional hypercube}, version 1.1, 2026.
+\href{https://github.com/Bil812/erdos86-q9-c4/tree/v1.1}{GitHub, \texttt{Bil812/erdos86-q9-c4}}.
+
+\bibitem{wang}
+L.~Wang,
+\emph{The frustration index of fully frustrated hypercubes},
+\href{https://arxiv.org/abs/2611.14906v1}{arXiv:2611.14906v1}, 2026.
+
+\end{thebibliography}
+
+\end{document}

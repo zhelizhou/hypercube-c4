@@ -1,0 +1,21 @@
+Checked 34 frozen inputs and 8 traces, 31991035 compressed bytes
+682 distinct cube edges, 1792 squares: {3: 1491, 1: 301}
+R present, normalized (3,4) plus second R or (4,6) 3348
+No R, common ordinary axis and missing spoke, also fixed first contact 19683
+M and J each cover both possible orientations 32
+UT unique vertices 18 unique candidate squares 48
+EXa extra faces 18 M distinct candidate faces 145
+Allowed tuples (m prime, c, n3, n7) {'B': 11, 'C': 5, 'D': 5}
+folded maxima 379 135 172 argmask 4278190080 counts 90179 13150453 upper 779605539/100000000 floor 7
+idleBound maxima 366 144 62 argmask 1927708797 counts 90179 13150453 upper 6907910037/1000000000 floor 6
+idleD24 degree 3 price 2400000000 fee 0 excluded degree pairs 0 maxima 222 144 552 argmask 0 counts 90179 13150453 upper 7248453302
+idleOne degree 4 price 270000000 fee 0 excluded degree pairs 55 maxima 326 26 103 argmask 4222759134 counts 90179 13150453 upper 6523516753
+idleTop degree 4 price 660000000 fee 0 excluded degree pairs 55 maxima 194 62 204 argmask 4278190080 counts 90179 13150453 upper 7631380864
+idleFinish degree 4 price 320000000 fee 0 excluded degree pairs 56 maxima 252 16 111 argmask 4238164021 counts 90179 13150453 upper 6305668488
+idleBound oriented rows 3202 two/missing 224 seven/retained 98
+two loss minima [630500919, 1576925063, 3365237799, 2618472223, 952894727, 451470822]
+seven balanced minimum 1685063915
+comparison 5 20191426794 > 15263280296
+comparison 6 8536358886 > 7263280296
+comparison 6 11795447405 > 7263280296
+idleD24 unrestricted edge maximum ceiling 222 oriented rows 3202

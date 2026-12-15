@@ -1,31 +1,27 @@
-# Eight-dimensional proof
+# The eight-cube
 
-The [paper](../paper/hypercube-c4.pdf) proves 682 ≤ ex(Q₈, C₄) ≤ 683 in Section 5 and Appendix B. The upper bound combines local six-face exclusions, a rational separation certificate, and a complete four-face maximization.
+Theorem 1.2 of the [paper](../paper/hypercube-c4.pdf) gives f(8) = 682. The [proof archive](q8-analytic-v4.zip) contains the integer prices, formula generators, eight compressed refutations, a DRAT checker, the lower-bound graph and supporting notes. The English reductions and formula descriptions are in Section 5 and Appendix B. The additional notes in the archive are in Chinese.
 
-- [instances/results/](instances/results/) contains the 23 original DIMACS inputs used in the shorter proof and the hole-orbit cover.
-- [instances/gate/](instances/gate/) contains the four additional DIMACS inputs and their compressed RUP traces.
-- [instances/pricing/](instances/pricing/) contains the parity profiles, root-edge histograms, and parameters for the active inequalities.
-- [certificate/](certificate/) contains the exact combination, the final four-face query, and its maximization transcript.
-- [tools/](tools/) contains the CNF rebuilders, RUP checkers, exact coefficient reconstruction, and four-face enumerator.
-- [proof/](proof/) gives the one-sided six-face argument and the exact formulas for the certificate rows.
-- [witness-682.edges](witness-682.edges) gives a 682-edge odd-square witness. Section 1 of the paper gives the attribution for the lower bound.
-
-From the repository root, use Python 3.12 or later to check the witness, regenerate the parity profiles and root-edge histogram orbits, and check the rational inequality against the saved enumeration:
+Use Linux or WSL with Python 3.11 or later, Bash, GNU tools, GCC and G++ supporting C++20. No SAT solver or third-party Python packages are required. From the repository root, use a new extraction directory.
 
 ~~~bash
-python3 q8/verify.py
+set -e
+python3 -m zipfile -e q8/q8-analytic-v4.zip .replay/q8-current
+cd .replay/q8-current
+JOBS=2 bash analytic/compact/replay.sh
 ~~~
 
-Download the [Q₈ trace archive](https://github.com/zhelizhou/hypercube-c4/releases/download/q8-asymptotic-artifacts-v0.1/q8-traces.tar.gz) and [pricing inputs](https://github.com/zhelizhou/hypercube-c4/releases/download/q8-asymptotic-artifacts-v0.1/q8-pricing-inputs.tar.gz) into `.artifacts/`. The full replay uses Bash, a C++17 compiler available as `g++`, and the Python dependencies in [requirements.txt](requirements.txt). It can run on Linux, WSL, or macOS with these dependencies.
+To check individual parts, run the following commands from the extraction directory.
 
-~~~bash
-python3 -m venv .replay/q8-env
-.replay/q8-env/bin/python -m pip install -r q8/requirements.txt
-.replay/q8-env/bin/python q8/verify.py all --out .replay/q8
-~~~
+| Claim in the paper | Command |
+| --- | --- |
+| Lemma 5.2, Table 3 and Appendix B.8 | `bash analytic/compact/replay.sh prices` |
+| Lemma 5.5, range B | `bash analytic/compact/replay.sh drat EXa` |
+| Lemma 5.6, range C | `JOBS=2 bash analytic/compact/replay.sh drat L50R M UT H Zbs` |
+| Lemma 5.7, range D | `JOBS=2 bash analytic/compact/replay.sh drat J1 J2u` |
 
-The modes `q6`, `reconstruct`, and `q4` check the three stages separately. `q6` rebuilds the 27 formulas and checks 4,578,141 RUP additions. It reads the 23 original traces from the release archive and the four additional traces from `instances/gate/`. `reconstruct` rebuilds both final query files from 356 equality rows and 83 active inequality rows. `q4` enumerates 13,150,453 legal marked completions, obtains the raw maximum −37,440, and checks the strictly positive rational separation margin. Only `reconstruct` and `all` need NumPy and SciPy.
+Each DRAT command reconstructs the requested formulas, checks their SHA-256 digests against `analytic/compact/manifest.tsv` and verifies the corresponding refutations. The `cnf` mode stops after reconstructing the formulas. The mathematical implications from counterexamples to satisfying assignments are in Appendix B.9. See the [verification index](../verification/README.md) for the row names and reference outputs.
 
-The release archive also includes the two traces used by the earlier six-face argument.
+The graph [witness-682.edges](witness-682.edges) has 301 squares with one edge and 1,491 with three. The top-level verifier compares it with the archived copy.
 
-The arithmetic check with the saved transcript is distinct from running the enumerator. Use `all` for the combined reconstruction, maximization and refutation replay. The derivations connecting the encoded checks to the theorem are in the paper and the proof notes.
+The [earlier instructions](README-v2.md) cover `q8/verify.py` and the former upper bound of 683. The current proof is self-contained in the linked ZIP.

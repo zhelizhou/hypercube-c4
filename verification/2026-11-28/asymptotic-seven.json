@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "types": 192,
+  "threshold": 69853532380292815,
+  "initial_records": 2592200,
+  "nodes": 1293460712,
+  "all_intersecting_anchor_ranges": [
+    0,
+    1,
+    4,
+    27,
+    75,
+    160,
+    420,
+    900,
+    1500,
+    3000,
+    4000,
+    6000,
+    8000,
+    10000,
+    11667
+  ],
+  "all_opposite_pair_ranges": [
+    0,
+    38570,
+    77140,
+    115710,
+    154280,
+    192850,
+    231420,
+    269990,
+    308560,
+    347130,
+    385700,
+    424270,
+    462840
+  ],
+  "exact_profile_match": true,
+  "independently_rescored": true
+}

@@ -1,0 +1,20 @@
+PASS full root labellings for 192 seven-cube types
+PASS all five-dimensional root labellings on 192 graphs
+PASS independent primary root-form and cubic decomposition
+graphs 3212821 triple types 124
+Q4 masks 3212821 rooted Q3 labels 522 integer squares 77
+Q4 masks 3212821 simultaneous rooted flag pairs 36579
+rooted-vertex complementary square pairs 3212821 graphs
+Q4 masks 3212821 rooted tree moments 7
+edge-link four-cube masks 3212821 triple label profiles 2139099
+edge-link integer costs over 3212821 four-cubes
+PASS independent Q5 facet histograms 72135 from 2662 four-cube types
+independent Q6 layer decomposition: orbits 6425 labellings 18947216 completions 7997 distinct twelve-face histograms 2965
+PASS independent Q6 facet histograms 2965 from 6323 five-face profiles
+PASS joint four-cube envelope over 3212821 graphs 614775244504504226215665731239/1040432969839236710355993362432 0.5908840476282645
+directly counted all roots of dimension 1 on 194 graphs
+directly counted all roots of dimension 2 on 194 graphs
+directly counted all roots of dimension 3 on 194 graphs
+directly counted all roots of dimension 4 on 194 graphs
+directly counted all roots of dimension 5 on 194 graphs
+PASS general asymptotic upper bound 5248749052721021724252611363347051168722807/8882874861470454950941788631790939212349440 0.5908840476282645

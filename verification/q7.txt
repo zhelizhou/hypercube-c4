@@ -1,0 +1,3 @@
+2156 leaves, 299 unmarked Q6 classes.
+21 spectrum entries agree, 5817600 labelled graphs.
+Minamoto: 304 edges, all 672 squares checked.

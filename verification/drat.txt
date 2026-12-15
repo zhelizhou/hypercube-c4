@@ -1,0 +1,24 @@
+Checked 34 frozen inputs and 8 traces, 31991035 compressed bytes
+682 distinct cube edges, 1792 squares: {3: 1491, 1: 301}
+R present, normalized (3,4) plus second R or (4,6) 3348
+No R, common ordinary axis and missing spoke, also fixed first contact 19683
+M and J each cover both possible orientations 32
+UT unique vertices 18 unique candidate squares 48
+EXa extra faces 18 M distinct candidate faces 145
+Allowed tuples (m prime, c, n3, n7) {'B': 11, 'C': 5, 'D': 5}
+H CNF matched 3ac190a6ad3d644c3bb27e4de702e06d2f4d4320b4ce3ccbd9e9830863a81181
+Zbs CNF matched 1c70697f6f5480220cf86f98e6046d86d51bc7ded6e89a0f27b3810e1ac10d34
+L50R CNF matched 0b45f6993a826fa05f7205d58961c5cd90d57e3134ae8290bd90fc2fae9da95f
+J1 CNF matched ad53a18ebb8475bdacdf32023a830f81f4f31a2a7c8992994fbb79132ac5c139
+J2u CNF matched de7c87c2e0c34a1630f7fa33ea90cf14024fcac2de250022bd9ed6ec6bb35973
+UT CNF matched 60fcaffa3fbf47df505586f626f9d0f515fff2b19492bcdfd2ff0b6461b25556
+EXa CNF matched eacf979f8c0291224f0cc3d2fe8e85f9249e784e68c90b1eb42f09c8a41a6f07
+M CNF matched 5c592349c20d9712ea450637ad999513eff5e3646307453fdb76c582b1c02412
+Zbs DRAT verified 644577
+J1 DRAT verified 1059925
+H DRAT verified 2427060
+EXa DRAT verified 4037110
+M DRAT verified 3308512
+J2u DRAT verified 4162240
+L50R DRAT verified 8037501
+UT DRAT verified 8314110

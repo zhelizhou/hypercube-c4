@@ -1,0 +1,6 @@
+PASS all 192 seven-face masks and scores, conditional on catalogue coverage
+catalogue 218307 six seed 218307 oracle 218307 max 416476266812383
+records 37528 high 37528 max 4991631643675183
+PASS 218307 five-face records and 37528 six-face records
+PASS archived frontier segment hashes and record counts
+PASS Table 8 arithmetic and equation (6.4) 1343679757496581533352481684378126094658341227/2274015964536436467441097889738480438361456640

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "records": 37528,
+  "exact_labelled_mask_set_equal": true,
+  "byte_identical": false,
+  "maximum": 4991631643675183
+}

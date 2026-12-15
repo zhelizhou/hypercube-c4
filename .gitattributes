@@ -7,3 +7,6 @@ asymptotic/tools/verify_deeper_transfer.py text eol=lf
 *.pdf binary
 *.zip binary
 bounds/witnesses/* -text
+bounds/witnesses/edges_q9_1532.txt whitespace=cr-at-eol
+verification/*.tsv text eol=lf
+q8/witness-682.edges text eol=lf
