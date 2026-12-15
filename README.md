@@ -1,4 +1,4 @@
-# C₄-free subgraphs of hypercubes
+# C₄-Free Subgraphs of Hypercubes: A Density Bound and Exact Turán Numbers for Q₇ and Q₈
 
 [Revised paper (PDF)](paper/hypercube-c4.pdf) · [LaTeX source](paper/hypercube-c4-expanded.tex) · [Proofs and verification by lemma](verification/README.md) · [Earlier preprint](https://arxiv.org/abs/2611.27284v2)
 

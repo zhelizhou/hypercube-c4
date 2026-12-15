@@ -68,7 +68,7 @@ def main():
     assert row("Dimension") == list(range(1, 11))
     assert row("Previous upper bound") == exact + [chung(n) for n in (7, 8, 9, 10)]
     assert row("Known lower bound") == exact + lows
-    assert row("Upper bound here") == [304, 682, eight_faces(9), eight_faces(10)]
+    assert row("Upper bound (this work)") == [304, 682, eight_faces(9), eight_faces(10)]
     for n in range(7, 17):
         print(f"n={n}, Chung (integer degrees) {chung(n)}, direct Q8 {eight_faces(n) if n >= 8 else '-'}")
     assert [n for n in range(9, 17) if eight_faces(n) < chung(n)] == [9, 10]
