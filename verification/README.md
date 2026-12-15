@@ -41,7 +41,18 @@ Inside the [Q₈ archive](../q8/q8-analytic-v4.zip), the six JSON files in `hype
 | 5 | `idleTop.json` | 194, 62, 204 | 7.631380864 |
 | 6 | `idleFinish.json` | 252, 16, 111 | 6.305668488 |
 
-Each computation considers 90,179 pairs and 13,150,453 marked completions. In `analytic/compact/`, `income.py` constructs the eight formulas using the definitions in `global683/`. The [manifest](manifest.tsv) uses the same keys as Table 7. Match rows by key, since the order in the archive differs from the printed order. The manifest gives the variable count, clause count, CNF hash, compressed size and proof hash for each key. The replay compares each formula with that manifest before invoking the bundled `drat-trim`. The auxiliary `coverage.py` checks the coordinate choices and finite counts. The mathematical reduction to the encoded necessary conditions is in Appendix B.9.
+Each computation considers 90,179 pairs and 13,150,453 marked completions. In `analytic/compact/`, `income.py` constructs the eight formulas using the definitions in `global683/`. The [manifest](manifest.tsv) uses the same keys as Table 7. Match rows by key, since the order in the archive differs from the printed order. The manifest gives the variable count, clause count, CNF hash, compressed size and proof hash for each key. The replay compares each formula with that manifest before invoking the bundled `drat-trim`. The auxiliary `coverage.py` checks the coordinate choices and finite counts. The mathematical reduction to the encoded necessary conditions is in Appendix B.9. The following names locate each case in `analytic/compact/income.py`. Each key has one trace named `analytic/compact/proofs/pay-<key>.bin.gz`.
+
+| Lemma | Table 7 key | Formula constructor | Condition tested |
+| --- | --- | --- | --- |
+| 5.5 | `EXa` | `small()` | Type 00 below 9 |
+| 5.6 | `L50R` | `fifth("L50R")` | Type 00 with an R-request |
+| 5.6 | `M` | `fifth("M")` | Ordinary requests, endpoint degrees at least five |
+| 5.6 | `UT` | `direct_low()` | Ordinary requests, a degree-four endpoint |
+| 5.6 | `H` | `fifth("H")` | Type 01 below 6 when m′ = 5 |
+| 5.6 | `Zbs` | `four_low()` | Equality when m′ = 4 |
+| 5.7 | `J1` | `pure("J1")` | An L member below 5 |
+| 5.7 | `J2u` | `pure("J2u")` | An H member below 16 or failure of the equality condition |
 
 Lemmas 5.1, 5.3, 5.4 and 5.8 have mathematical proofs, using the computed estimates where indicated in Section 5. Table 4 specifies the sharing rules. Tables 5 and 6 give the corner calculations in Appendix B. These tables require no additional SAT instances.
 
@@ -58,6 +69,6 @@ Use the [original certificate and commands](../asymptotic/README.md) for Theorem
 
 The [earlier audit summaries](2026-11-28/) record the November 28 reconstruction of the five- and six-face catalogues, the comparison of 2,592,200 starting assignments, and the completed seven-face enumeration over 1,293,460,712 nodes. They are historical records. In the six-face comparison the labelled mask sets agreed and the files were not byte-identical.
 
-The saved `flags` and `delta` logs both reach the verifiers' final PASS messages. The outer command sessions returned signal 15, so these files record the verifier output only. The separate rescoring and arithmetic check exited successfully. For a new end-to-end check including catalogue coverage, use the `all` command in [asymptotic/](../asymptotic/).
+On December 16, 2026, the finite replay, the archived score check and the `flags` and `delta` modes all exited successfully. The new `flags` and `delta` outputs were byte-identical to [flags.txt](flags.txt) and [delta.txt](delta.txt). This resolves the earlier uncertainty about their exit status. The seven-face completeness search remains covered by the November 28 audit. To regenerate the full catalogue, use the `all` command in [asymptotic/](../asymptotic/).
 
 All of these computations rely on the reductions and coverage arguments in the paper. The logs document what was computed. They do not constitute independent peer review.

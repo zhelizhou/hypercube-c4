@@ -22,6 +22,6 @@ To check individual parts, run the following commands from the extraction direct
 
 Each DRAT command reconstructs the requested formulas, checks their SHA-256 digests against `analytic/compact/manifest.tsv` and verifies the corresponding refutations. The `cnf` mode stops after reconstructing the formulas. The mathematical implications from counterexamples to satisfying assignments are in Appendix B.9. See the [verification index](../verification/README.md) for the row names and reference outputs.
 
-The graph [witness-682.edges](witness-682.edges) has 301 squares with one edge and 1,491 with three. The top-level verifier compares it with the archived copy.
+The graph [witness-682.edges](witness-682.edges) has 301 squares with one edge and 1,491 with three. Page 13 calls this file `control682.edges`. Its full path in the archive is `hypercube-c4-review/q8/exact-682/v2_diagnosis/control682.edges`. The top-level verifier checks that the two copies are byte-identical.
 
 The [earlier instructions](README-v2.md) cover `q8/verify.py` and the former upper bound of 683. The current proof is self-contained in the linked ZIP.

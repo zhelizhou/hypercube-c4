@@ -33,3 +33,21 @@ PDF link checked q7-304-review.zip
 PDF link checked q8-analytic-v4.zip
 PDF link checked asymptotic-certificate.zip
 Clean build verified. All 29 rebuilt pages match the text and pixels of the distributed PDF.
+
+Public PDF checks, 2026-12-16
+paper/hypercube-c4.pdf SHA-256 5dcb72925c9aa02d77bf98ef5d697d47bf37c371d980238fad86a81ede3d052f
+verification/tables.tsv SHA-256 b9c91ec28871f696e2228c360d6b606167b7af5de900deb24e9b4973bbbf9555
+Re-extracted 39 numerical rows and verified the three archive links in the PDF.
+The two finite archives match revision fd026ea41dec35bbe1c370c269fed697a97a6aa7.
+The 34 frozen eight-cube inputs match revision 3a133f725f51fccb5c9dcadb004c83f69a9466c5.
+The density verifier, tools and delta parameters match revision c455c7788f3150160f33774d242f18cb91d93e7d.
+The density release asset matches SHA-256 d38818acdf55339ec975dd724c90c6fdfec9d15d6ae47f3c0b32935758e58e67.
+
+Commands run from the repository root with the release asset supplied separately
+python3 -BS verify.py check                              exit 0
+JOBS=6 python3 -BS verify.py finite                       exit 0
+python3 -B verification/paper_tables.py                   exit 0
+python3 -BSu asymptotic/check_scores.py <archive>         exit 0
+python3 -Bu asymptotic/verify.py flags --certificate <archive> --out <new-directory>    exit 0
+python3 -Bu asymptotic/verify.py delta --certificate <archive> --out <new-directory>    exit 0
+The full catalogue search in mode all was not repeated.

@@ -19,4 +19,4 @@ Appendix A describes the two recursions. The extra `mode 0` line in the archived
 
 [Minamoto's graph](https://github.com/minamominamoto/c4free-hypercube/blob/d55a01b9b7a64e3b81baca72c216590a9b1b1c41/selected_edges_best.json) is provided as [witness-304.json](witness-304.json). The top-level [verifier](../verify.py) checks agreement with the direction masks in `lower.py`.
 
-The [earlier instructions](README-v2.md) cover `q7/verify.py` and the historical 21-input proof. The current checks are `python3 -BS verify.py finite` from the repository root or the commands above.
+The historical discussion in the archive refers to the [earlier manuscript](https://github.com/zhelizhou/hypercube-c4/blob/da9b980eab4ab417d31534ca9fc524025435a31a/paper/hypercube-c4.pdf). The [earlier instructions](README-v2.md) cover `q7/verify.py` and the historical 21-input proof. The current checks are `python3 -BS verify.py finite` from the repository root or the commands above.
