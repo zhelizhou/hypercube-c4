@@ -1,4 +1,6 @@
-# DRAT-trim replay
+# DRAT-trim replay (v2)
+
+This note refers to the [earlier paper](https://github.com/zhelizhou/hypercube-c4/blob/da9b980eab4ab417d31534ca9fc524025435a31a/paper/hypercube-c4.pdf). See the [current proof and replay instructions](README.md) for the revised manuscript.
 
 The replay used [DRAT-trim at `2e3b2dc0ecf9`](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985) on the archived CNFs and traces. It returned `s VERIFIED` and reported zero RAT lemmas in its backward-checking core for 21 of the 21 inputs.
 

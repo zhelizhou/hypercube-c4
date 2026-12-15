@@ -1,10 +1,25 @@
 # Computations in the revised manuscript
 
-[Paper](../paper/hypercube-c4.pdf) · [Source](../paper/hypercube-c4-expanded.tex) · [Finite replay](../verify.py) · [Asymptotic replay](../asymptotic/README.md)
+[Paper](../paper/hypercube-c4.pdf) · [Numerical rows from the PDF](tables.tsv) · [Finite replay](../verify.py) · [Asymptotic replay](../asymptotic/README.md)
+
+## Matching the paper to the data
+
+The [numerical extract](tables.tsv) records the PDF page, table or appendix, row key and values in print order. The [reader](paper_tables.py) checks the SHA-256 digests of both the PDF and the extract. All ordinary replay commands use these files and need no PDF library. To independently extract all 39 rows and check the three archive links printed in the PDF, run `python3 verification/paper_tables.py` in an environment with PyMuPDF installed.
+
+| Reference | Meaning of the values in the extract |
+| --- | --- |
+| Table 1, p. 2 | The first three rows cover dimensions 1–10. The last row has entries for 7–10. |
+| Table 2, p. 7 | For each edge count, the two possible star counts followed by the minimum. |
+| Table 3, p. 8 | Each upper bound at 683 edges. Row 1 also gives the coefficient of the difference from 683. |
+| Appendix B.8, p. 22 | The six triples of integer maxima, followed by the three loss minima in the order printed. |
+| Table 7, p. 22 | For each key, the range, the number of variables and the number of clauses. |
+| Table 8, p. 25 | Ten parameters of the density argument, including the rational multiplier. |
+
+The paper links to the [seven-cube ZIP](../q7/q7-304-review.zip) on page 7 and the [eight-cube ZIP](../q8/q8-analytic-v4.zip) on page 20. Both files match the copies at [the revision cited by the paper](https://github.com/zhelizhou/hypercube-c4/tree/fd026ea41dec35bbe1c370c269fed697a97a6aa7). The [density certificate](https://github.com/zhelizhou/hypercube-c4/releases/download/q8-asymptotic-artifacts-v0.1/asymptotic-certificate.zip) on page 24 is a separate release asset.
 
 ## Finite proofs
 
-Run `python3 -BS verify.py check` from the repository root to compare the TeX tables with recorded outputs. Run `JOBS=2 python3 -BS verify.py finite` for a fresh finite replay. This extracts the two fixed archives into a temporary directory, runs the checks below and compares the new outputs with the manuscript. See the [seven-cube](../q7/) and [eight-cube](../q8/) instructions for individual checks.
+Run `python3 -BS verify.py check` from the repository root to compare the published numerical rows with recorded outputs. Run `JOBS=2 python3 -BS verify.py finite` for a fresh finite replay. This extracts the two fixed archives into a temporary directory, runs the checks below and compares the new outputs with the manuscript. See the [seven-cube](../q7/) and [eight-cube](../q8/) instructions for individual checks.
 
 | Paper | Input and computation | Recorded result |
 | --- | --- | --- |
@@ -26,7 +41,7 @@ Inside the [Q₈ archive](../q8/q8-analytic-v4.zip), the six JSON files in `hype
 | 5 | `idleTop.json` | 194, 62, 204 | 7.631380864 |
 | 6 | `idleFinish.json` | 252, 16, 111 | 6.305668488 |
 
-Each computation considers 90,179 pairs and 13,150,453 marked completions. In `analytic/compact/`, `income.py` constructs the eight formulas using the definitions in `global683/`. The [manifest](manifest.tsv) gives the variable count, clause count, CNF hash, compressed size and proof hash for each key. The replay compares each formula with that manifest before invoking the bundled `drat-trim`. The auxiliary `coverage.py` checks the coordinate choices and finite counts. The mathematical reduction to the encoded necessary conditions is in Appendix B.9.
+Each computation considers 90,179 pairs and 13,150,453 marked completions. In `analytic/compact/`, `income.py` constructs the eight formulas using the definitions in `global683/`. The [manifest](manifest.tsv) uses the same keys as Table 7. Match rows by key, since the order in the archive differs from the printed order. The manifest gives the variable count, clause count, CNF hash, compressed size and proof hash for each key. The replay compares each formula with that manifest before invoking the bundled `drat-trim`. The auxiliary `coverage.py` checks the coordinate choices and finite counts. The mathematical reduction to the encoded necessary conditions is in Appendix B.9.
 
 Lemmas 5.1, 5.3, 5.4 and 5.8 have mathematical proofs, using the computed estimates where indicated in Section 5. Table 4 specifies the sharing rules. Tables 5 and 6 give the corner calculations in Appendix B. These tables require no additional SAT instances.
 

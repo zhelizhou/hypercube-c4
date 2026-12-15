@@ -10,3 +10,8 @@ __pycache__/
 *.drup
 *.drat
 !q8/tools/q6/checker_fixtures/test.drat
+
+# Keep local manuscript sources and submission files out of the public paper directory.
+/paper/*.tex
+/paper/*.json
+/paper/*.zip

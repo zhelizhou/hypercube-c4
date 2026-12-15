@@ -13,6 +13,10 @@ from zipfile import ZipFile
 if not __debug__:
     raise SystemExit("Assertions must be enabled.")
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+from verification.paper_tables import load_tables
+
+table = load_tables()["8"]
 archive = Path(sys.argv[1] if len(sys.argv) > 1 else ".artifacts/asymptotic-certificate.zip")
 with archive.open("rb") as f:
     assert file_digest(f, "sha256").hexdigest() == "d38818acdf55339ec975dd724c90c6fdfec9d15d6ae47f3c0b32935758e58e67"
@@ -75,11 +79,7 @@ with TemporaryDirectory() as tmp, ZipFile(archive) as src:
     assert len(local["palette"]) == 2662 and len(local["six_palette"]) == 6323
     rows = {"B": B, "t": t, "s": s, "I": I, "C_5": C5, "M_5": M5,
             "K_6": K6, "M_6": M6, "U_5": U5, "V_5": V5}
-    paper = (here.parent / "paper/hypercube-c4-expanded.tex").read_text()
-    table = paper.split(r"\label{tab:asymp-parameters}")[1].split(r"\end{tabular}")[0]
-    for name, value in rows.items():
-        line, = (x for x in table.splitlines() if x.startswith(r"\(" + name + r"\) &"))
-        assert line.split("&")[-1].strip() == r"\(" + str(value) + r"\) \\", (line, value)
+    assert {key.replace("_", ""): [str(value)] for key, value in rows.items()} == table
     assert 2 * M5 + 10 * C5 < K6 and 14 * K6 < B + 1 and M6 + 13 * K6 < B + 1
     bound = (B + t * Fraction(I, 32*S)) / (1680*S - t*s)
     assert bound == Fraction(delta["bound"]) < Fraction(59088405, 10**8)

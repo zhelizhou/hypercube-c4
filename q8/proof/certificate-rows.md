@@ -1,6 +1,8 @@
-# The eight-cube separation certificate
+# The eight-cube separation certificate (v2)
 
-This note specifies the rows in Table 6 of the [paper](../../paper/hypercube-c4.pdf). The variables describe three samples from one inclusion-maximal square-free graph on Q8. Run `verify.py reconstruct` to assemble the stored rows and multipliers into the two published four-face query files. The `quick` mode separately enumerates the parity profiles, root-edge histogram orbits, and connector count vectors.
+This note refers to the [earlier paper](https://github.com/zhelizhou/hypercube-c4/blob/da9b980eab4ab417d31534ca9fc524025435a31a/paper/hypercube-c4.pdf). See the [current proof and replay instructions](../README.md) for the revised manuscript.
+
+This note specifies the rows in Table 6 of that version. The variables describe three samples from one inclusion-maximal square-free graph on Q8. Run `verify.py reconstruct` to assemble the stored rows and multipliers into the two published four-face query files. The `quick` mode separately enumerates the parity profiles, root-edge histogram orbits, and connector count vectors.
 
 ## Local coefficient conventions
 

@@ -1,4 +1,6 @@
-# The one-sided six-face bound
+# The one-sided six-face bound (v2)
+
+This note refers to the [earlier paper](https://github.com/zhelizhou/hypercube-c4/blob/da9b980eab4ab417d31534ca9fc524025435a31a/paper/hypercube-c4.pdf). See the [current proof and replay instructions](../README.md) for the revised manuscript.
 
 For a square-free spanning subgraph of Q6, fix one parity side P. Let S be the sum over P of `binom(degree,3)`, L the number of vertices of degree at most two, and c the number of full vertices (degree six). Lemma 5.1 states that `4S+2c ≤ 632+5L`.
 

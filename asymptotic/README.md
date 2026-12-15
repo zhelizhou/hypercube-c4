@@ -23,4 +23,4 @@ For a shorter check using the archived catalogues, run the following from the re
 OMP_NUM_THREADS=3 python3 -B asymptotic/check_scores.py .artifacts/asymptotic-certificate.zip
 ~~~
 
-This [supplementary check](check_scores.py) verifies the archive SHA-256 digest, recomputes the archived five-, six- and seven-face scores, checks the hashes of the initial search segments and compares the Table 8 arithmetic with the source. It assumes catalogue coverage. The full replay above establishes coverage by enumeration. GCC may warn about the renamed, unused entry point in the archived file `high5.cpp` when it is included by the scoring programs.
+This [supplementary check](check_scores.py) verifies the archive SHA-256 digest, recomputes the archived five-, six- and seven-face scores, checks the hashes of the initial search segments and compares the Table 8 arithmetic with the [numerical rows from the PDF](../verification/tables.tsv). It assumes catalogue coverage. The full replay above establishes coverage by enumeration. GCC may warn about the renamed, unused entry point in the archived file `high5.cpp` when it is included by the scoring programs.

@@ -11,17 +11,15 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from verification.paper_tables import load_tables
+
 ROOT = Path(__file__).resolve().parent
-PAPER = (ROOT / "paper/hypercube-c4-expanded.tex").read_text()
+TABLES = load_tables()
 RECORDS = ROOT / "verification"
 ARCHIVES = {
     "q7/q7-304-review.zip": "addd0aed876aa91ca5bd88588c10f666241b731e7e9adedc94e46160a82c0e0f",
     "q8/q8-analytic-v4.zip": "44f4ef94683a0b6ab88d582bc72083a23d21f37a49fb100e7617ab0833f44d43",
 }
-
-
-def table(label):
-    return PAPER.split(r"\label{tab:" + label + "}")[1].split(r"\end{tabular}")[0]
 
 
 def compute(folder, *args):
@@ -53,9 +51,8 @@ def seven(folder, replay):
     scores = {}
     for m, h in re.findall(r"^spectrum \d+ (\d+) (\d+)", log, re.M):
         scores.setdefault(int(m), set()).add(int(h))
-    expected = [str(m) + r" & \(" + ",".join(map(str, sorted(h))) + r"\) & " +
-                str(3*m-2*max(h)) + r"\\" for m, h in sorted(scores.items())]
-    assert expected == [x for x in table("twoholes").splitlines() if re.match(r"^\d+ &", x)]
+    expected = {str(m): [*map(str, sorted(h)), str(3*m-2*max(h))] for m, h in scores.items()}
+    assert expected == TABLES["2"]
     assert min(3*m-2*max(h) for m, h in scores.items()) == 80
     print("PASS Lemma 4.1 and Table 2")
 
@@ -71,28 +68,36 @@ def eight(folder, replay):
         prices = (RECORDS / "prices.txt").read_text()
         drat = (RECORDS / "drat.txt").read_text()
     assert prices.endswith((compact / "prices.log").read_text())
+    coefficients = witness.parents[1] / "global683/caps"
     caps = ["folded", "idleBound", "idleD24", "idleOne", "idleTop", "idleFinish"]
     for idx, key in enumerate(caps, 1):
         match = re.search(rf"^{key} .*?maxima (\d+) (\d+) (\d+) .*?counts 90179 13150453 upper ([0-9/]+)",
                           prices, re.M)
-        assert match and "(" + ",".join(match.groups()[:3]) + ")" in PAPER, key
+        assert match and list(match.groups()[:3]) == TABLES["B.8"][key], key
         val = Fraction(match[4]) * (10**9 if idx <= 2 else 1)
         assert val.denominator == 1
-        digits = f"{val.numerator // 10**9}.{val.numerator % 10**9:09d}"
-        line, = [x for x in table("prices").splitlines() if x.startswith(f"{idx}&")]
-        assert line.split("&")[-1].startswith(r"\(" + digits), key
+        printed = TABLES["3"][str(idx)]
+        assert Fraction(printed[0]) == val / 10**9, key
+        if idx == 1:
+            data = json.loads((coefficients / "folded.json").read_text())
+            assert Fraction(printed[1]) == -Fraction(data["base"][1], data["scale"])
+    two = re.search(r"^two loss minima \[([\d, ]+)\]$", prices, re.M)
+    seven_minimum = re.search(r"^seven balanced minimum (\d+)$", prices, re.M)
+    losses = list(map(int, two[1].split(", ")))
+    assert TABLES["B.8"]["loss minima"] == [str(min(losses)), str(losses[2]), seven_minimum[1]]
     print("PASS Lemma 5.2, six price rows in Table 3 and Appendix B.8")
     assert (compact / "manifest.tsv").read_bytes() == (RECORDS / "manifest.tsv").read_bytes()
     with (compact / "manifest.tsv").open() as f:
         manifest = list(csv.DictReader(f, delimiter="\t"))
-    keys = re.findall(r"\\texttt\{(\w+)\}&", table("inputs"))
+    keys = list(TABLES["7"])
+    assert [TABLES["7"][k][0] for k in keys] == list("BCCCCCDD")
     assert keys == ["EXa", "L50R", "M", "UT", "H", "Zbs", "J1", "J2u"]
     assert sorted(keys) == sorted(row["key"] for row in manifest)
     for row in manifest:
         key = row["key"]
         proof = (compact / "proofs" / f"pay-{key}.bin.gz").read_bytes()
         assert str(len(proof)) == row["bytes"] and sha256(proof).hexdigest() == row["proof_sha256"]
-        assert (r"\texttt{" + key + "}&" + row["variables"] + "&" + row["clauses"] + "&") in table("inputs")
+        assert TABLES["7"][key][1:] == [row["variables"], row["clauses"]], key
         assert f"{key} CNF matched {row['cnf_sha256']}" in drat.splitlines()
         assert f"{key} DRAT verified {row['bytes']}" in drat.splitlines()
     print("PASS Lemmas 5.5–5.7, eight manifest entries in Table 7")
@@ -113,7 +118,7 @@ def main():
         root = Path(temp)
         for name, digest in ARCHIVES.items():
             path = ROOT / name
-            assert sha256(path.read_bytes()).hexdigest() == digest and path.name in PAPER
+            assert sha256(path.read_bytes()).hexdigest() == digest, name
             with ZipFile(path) as archive:
                 archive.extractall(root)
         seven(root / "q7-304", fresh)

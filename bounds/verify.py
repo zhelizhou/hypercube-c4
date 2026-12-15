@@ -5,10 +5,11 @@ from math import comb
 from pathlib import Path
 from hashlib import sha256
 import json
-import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT / "paper/hypercube-c4-expanded.tex"
+sys.path.insert(0, str(ROOT))
+from verification.paper_tables import load_tables
 
 
 def chung(n):
@@ -58,14 +59,13 @@ def main():
     for n, f in [(8, ROOT / "q8/witness-682.edges"), (9, q9), (10, ROOT / "bounds/witnesses/edges_q10_3328.txt")]:
         lows.append(witness(n, [tuple(map(int, line.split())) for line in f.read_text().splitlines()]))
     assert lows == [304, 682, 1532, 3328]
-    table = PAPER.read_text().split(r"\label{tab:extremal-values}")[1].split(r"\end{tabular}")[0]
+    table = load_tables()["1"]
 
     def row(name):
-        line, = [x for x in table.splitlines() if x.startswith(name + " ")]
-        return [int(z) for z in re.findall(r"\d+", line.split("&", 1)[1])]
+        return list(map(int, table[name]))
 
     exact = [1, 3, 9, 24, 56, 132]
-    assert row("Dimension") == list(range(1, 11))
+    assert row("Dimension n") == list(range(1, 11))
     assert row("Previous upper bound") == exact + [chung(n) for n in (7, 8, 9, 10)]
     assert row("Known lower bound") == exact + lows
     assert row("Upper bound (this work)") == [304, 682, eight_faces(9), eight_faces(10)]
